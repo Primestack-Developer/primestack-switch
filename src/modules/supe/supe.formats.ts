@@ -368,6 +368,8 @@ export interface ParsedCamt054 {
   currency: string | null;
   sender: string | null;
   valueDate: string | null;
+  /** The reported (own) account identifier — IBAN when present, else the other id. */
+  account: string | null;
   /** true when the bank reports a credit (CdtDbtInd = CRDT). */
   isCredit: boolean;
 }
@@ -394,5 +396,10 @@ export function parseCamt054CreditNotification(xml: string): ParsedCamt054 {
   const cdtDbtInd = (block.match(/<CdtDbtInd>([\s\S]*?)<\/CdtDbtInd>/)?.[1].trim() ?? "").toUpperCase();
   const isCredit = cdtDbtInd === "" ? true : cdtDbtInd === "CRDT";
 
-  return { endToEndId, amount, currency, sender, valueDate, isCredit };
+  const account =
+    xml.match(/<Acct>[\s\S]*?<IBAN>([\s\S]*?)<\/IBAN>/)?.[1].trim() ??
+    xml.match(/<Acct>[\s\S]*?<Othr>[\s\S]*?<Id>([\s\S]*?)<\/Id>/)?.[1].trim() ??
+    null;
+
+  return { endToEndId, amount, currency, sender, valueDate, account, isCredit };
 }

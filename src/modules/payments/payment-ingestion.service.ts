@@ -8,6 +8,7 @@ import {
 } from "../../core/errors.js";
 import { logger } from "../../core/logger.js";
 import { swiftMtService } from "../swift-mt/swift-mt.module.js";
+import { detectIso20022MessageType, parseCamt054CreditNotification } from "../supe/supe.formats.js";
 import { sanctionsService } from "../sanctions/sanctions.module.js";
 import { fraudService } from "../fraud/fraud.module.js";
 import { ledgerService } from "../ledger/ledger.module.js";
@@ -576,6 +577,11 @@ export class PaymentIngestionService {
       throw new ValidationError("Either rawMessage or payment is required");
     }
 
+    // ISO 20022 XML arrives as a camt.054 credit notification.
+    if (input.rawMessage.trimStart().startsWith("<")) {
+      return this.parseIso20022(input.rawMessage);
+    }
+
     const outcome = swiftMtService.parse(input.rawMessage);
     if (!outcome.parsed || !outcome.valid || !outcome.payment) {
       throw new AppError(
@@ -611,6 +617,49 @@ export class PaymentIngestionService {
         country: p.creditor?.country ?? null,
       },
       raw: input.rawMessage,
+    };
+  }
+
+  /**
+   * Parse an ISO 20022 camt.054 credit notification into the hub shape.
+   *
+   * Only a credit notification (CdtDbtInd = CRDT) is accepted as inbound
+   * funds — an initiation (pacs.008 / pain.001) or a debit notice carries no
+   * credit and is rejected, so the pipeline never posts a ledger entry on a
+   * message that does not represent money received.
+   */
+  private parseIso20022(xml: string): ParsedPayment {
+    const messageType = detectIso20022MessageType(xml);
+    if (messageType !== "camt.054") {
+      throw new AppError(
+        `ISO 20022 ${messageType} carries no inbound credit — a camt.054 credit notification is required`,
+        422,
+        "PAYMENT_PARSE_FAILED",
+      );
+    }
+
+    const parsed = parseCamt054CreditNotification(xml);
+    if (!parsed.endToEndId) {
+      throw new ValidationError("camt.054 is missing EndToEndId");
+    }
+    if (!parsed.amount || !parsed.currency) {
+      throw new ValidationError("camt.054 is missing amount or currency");
+    }
+    if (!parsed.isCredit) {
+      throw new ValidationError("camt.054 is a debit notification — nothing to credit");
+    }
+
+    return {
+      rail: "ISO20022",
+      reference: parsed.endToEndId,
+      amount: parsed.amount,
+      currency: parsed.currency,
+      valueDate: parsed.valueDate,
+      operationCode: null,
+      charges: null,
+      debtor: { name: parsed.sender, account: null, bic: null, country: null },
+      creditor: { name: null, account: parsed.account, bic: null, country: null },
+      raw: xml,
     };
   }
 

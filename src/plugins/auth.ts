@@ -81,6 +81,9 @@ export async function hmacAuthPlugin(app: FastifyInstance): Promise<void> {
         // Wise signs its webhook body with RSA (X-Signature-SHA256), verified
         // inside the route.
         path.startsWith("/wise/webhook") ||
+        // Transak signs its webhook body with HS256 JWT (Partner Access Token),
+        // verified inside the route handler — not by the platform HMAC plugin.
+        path === "/transak/webhook" ||
         // The SUPE settlement ingest verifies its own raw-byte HMAC
         // (X-PrimeStack-Signature) plus a SHA256 checksum, matching the
         // partner manifest letter ΓÇö it does not use the 4-header scheme.

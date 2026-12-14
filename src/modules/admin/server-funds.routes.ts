@@ -295,6 +295,7 @@ export function registerServerFundsRoutes(app: FastifyInstance): void {
     const m1ServerHost = requireField(body, "m1ServerHost");
     const m1ServerPort = requireField(body, "m1ServerPort");
     const institutionCode = requireField(body, "institutionCode");
+    const institutionName = body.institutionName ? String(body.institutionName).trim() : undefined;
     const m1ApiKey = requireField(body, "m1ApiKey");
     const m1SecretToken = requireField(body, "m1SecretToken");
     const sourceAccount = requireField(body, "sourceAccount");
@@ -304,6 +305,9 @@ export function registerServerFundsRoutes(app: FastifyInstance): void {
       ? String(body.destinationAccount).trim()
       : `M1:CLEARING:${currency}`;
     const authorizedBy = requireField(body, "authorizedBy");
+    const verificationNotes = body.verificationNotes
+      ? String(body.verificationNotes).trim()
+      : body.notes ? String(body.notes).trim() : undefined;
 
     return recordFundLoad(req, reply, {
       source: "M1_SERVER",
@@ -311,28 +315,35 @@ export function registerServerFundsRoutes(app: FastifyInstance): void {
       entity: "JournalEntry",
       sourceAccount: {
         code: "M1:INSTITUTIONAL:INCOMING",
-        name: "M1 Institutional Incoming",
+        name: "M1 Institutional Incoming (External)",
         subtype: "INCOMING",
       },
       destinationAccount: {
         code: destinationAccount,
-        name: destinationAccount.includes("CLEARING") ? "M1 Clearing" : destinationAccount,
+        name: destinationAccount.includes("RESERVE")
+          ? "Platform Reserve"
+          : destinationAccount.includes("CLEARING")
+          ? "M1 Clearing"
+          : destinationAccount,
         subtype: "CLEARING",
       },
       amount: normalized,
       currency,
       reference,
-      description: `M1 ${transferType} — ${reference} — institution ${institutionCode}`,
+      description: `External M1 ${transferType} from ${institutionName ?? institutionCode} — ref ${reference}`,
       metadata: {
         m1ServerHost,
         m1ServerPort,
         institutionCode,
+        institutionName,
         m1ApiKeyMasked: m1ApiKey.slice(0, 4) + "****",
         m1SecretTokenMasked: m1SecretToken.slice(0, 4) + "****",
         sourceAccount,
         transferType,
         valueDate,
         authorizedBy,
+        verificationNotes,
+        fundSource: "EXTERNAL_M1_SERVER",
       },
     });
   });

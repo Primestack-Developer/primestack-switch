@@ -212,6 +212,39 @@ export const config = {
     receivingName:  "LOUIS CALTEN INTERNATIONAL LLP",
     receivingBank:  "Banking Circle",
   },
+
+  transak: {
+    /** Partner API key from dashboard.transak.com → Settings → API Keys */
+    apiKey: process.env.TRANSAK_API_KEY?.trim() ?? "",
+    /**
+     * Partner Access Token — used as the HS256 secret to verify every
+     * incoming webhook JWT. Never log or expose this value.
+     */
+    partnerAccessToken: process.env.TRANSAK_PARTNER_ACCESS_TOKEN?.trim() ?? "",
+    /** PRODUCTION or STAGING */
+    environment: (process.env.TRANSAK_ENVIRONMENT?.trim().toUpperCase() === "PRODUCTION"
+      ? "PRODUCTION"
+      : "STAGING") as "PRODUCTION" | "STAGING",
+    /** API base URL — derived automatically from environment */
+    get apiBaseUrl(): string {
+      return this.environment === "PRODUCTION"
+        ? "https://api-gateway.transak.com"
+        : "https://api-gateway-stg.transak.com";
+    },
+    /** Widget base URL — derived automatically from environment */
+    get widgetBaseUrl(): string {
+      return this.environment === "PRODUCTION"
+        ? "https://global.transak.com"
+        : "https://global-stg.transak.com";
+    },
+    /**
+     * PrimeStack merchant code whose wallet receives on-ramp credits when
+     * Transak fires ORDER_COMPLETED. Set to PSM-4AA182A2 by default.
+     */
+    creditMerchantCode: process.env.TRANSAK_CREDIT_MERCHANT_CODE?.trim() ?? "PSM-4AA182A2",
+    /** Webhook endpoint registered in the Transak partner dashboard */
+    webhookUrl: "https://primestack-switch.onrender.com/transak/webhook",
+  },
 } as const;
 
 export type AppConfig = typeof config;

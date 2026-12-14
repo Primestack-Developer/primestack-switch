@@ -1,4 +1,4 @@
-﻿import Fastify, { FastifyBaseLogger, FastifyInstance, FastifyRequest } from "fastify";
+﻿﻿﻿﻿import Fastify, { FastifyBaseLogger, FastifyInstance, FastifyRequest } from "fastify";
 import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
@@ -46,11 +46,13 @@ import { registerS2sEngineModule } from "./modules/s2s-engine/s2s-engine.module.
 import { registerT2tRoutes } from "./modules/t2t/t2t.routes.js";
 import { registerSupeModule } from "./modules/supe/supe.module.js";
 import { registerSwiftMtModule } from "./modules/swift-mt/swift-mt.module.js";
+import { registerPaymentsModule } from "./modules/payments/payments.module.js";
 import { registerSanctionsModule } from "./modules/sanctions/sanctions.module.js";
 import { registerStreamingModule } from "./modules/streaming/streaming.module.js";
 import { registerWebhookModule } from "./modules/webhooks/webhooks.module.js";
 import { registerVaultServerModule } from "./modules/vault-server/vault-server.module.js";
 import { registerStripeModule } from "./modules/stripe/stripe.module.js";
+import { registerTransakModule } from "./modules/transak/transak.module.js";
 
 /**
  * Probe Redis once at boot. Redis only backs optional caching and distributed
@@ -219,11 +221,13 @@ export async function createApp(): Promise<FastifyInstance> {
   registerT2tRoutes(app);
   registerSupeModule(app);
   registerSwiftMtModule(app);
+  registerPaymentsModule(app);
   registerSanctionsModule(app);
   registerStreamingModule(app);
   registerWebhookModule(app);
   registerVaultServerModule(app);
   registerStripeModule(app);
+  registerTransakModule(app);
 
   // ── Health Check ────────────────────────────────
   app.get("/health", async () => ({

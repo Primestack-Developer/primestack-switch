@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>BS-to-BS Connection Agreement — MCPRO KOOPERATION SRL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --brand:#0f4c81;--brand-light:#1a6bbf;--brand-dark:#093561;
+    --green:#15803d;--green-bg:#f0fdf4;--green-border:#86efac;
+    --blue-bg:#eff6ff;--blue-border:#bfdbfe;
+    --gold:#b45309;--gold-bg:#fefce8;--gold-border:#fde68a;
+    --gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-400:#94a3b8;
+    --gray-600:#475569;--gray-800:#1e293b;--gray-900:#0f172a;
+    --mono:'JetBrains Mono',monospace;
+  }
+  body{font-family:'Inter',sans-serif;background:#f0f4f8;color:var(--gray-800);font-size:14px;line-height:1.7}
+  .page{max-width:900px;margin:40px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(11,31,58,.12)}
+
+  /* HEADER */
+  .hero{background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 50%,var(--brand-light) 100%);color:#fff;padding:48px 60px 40px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:rgba(255,255,255,.04);border-radius:50%}
+  .hero-inner{position:relative;z-index:1}
+  .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;opacity:.6;margin-bottom:12px}
+  .hero h1{font-family:'Source Serif 4',Georgia,serif;font-size:26px;font-weight:700;line-height:1.25;margin-bottom:6px}
+  .hero h1 span{color:#93c5fd}
+  .hero-sub{font-size:12px;opacity:.7;margin-bottom:18px}
+  .hero-ref{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 18px;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.5px}
+
+  /* BODY */
+  .body{padding:48px 60px}
+  @media(max-width:640px){.hero{padding:32px 20px 28px}.body{padding:32px 20px}}
+
+  /* META */
+  .meta-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--gray-100);border-radius:10px;font-size:12px;color:var(--gray-600);margin-bottom:32px;flex-wrap:wrap;gap:8px}
+  .meta-bar strong{color:var(--gray-900)}
+
+  /* STATUS BANNER */
+  .status-banner{background:var(--green-bg);border:2px solid var(--green-border);border-radius:12px;padding:16px 20px;margin-bottom:28px;display:flex;align-items:center;gap:14px}
+  .status-dot{width:12px;height:12px;background:var(--green);border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px rgba(21,128,61,.2)}
+  .status-text strong{display:block;color:var(--green);font-size:14px;font-weight:700}
+  .status-text span{font-size:12px;color:var(--gray-600)}
+
+  /* TWO-COLUMN PARTY LAYOUT */
+  .parties{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px}
+  @media(max-width:620px){.parties{grid-template-columns:1fr}}
+  .party-card{border-radius:12px;padding:20px;border:2px solid}
+  .party-card.sender{border-color:var(--blue-border);background:var(--blue-bg)}
+  .party-card.receiver{border-color:var(--green-border);background:var(--green-bg)}
+  .party-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .party-card.sender .party-label{color:var(--brand)}
+  .party-card.receiver .party-label{color:var(--green)}
+  .party-name{font-family:'Source Serif 4',Georgia,serif;font-size:16px;font-weight:700;color:var(--gray-900);margin-bottom:4px}
+  .party-org{font-size:12px;color:var(--gray-600);margin-bottom:12px}
+  .party-row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+  .party-row:last-child{border-bottom:none}
+  .party-row span:first-child{color:var(--gray-400);font-weight:500}
+  .party-row span:last-child{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--gray-900);text-align:right;word-break:break-all;max-width:60%}
+
+  /* SECTION */
+  .section{margin-bottom:32px}
+  .section-title{font-family:'Source Serif 4',Georgia,serif;font-size:17px;font-weight:700;color:var(--brand-dark);margin-bottom:12px;padding-bottom:9px;border-bottom:2px solid var(--gray-200);display:flex;align-items:center;gap:10px}
+  .section-title .icon{width:30px;height:30px;background:var(--blue-bg);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+
+  /* TABLE */
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  .tbl th{background:var(--brand);color:#fff;padding:9px 14px;text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .tbl td{padding:9px 14px;border-bottom:1px solid var(--gray-200);vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl tr:nth-child(even) td{background:var(--gray-100)}
+  .tbl td:first-child{font-weight:600;color:var(--gray-900);width:200px;white-space:nowrap}
+  .tbl code{font-family:var(--mono);font-size:11px;background:var(--blue-bg);border:1px solid var(--blue-border);padding:2px 6px;border-radius:4px;color:var(--brand);word-break:break-all}
+  .ok{color:var(--green);font-weight:700}
+  .pending{color:var(--gold);font-weight:600}
+
+  /* BOX */
+  .box{border-radius:10px;padding:14px 18px;border:1px solid;margin:14px 0;font-size:13px;line-height:1.65}
+  .box.blue{background:var(--blue-bg);border-color:var(--blue-border);color:#1e40af}
+  .box.green{background:var(--green-bg);border-color:var(--green-border);color:#14532d}
+  .box.gold{background:var(--gold-bg);border-color:var(--gold-border);color:#78350f}
+  .box strong{font-weight:700}
+
+  /* IP HIGHLIGHT */
+  .ip-block{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  @media(max-width:580px){.ip-block{grid-template-columns:1fr}}
+  .ip-card{border-radius:10px;padding:16px;text-align:center;border:2px solid}
+  .ip-card.theirs{border-color:var(--blue-border);background:var(--blue-bg)}
+  .ip-card.ours{border-color:var(--green-border);background:var(--green-bg)}
+  .ip-card-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+  .ip-card.theirs .ip-card-label{color:var(--brand)}
+  .ip-card.ours .ip-card-label{color:var(--green)}
+  .ip-card-value{font-family:var(--mono);font-size:18px;font-weight:700;letter-spacing:.05em}
+  .ip-card.theirs .ip-card-value{color:var(--brand)}
+  .ip-card.ours .ip-card-value{color:var(--green)}
+  .ip-card-sub{font-size:11px;color:var(--gray-400);margin-top:5px}
+
+  /* STEPS */
+  .steps{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+  .step{display:flex;gap:14px;padding:14px 16px;background:var(--gray-100);border-radius:9px;border-left:4px solid var(--brand)}
+  .step-num{width:28px;height:28px;background:var(--brand);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+  .step-body strong{display:block;font-size:12.5px;font-weight:700;color:var(--gray-900);margin-bottom:3px}
+  .step-body p{font-size:12px;color:var(--gray-600);line-height:1.55}
+  .step-body code{font-family:var(--mono);font-size:11px;background:var(--blue-bg);padding:1px 5px;border-radius:4px;color:var(--brand)}
+
+  /* FOOTER */
+  .footer{background:var(--gray-900);color:#94a3b8;padding:28px 60px;text-align:center}
+  .footer-logo{font-size:15px;font-weight:700;color:#e2e8f0;margin-bottom:3px}
+  .footer-powered{font-size:11px;color:#475569;margin-bottom:14px;letter-spacing:.3px}
+  .footer-address{font-size:12px;line-height:1.9;margin-bottom:12px}
+  .footer-contact{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:14px}
+  .footer-contact a{font-size:12px;color:#93c5fd;text-decoration:none}
+  .footer-divider{border:none;border-top:1px solid #1e293b;margin:12px 0}
+  .footer-legal{font-size:11px;color:#475569;line-height:1.8}
+
+  p{font-size:13.5px;color:var(--gray-800);margin-bottom:10px;line-height:1.7}
+  hr{border:none;border-top:1px solid var(--gray-200);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Official Connection Document</div>
+      <h1>BS-to-BS Server Connection<br/><span>MCPRO KOOPERATION SRL</span></h1>
+      <div class="hero-sub">PrimeStack Global Server Network — Institutional Bank Server Connection Agreement</div>
+      <div class="hero-ref">REF: PGSN-BS2BS-MCPRO-DEC2026</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="meta-bar">
+      <span><strong>Document Type:</strong> BS-to-BS Server Connection Agreement</span>
+      <span><strong>Date:</strong> December 2026</span>
+      <span><strong>Terminal:</strong> EP022162</span>
+    </div>
+
+    <!-- STATUS -->
+    <div class="status-banner">
+      <div class="status-dot"></div>
+      <div class="status-text">
+        <strong>✅ Connection Active — Both IPs Whitelisted</strong>
+        <span>MCPRO Server IPs (81.137.11.198 and 202.78.201.100) are live in the T2T allowlist. Ready for POST /t2t/ping connectivity test.</span>
+      </div>
+    </div>
+
+    <!-- PARTIES -->
+    <div class="parties">
+      <div class="party-card sender">
+        <div class="party-label">📤 Sending Party</div>
+        <div class="party-name">MCPRO KOOPERATION SRL</div>
+        <div class="party-org">Banca Transilvania — Romania</div>
+        <div class="party-row"><span>Company ID</span><span>7252019</span></div>
+        <div class="party-row"><span>Reg Number</span><span>ROONRCJ31/725/2019</span></div>
+        <div class="party-row"><span>Address</span><span>Satiaz, Comuna Plopis, Jud. Salaj, Romania</span></div>
+        <div class="party-row"><span>Representative</span><span>Jaloliddin Fayziev</span></div>
+        <div class="party-row"><span>Title</span><span>Assistant Director</span></div>
+        <div class="party-row"><span>Passport</span><span>FB2519930 (Uzbekistan)</span></div>
+        <div class="party-row"><span>Global ID</span><span>YP58001</span></div>
+        <div class="party-row"><span>Server ID</span><span>YP58001/204</span></div>
+      </div>
+      <div class="party-card receiver">
+        <div class="party-label">📥 Receiving Party</div>
+        <div class="party-name">PrimeStack Technologies LLC</div>
+        <div class="party-org">PrimeStack Global Server Network — USA</div>
+        <div class="party-row"><span>Terminal ID</span><span>EP022162</span></div>
+        <div class="party-row"><span>MSN</span><span>PSM-4AA182A2</span></div>
+        <div class="party-row"><span>Merchant</span><span>M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</span></div>
+        <div class="party-row"><span>Bank</span><span>ICICI Bank</span></div>
+        <div class="party-row"><span>Account</span><span>029905003783</span></div>
+        <div class="party-row"><span>SWIFT</span><span>ICICINBBXXX</span></div>
+        <div class="party-row"><span>MID</span><span>100000000036000</span></div>
+        <div class="party-row"><span>Address</span><span>1500 Grand Station St, Denver CO 80203, USA</span></div>
+      </div>
+    </div>
+
+    <hr/>
+
+    <!-- BANK DETAILS — MCPRO -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🏦</div>MCPRO Bank Details</div>
+      <table class="tbl">
+        <thead><tr><th>Field</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Bank Name</td><td><code>BANCA TRANSILVANIA</code></td></tr>
+          <tr><td>Bank Address</td><td>Str. Calea Dorobantilor Nr. 30-36, 400117 Cluj-Napoca, Romania</td></tr>
+          <tr><td>Account Name</td><td><code>MCPRO KOOPERATION SRL</code></td></tr>
+          <tr><td>Account Number</td><td><code>0682311501</code></td></tr>
+          <tr><td>IBAN</td><td><code>RO97BTRLEURCRT0682311501</code></td></tr>
+          <tr><td>SWIFT / BIC</td><td><code>BTRLRO22XXX</code></td></tr>
+          <tr><td>Sort Code</td><td><code>080</code></td></tr>
+          <tr><td>Beneficiary Number</td><td><code>0356412985</code></td></tr>
+          <tr><td>Identity Code</td><td><code>4119055061</code></td></tr>
+          <tr><td>Bank Officer</td><td><span class="pending">TBA — to be provided</span></td></tr>
+          <tr><td>Bank Email</td><td><span class="pending">TBA — to be provided</span></td></tr>
+          <tr><td>Bank Tel</td><td><span class="pending">TBA — to be provided</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr/>
+
+    <!-- SERVER CONNECTION DETAILS -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🖥</div>Server Connection Details — Both Sides</div>
+
+      <div class="ip-block">
+        <div class="ip-card theirs">
+          <div class="ip-card-label">📤 MCPRO Primary Server IP</div>
+          <div class="ip-card-value">81.137.11.198</div>
+          <div class="ip-card-sub">Server ID: YP58001/204 · Port: TBA</div>
+          <div style="margin-top:8px;font-size:11px;color:var(--green);font-weight:600">✓ Whitelisted on PrimeStack</div>
+        </div>
+        <div class="ip-card theirs">
+          <div class="ip-card-label">🌐 MCPRO Global IP</div>
+          <div class="ip-card-value">202.78.201.100</div>
+          <div class="ip-card-sub">Global ID: YP58001</div>
+          <div style="margin-top:8px;font-size:11px;color:var(--green);font-weight:600">✓ Whitelisted on PrimeStack</div>
+        </div>
+        <div class="ip-card ours">
+          <div class="ip-card-label">📥 PrimeStack Server IP</div>
+          <div class="ip-card-value">217.165.17.194</div>
+          <div class="ip-card-sub">Terminal EP022162 · Port 443</div>
+          <div style="margin-top:8px;font-size:11px;color:var(--brand);font-weight:600">← Add this to MCPRO allowlist</div>
+        </div>
+        <div class="ip-card ours">
+          <div class="ip-card-label">🌐 PrimeStack API Endpoint</div>
+          <div class="ip-card-value" style="font-size:12px;letter-spacing:0">primestack-switch.onrender.com</div>
+          <div class="ip-card-sub">HTTPS Port 443 / TLS 1.2+</div>
+          <div style="margin-top:8px;font-size:11px;color:var(--brand);font-weight:600">← Add this to MCPRO allowlist</div>
+        </div>
+      </div>
+
+      <table class="tbl" style="margin-top:16px">
+        <thead><tr><th>Parameter</th><th>MCPRO Value</th><th>PrimeStack Value</th></tr></thead>
+        <tbody>
+          <tr><td>Primary Server IP</td><td><code>81.137.11.198</code></td><td><code>217.165.17.194</code></td></tr>
+          <tr><td>Secondary / Global IP</td><td><code>202.78.201.100</code></td><td>—</td></tr>
+          <tr><td>Port</td><td><span class="pending">TBA</span></td><td><code>443</code></td></tr>
+          <tr><td>Protocol</td><td>TBA</td><td><code>HTTPS / TLS 1.2+</code></td></tr>
+          <tr><td>Server ID</td><td><code>YP58001/204</code></td><td><code>EP022162</code></td></tr>
+          <tr><td>Global ID</td><td><code>YP58001</code></td><td><code>PSM-4AA182A2</code></td></tr>
+          <tr><td>Whitelist Status</td><td><span class="ok">✓ Active on PrimeStack</span></td><td><span class="pending">Pending — MCPRO to add 217.165.17.194</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr/>
+
+    <!-- AUTHENTICATION CREDENTIALS -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🔐</div>PrimeStack Authentication Credentials</div>
+      <p>These credentials are issued to MCPRO KOOPERATION SRL for signing all API requests to PrimeStack Global Server Network. The secret must be stored securely on MCPRO's server — never transmitted in plaintext.</p>
+
+      <table class="tbl">
+        <thead><tr><th>Field</th><th>Value</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Key ID</td><td><code>psk_ep022162_001</code></td><td>Send in every request as <code>x-primestack-key-id</code></td></tr>
+          <tr><td>Algorithm</td><td><code>HMAC-SHA256</code></td><td>Standard HMAC, output as hex string</td></tr>
+          <tr><td>API Base URL</td><td><code>https://primestack-switch.onrender.com</code></td><td>All calls go here</td></tr>
+          <tr><td>Ping Endpoint</td><td><code>POST /t2t/ping</code></td><td>Test before sending funds</td></tr>
+          <tr><td>Transfer Endpoint</td><td><code>POST /t2t/transfer</code></td><td>Execute BS-to-BS transfer</td></tr>
+          <tr><td>HMAC Secret</td><td><code>b9b0e96a875a897d1034296b...feb1</code></td><td>⚠️ Delivered separately — store in vault only</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box gold" style="margin-top:14px">
+        <strong>⚠️ Secret delivery:</strong> The full HMAC secret is delivered to MCPRO's authorized technical contact through a separate secure channel. It must never be shared by email, chat, or any unsecured method. Store it only in a server-side secrets vault.
+      </div>
+    </div>
+
+    <hr/>
+
+    <!-- NEXT STEPS -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🚀</div>Next Steps to Activate the Connection</div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>MCPRO: Whitelist PrimeStack IP</strong>
+            <p>Add <code>217.165.17.194</code> port <code>443</code> to your server's firewall and IP allowlist. Without this, PrimeStack cannot reach your server for callback verification.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>MCPRO: Confirm server port and login IP</strong>
+            <p>Provide the <span class="pending">TBA</span> fields: server port, bank officer name, bank email, bank tel, reference number, and IP login to server. Send through secure channel.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>MCPRO: Run connectivity ping</strong>
+            <p>From server IP <code>81.137.11.198</code>, call <code>POST https://primestack-switch.onrender.com/t2t/ping</code> with HMAC-signed headers. Response must return <code>whitelisted: true</code>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>PrimeStack: Fund the terminal</strong>
+            <p>Terminal EP022162 currently has zero balance. Funds must be credited before any outbound transfer can be executed. Admin will process the initial credit after ping confirmation.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong>Execute BS-to-BS Transfer</strong>
+            <p>Call <code>POST /t2t/transfer</code> with signed HMAC headers, source terminal, destination terminal, amount, currency, and a unique idempotency key. Reference: <code>SSTS-100M-PRMSTK12122026</code>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <strong>Receive Journal Entry Reference</strong>
+            <p>A <code>201 COMPLETED</code> response with <code>journalEntryRef: JE-TRF-...</code> confirms the transfer is posted to the immutable ledger. Both parties reconcile against this reference.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr/>
+
+    <!-- PENDING ITEMS -->
+    <div class="section">
+      <div class="section-title"><div class="icon">⏳</div>Pending Items — Action Required from MCPRO</div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Item</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Add PrimeStack IP 217.165.17.194 to MCPRO allowlist</td><td><span class="pending">⏳ Pending</span></td><td>MCPRO IT team</td></tr>
+          <tr><td>2</td><td>Provide server port number</td><td><span class="pending">⏳ TBA</span></td><td>MCPRO technical contact</td></tr>
+          <tr><td>3</td><td>Provide bank officer name, email, telephone</td><td><span class="pending">⏳ TBA</span></td><td>MCPRO compliance</td></tr>
+          <tr><td>4</td><td>Provide transfer reference number</td><td><span class="pending">⏳ TBA</span></td><td>MCPRO treasury</td></tr>
+          <tr><td>5</td><td>Provide IP login to server</td><td><span class="pending">⏳ TBA</span></td><td>MCPRO IT team</td></tr>
+          <tr><td>6</td><td>Run POST /t2t/ping and confirm whitelisted: true</td><td><span class="pending">⏳ Pending step 1</span></td><td>MCPRO server</td></tr>
+          <tr><td>7</td><td>PrimeStack IPs whitelisted on MCPRO side</td><td><span class="ok">✓ Done (PrimeStack side)</span></td><td>Complete</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- IMPORTANT NOTE -->
+    <div class="box gold">
+      <strong>🔐 Authentication Note:</strong> This BS-to-BS connection uses <strong>HMAC-SHA256 signed request headers only</strong>. There is no OTP, no release code, no access code, no SMS verification, and no MT instrument download as part of the PrimeStack authentication flow. Any request for such codes is not part of this connection procedure.
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">PrimeStack Global Server Network</div>
+    <div class="footer-powered">Powered by PrimeStack Technologies LLC</div>
+    <div class="footer-address">
+      1500 Grand Station St, Denver, Colorado 80203, United States of America
+    </div>
+    <div class="footer-contact">
+      <a href="mailto:info@primestacktechnologies.com">✉ info@primestacktechnologies.com</a>
+      <a href="tel:+16282075215">📞 +1 (628) 207-5215</a>
+      <a href="https://primestack-switch.onrender.com">🌐 primestack-switch.onrender.com</a>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-legal">
+      Document Ref: PGSN-BS2BS-MCPRO-DEC2026 · Terminal EP022162 · December 2026<br/>
+      Confidential — For authorized parties only. © 2026 PrimeStack Technologies LLC.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

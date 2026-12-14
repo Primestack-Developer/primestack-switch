@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Wire Transfer Instructions | PrimeStack Global Server Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --brand:#0f4c81;--brand-light:#1a6bbf;--brand-dark:#093561;
+    --green:#15803d;--green-bg:#f0fdf4;--green-border:#86efac;
+    --blue-bg:#eff6ff;--blue-border:#bfdbfe;
+    --gold:#b45309;--gold-bg:#fefce8;--gold-border:#fde68a;
+    --gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-400:#94a3b8;
+    --gray-600:#475569;--gray-800:#1e293b;--gray-900:#0f172a;
+    --mono:'JetBrains Mono',monospace;
+  }
+  body{font-family:'Inter',sans-serif;background:#f0f4f8;color:var(--gray-800);font-size:14px;line-height:1.7;padding:0}
+  .page{max-width:860px;margin:36px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(11,31,58,.13)}
+
+  /* HEADER */
+  .hero{background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 50%,var(--brand-light) 100%);color:#fff;padding:46px 60px 38px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:rgba(255,255,255,.04);border-radius:50%}
+  .hero::after{content:'';position:absolute;left:-60px;bottom:-60px;width:200px;height:200px;background:rgba(255,255,255,.03);border-radius:50%}
+  .hero-inner{position:relative;z-index:1}
+  .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;opacity:.6;margin-bottom:12px}
+  .hero h1{font-family:'Source Serif 4',Georgia,serif;font-size:28px;font-weight:700;line-height:1.2;margin-bottom:8px}
+  .hero h1 span{color:#93c5fd}
+  .hero-sub{font-size:13px;opacity:.75;margin-bottom:20px;max-width:540px;margin-left:auto;margin-right:auto}
+  .hero-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .hero-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;letter-spacing:.3px}
+
+  /* BODY */
+  .body{padding:48px 60px}
+  @media(max-width:640px){.hero{padding:32px 20px 28px}.body{padding:32px 20px}}
+
+  /* ALERT BANNER */
+  .alert{border-radius:10px;padding:14px 18px;border:1px solid;margin-bottom:24px;font-size:13px;line-height:1.65}
+  .alert.blue{background:var(--blue-bg);border-color:var(--blue-border);color:#1e40af}
+  .alert.gold{background:var(--gold-bg);border-color:var(--gold-border);color:#78350f}
+  .alert.green{background:var(--green-bg);border-color:var(--green-border);color:#14532d}
+  .alert strong{font-weight:700}
+
+  /* SECTION */
+  .section{margin-bottom:32px}
+  .section-title{font-family:'Source Serif 4',Georgia,serif;font-size:17px;font-weight:700;color:var(--brand-dark);margin-bottom:14px;padding-bottom:9px;border-bottom:2px solid var(--gray-200);display:flex;align-items:center;gap:10px}
+  .section-title .icon{width:30px;height:30px;background:var(--blue-bg);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+
+  /* MAIN BANK CARD */
+  .bank-card{background:linear-gradient(135deg,var(--brand-dark),var(--brand));color:#fff;border-radius:14px;padding:28px 32px;margin-bottom:28px;position:relative;overflow:hidden}
+  .bank-card::after{content:'WIRE';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:80px;font-weight:800;opacity:.05;letter-spacing:-3px}
+  .bank-card-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.55;margin-bottom:12px}
+  .bank-card-name{font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:700;margin-bottom:3px}
+  .bank-card-bank{font-size:13px;opacity:.7;margin-bottom:22px}
+  .bank-card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:560px){.bank-card-grid{grid-template-columns:1fr}}
+  .bank-field{background:rgba(255,255,255,.1);border-radius:8px;padding:11px 14px}
+  .bank-field-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;opacity:.55;margin-bottom:4px}
+  .bank-field-value{font-family:var(--mono);font-size:13px;font-weight:600;word-break:break-all}
+  .bank-field-value.large{font-size:16px;letter-spacing:.05em;color:#93c5fd}
+  .bank-field.span2{grid-column:span 2}
+  @media(max-width:560px){.bank-field.span2{grid-column:span 1}}
+
+  /* TABLE */
+  .tbl{width:100%;border-collapse:collapse;font-size:13px;border-radius:10px;overflow:hidden;border:1px solid var(--gray-200)}
+  .tbl thead{background:var(--brand)}
+  .tbl th{padding:10px 14px;text-align:left;color:#fff;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .tbl td{padding:11px 14px;border-bottom:1px solid var(--gray-200);vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl tr:nth-child(even) td{background:var(--gray-100)}
+  .tbl td:first-child{font-weight:600;color:var(--gray-900);width:220px;white-space:nowrap}
+  .tbl code{font-family:var(--mono);font-size:12px;background:var(--blue-bg);border:1px solid var(--blue-border);padding:2px 7px;border-radius:4px;color:var(--brand);word-break:break-all}
+
+  /* STEPS */
+  .steps{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+  .step{display:flex;gap:14px;padding:14px 16px;background:var(--gray-100);border-radius:9px;border-left:4px solid var(--brand)}
+  .step-num{width:28px;height:28px;background:var(--brand);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+  .step-body strong{display:block;font-size:13px;font-weight:700;color:var(--gray-900);margin-bottom:3px}
+  .step-body p{font-size:12px;color:var(--gray-600);line-height:1.6}
+
+  /* AMOUNT BOX */
+  .amount-box{background:var(--green-bg);border:2px solid var(--green-border);border-radius:12px;padding:20px 24px;text-align:center;margin:20px 0}
+  .amount-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:8px}
+  .amount-value{font-family:var(--mono);font-size:32px;font-weight:800;color:var(--green);letter-spacing:.03em}
+  .amount-note{font-size:12px;color:var(--gray-600);margin-top:6px}
+
+  /* REF BOX */
+  .ref-box{background:var(--blue-bg);border:2px solid var(--blue-border);border-radius:10px;padding:16px 20px;margin:16px 0}
+  .ref-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--brand);margin-bottom:6px}
+  .ref-value{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--brand);letter-spacing:.05em}
+  .ref-note{font-size:11px;color:var(--gray-600);margin-top:4px}
+
+  /* DIVIDER */
+  hr{border:none;border-top:1px solid var(--gray-200);margin:28px 0}
+
+  /* PRINT */
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;border-radius:0;margin:0}
+    .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .bank-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .no-print{display:none}
+  }
+
+  /* FOOTER */
+  .footer{background:var(--gray-900);color:#94a3b8;padding:28px 60px;text-align:center}
+  .footer-logo{font-size:15px;font-weight:700;color:#e2e8f0;margin-bottom:3px}
+  .footer-powered{font-size:11px;color:#475569;margin-bottom:14px;letter-spacing:.3px}
+  .footer-address{font-size:12px;line-height:1.9;margin-bottom:12px}
+  .footer-contact{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:14px}
+  .footer-contact a{font-size:12px;color:#93c5fd;text-decoration:none}
+  .footer-divider{border:none;border-top:1px solid #1e293b;margin:12px 0}
+  .footer-legal{font-size:11px;color:#475569;line-height:1.8}
+
+  p{font-size:13.5px;color:var(--gray-800);margin-bottom:10px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Official Banking Document</div>
+      <h1>Wire Transfer <span>Instructions</span></h1>
+      <div class="hero-sub">Complete beneficiary bank details and transfer instructions for sending funds to PrimeStack Global Server Network</div>
+      <div class="hero-badges">
+        <span class="hero-badge">🏦 ICICI Bank</span>
+        <span class="hero-badge">🌐 SWIFT / Wire</span>
+        <span class="hero-badge">🇮🇳 ACH / UPI</span>
+        <span class="hero-badge">💱 Multi-Currency</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- IMPORTANT NOTE -->
+    <div class="alert blue">
+      <strong>📌 Important:</strong> Please use the exact beneficiary name and reference number as shown in this document. Any discrepancy may cause the transfer to be delayed or returned. Contact us before sending if you need to modify any details.
+    </div>
+
+    <!-- MAIN BANK DETAILS CARD -->
+    <div class="bank-card">
+      <div class="bank-card-eyebrow">🏦 Beneficiary Bank Details</div>
+      <div class="bank-card-name">M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</div>
+      <div class="bank-card-bank">ICICI Bank — Jayanagar 9th Block, Bengaluru, India</div>
+      <div class="bank-card-grid">
+        <div class="bank-field">
+          <div class="bank-field-label">Account Name</div>
+          <div class="bank-field-value">M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</div>
+        </div>
+        <div class="bank-field">
+          <div class="bank-field-label">Account Number</div>
+          <div class="bank-field-value large">029905003783</div>
+        </div>
+        <div class="bank-field">
+          <div class="bank-field-label">SWIFT Code (International)</div>
+          <div class="bank-field-value large">ICICINBBXXX</div>
+        </div>
+        <div class="bank-field">
+          <div class="bank-field-label">SWIFT Code (NRI)</div>
+          <div class="bank-field-value">ICICINBBNRI</div>
+        </div>
+        <div class="bank-field">
+          <div class="bank-field-label">IFSC Code (India Domestic)</div>
+          <div class="bank-field-value">ICIC0009299</div>
+        </div>
+        <div class="bank-field">
+          <div class="bank-field-label">Bank Name</div>
+          <div class="bank-field-value">ICICI Bank Ltd.</div>
+        </div>
+        <div class="bank-field span2">
+          <div class="bank-field-label">Bank Address</div>
+          <div class="bank-field-value">Jayanagar 9th Block, Bengaluru — 560041, Karnataka, India</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL TABLE -->
+    <div class="section">
+      <div class="section-title"><div class="icon">📋</div>Complete Beneficiary Details</div>
+      <table class="tbl">
+        <thead><tr><th>Field</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Beneficiary Name</td><td><code>M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</code></td></tr>
+          <tr><td>Account Number</td><td><code>029905003783</code></td></tr>
+          <tr><td>Bank Name</td><td><code>ICICI Bank Ltd.</code></td></tr>
+          <tr><td>Bank Branch</td><td><code>Jayanagar 9th Block, Bengaluru</code></td></tr>
+          <tr><td>Bank Address</td><td><code>Jayanagar 9th Block, Bengaluru — 560041, Karnataka, India</code></td></tr>
+          <tr><td>SWIFT BIC (International Wire)</td><td><code>ICICINBBXXX</code></td></tr>
+          <tr><td>SWIFT BIC (NRI Transfer)</td><td><code>ICICINBBNRI</code></td></tr>
+          <tr><td>IFSC Code (India / Domestic)</td><td><code>ICIC0009299</code></td></tr>
+          <tr><td>VPA / UPI (India)</td><td><code>MSUNITEDSOLARANDWINDPOWERTECHNOLOGIES.eazypay1@icici</code></td></tr>
+          <tr><td>Merchant ID (MID)</td><td><code>100000000036000</code></td></tr>
+          <tr><td>Terminal ID</td><td><code>EP022162</code></td></tr>
+          <tr><td>Currency</td><td><code>USD · EUR · GBP · AED · INR</code></td></tr>
+          <tr><td>Country</td><td><code>India (IN)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr/>
+
+    <!-- TRANSFER DETAILS -->
+    <div class="section">
+      <div class="section-title"><div class="icon">💸</div>Transfer Details</div>
+
+      <div class="ref-box">
+        <div class="ref-label">📎 Payment Reference / Remittance Information</div>
+        <div class="ref-value">SSTS-100M-PRMSTK12122026</div>
+        <div class="ref-note">Include this reference exactly as shown in the wire transfer remittance / payment details field. This allows us to match your payment to your account instantly.</div>
+      </div>
+
+      <table class="tbl" style="margin-top:16px">
+        <thead><tr><th>Field</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Beneficiary Reference</td><td><code>SSTS-100M-PRMSTK12122026</code></td></tr>
+          <tr><td>Purpose of Transfer</td><td>BS-to-BS Institutional Settlement — PrimeStack Global Server Network</td></tr>
+          <tr><td>Ordering Institution</td><td>MCPRO KOOPERATION SRL — Banca Transilvania, Romania</td></tr>
+          <tr><td>Ordering Account</td><td><code>RO97BTRLEURCRT0682311501</code></td></tr>
+          <tr><td>Ordering BIC</td><td><code>BTRLRO22XXX</code></td></tr>
+          <tr><td>Value Date</td><td>As agreed — confirm before transfer</td></tr>
+          <tr><td>Charge Type</td><td>SHA (shared charges) or OUR (sender pays all)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr/>
+
+    <!-- HOW TO SEND -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🚀</div>How to Send the Wire Transfer</div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Log into your bank's wire transfer portal</strong>
+            <p>Use Banca Transilvania's online banking or contact your bank officer directly to initiate an international wire transfer (SWIFT).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Enter the beneficiary details exactly as shown</strong>
+            <p>Beneficiary Name: <strong>M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</strong><br/>Account: <strong>029905003783</strong><br/>SWIFT: <strong>ICICINBBXXX</strong><br/>Bank: <strong>ICICI Bank Ltd., Bengaluru, India</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Add the payment reference in the remittance field</strong>
+            <p>In the "Payment Details", "Reference", or "Remittance Information" field, enter exactly: <strong>SSTS-100M-PRMSTK12122026</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Confirm and send</strong>
+            <p>Review all details carefully. Once submitted, share the SWIFT confirmation / MT103 reference number with PrimeStack at <strong>info@primestacktechnologies.com</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong>PrimeStack confirms receipt</strong>
+            <p>Once the funds appear on the ICICI bank statement, our treasury officer will confirm receipt, post the ledger credit, and notify you with the journal entry reference.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr/>
+
+    <!-- TRANSFER METHODS -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🌐</div>Supported Transfer Methods</div>
+      <table class="tbl">
+        <thead><tr><th>Method</th><th>Use When</th><th>Key Details</th></tr></thead>
+        <tbody>
+          <tr><td>SWIFT Wire</td><td>International transfer from any country</td><td>SWIFT BIC: <code>ICICINBBXXX</code> — standard international wire</td></tr>
+          <tr><td>SWIFT NRI</td><td>NRI / overseas Indian transfer</td><td>SWIFT BIC: <code>ICICINBBNRI</code> — for NRI-designated accounts</td></tr>
+          <tr><td>ACH / NEFT / RTGS</td><td>Domestic India transfer</td><td>IFSC: <code>ICIC0009299</code> — same-day RTGS for large amounts</td></tr>
+          <tr><td>UPI</td><td>Instant India mobile payment</td><td>VPA: <code>MSUNITEDSOLARANDWINDPOWERTECHNOLOGIES.eazypay1@icici</code></td></tr>
+          <tr><td>SEPA</td><td>Euro transfer within EU/EEA</td><td>Contact us for EUR IBAN details</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr/>
+
+    <!-- IMPORTANT NOTES -->
+    <div class="section">
+      <div class="section-title"><div class="icon">⚠️</div>Important Notes</div>
+
+      <div class="alert gold">
+        <strong>⚠️ Verify before sending:</strong> Always verify the beneficiary account number and SWIFT code with our team through a secondary channel before initiating a large transfer. We will never ask you to change bank details by email or chat message.
+      </div>
+
+      <div class="alert green" style="margin-top:12px">
+        <strong>✅ After sending:</strong> Please email the SWIFT MT103 confirmation or bank transfer receipt to <strong>info@primestacktechnologies.com</strong> with the subject line <strong>"Wire Transfer — SSTS-100M-PRMSTK12122026"</strong>. This allows us to match and confirm your payment same day.
+      </div>
+
+      <table class="tbl" style="margin-top:16px">
+        <thead><tr><th>Note</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Processing time</td><td>SWIFT international wire: 1–3 business days. RTGS India: same day.</td></tr>
+          <tr><td>Minimum transfer</td><td>No minimum — confirm amount with your PrimeStack contact</td></tr>
+          <tr><td>Currency</td><td>USD preferred for international transfers. EUR, GBP, AED, INR also accepted.</td></tr>
+          <tr><td>Correspondent bank</td><td>ICICI Bank uses its own correspondent network — no intermediate bank required for most SWIFT routes</td></tr>
+          <tr><td>Confirmation required</td><td>Share MT103 reference after sending so PrimeStack can confirm receipt</td></tr>
+          <tr><td>Questions</td><td>Email info@primestacktechnologies.com or call +1 (628) 207-5215</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PRINT BUTTON -->
+    <div style="text-align:center;margin-top:24px" class="no-print">
+      <button onclick="window.print()" style="background:var(--brand);color:#fff;border:none;border-radius:8px;padding:12px 32px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">🖨 Print / Save as PDF</button>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">PrimeStack Global Server Network</div>
+    <div class="footer-powered">Powered by PrimeStack Technologies LLC</div>
+    <div class="footer-address">
+      1500 Grand Station St, Denver, Colorado 80203<br/>
+      United States of America
+    </div>
+    <div class="footer-contact">
+      <a href="mailto:info@primestacktechnologies.com">✉ info@primestacktechnologies.com</a>
+      <a href="tel:+16282075215">📞 +1 (628) 207-5215</a>
+      <a href="https://primestack-switch.onrender.com">🌐 primestack-switch.onrender.com</a>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-legal">
+      Wire Transfer Instructions — Terminal EP022162 — December 2026<br/>
+      Beneficiary: M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES — ICICI Bank — Account 029905003783<br/>
+      © 2026 PrimeStack Technologies LLC. All rights reserved.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

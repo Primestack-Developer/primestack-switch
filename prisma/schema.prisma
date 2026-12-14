@@ -1397,6 +1397,61 @@ model RiskScore {
 }
 
 // ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+// TRANSAK ΓÇö CRYPTO ON-RAMP / OFF-RAMP ORDERS
+// ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+/// Tracks every Transak order notified via webhook.
+/// On ORDER_COMPLETED the service posts a ledger credit to the
+/// configured merchant wallet.
+model TransakOrder {
+  id                String   @id @default(uuid())
+  transakOrderId    String   @unique              // Transak's own order UUID
+  eventId           String                        // ORDER_CREATED, ORDER_PROCESSING, ORDER_COMPLETED, ORDER_FAILED, etc.
+  status            String                        // AWAITING_PAYMENT_FROM_USER, PROCESSING, COMPLETED, FAILED, etc.
+  orderType         String   @default("BUY")      // BUY (on-ramp) | SELL (off-ramp)
+
+  // Fiat side
+  fiatCurrency      String
+  fiatAmount        Decimal  @db.Decimal(20, 4)
+  totalFeeInFiat    Decimal? @db.Decimal(20, 4)
+
+  // Crypto side
+  cryptoCurrency    String
+  cryptoAmount      Decimal? @db.Decimal(30, 10)
+  network           String?
+
+  // Destination
+  walletAddress     String?
+
+  // Partner correlation
+  partnerOrderId    String?
+  partnerUserId     String?
+
+  // Ledger reference — set when ORDER_COMPLETED credit is posted
+  journalEntryRef   String?
+  ledgerCredited    Boolean  @default(false)
+
+  // Raw payload stored for audit
+  rawPayload        Json?
+
+  // Timestamps from Transak
+  transakCreatedAt  DateTime?
+  transakUpdatedAt  DateTime?
+
+  // Local timestamps
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([status])
+  @@index([orderType])
+  @@index([fiatCurrency])
+  @@index([cryptoCurrency])
+  @@index([ledgerCredited])
+  @@index([createdAt])
+  @@index([partnerOrderId])
+}
+
+// ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 // TREASURY ΓÇö CONNECTION CONFIG, FLOAT, LIQUIDITY, RESERVES
 // ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 

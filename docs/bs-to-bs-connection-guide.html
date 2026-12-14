@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>BS-to-BS Server Connection Guide | PrimeStack Global Server Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --brand:#0f4c81;--brand-light:#1a6bbf;--brand-dark:#093561;
+    --green:#15803d;--green-bg:#f0fdf4;--green-border:#86efac;
+    --blue-bg:#eff6ff;--blue-border:#bfdbfe;
+    --gold:#b45309;--gold-bg:#fefce8;--gold-border:#fde68a;
+    --gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-400:#94a3b8;
+    --gray-600:#475569;--gray-800:#1e293b;--gray-900:#0f172a;
+    --mono:'JetBrains Mono',monospace;
+  }
+  body{font-family:'Inter',sans-serif;background:#f0f4f8;color:var(--gray-800);font-size:14px;line-height:1.7;padding:0}
+
+  /* ── PAGE ── */
+  .page{max-width:900px;margin:40px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(11,31,58,.12)}
+
+  /* ── HEADER ── */
+  .hero{background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 50%,var(--brand-light) 100%);color:#fff;padding:52px 60px 44px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:rgba(255,255,255,.04);border-radius:50%}
+  .hero::after{content:'';position:absolute;left:-60px;bottom:-60px;width:200px;height:200px;background:rgba(255,255,255,.03);border-radius:50%}
+  .hero-inner{position:relative;z-index:1}
+  .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+  .hero h1{font-family:'Source Serif 4',Georgia,serif;font-size:28px;font-weight:700;letter-spacing:-.4px;line-height:1.25;margin-bottom:8px}
+  .hero h1 span{color:#93c5fd}
+  .hero-sub{font-size:13px;opacity:.75;margin-bottom:22px;max-width:580px;margin-left:auto;margin-right:auto}
+  .hero-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .hero-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;letter-spacing:.3px}
+
+  /* ── BODY ── */
+  .body{padding:52px 60px}
+  @media(max-width:640px){.hero{padding:36px 24px 32px}.body{padding:36px 24px}}
+
+  /* ── META BAR ── */
+  .meta-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--gray-100);border-radius:10px;font-size:12px;color:var(--gray-600);margin-bottom:36px;flex-wrap:wrap;gap:8px}
+  .meta-bar strong{color:var(--gray-900)}
+
+  /* ── SERVER IDENTITY CARD ── */
+  .server-card{background:linear-gradient(135deg,var(--brand-dark),var(--brand));border-radius:14px;padding:28px 32px;color:#fff;margin-bottom:32px;position:relative;overflow:hidden}
+  .server-card::after{content:'SERVER';position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:72px;font-weight:800;opacity:.05;letter-spacing:-2px;font-family:'Source Serif 4',Georgia,serif}
+  .server-card-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:16px}
+  .server-card-name{font-family:'Source Serif 4',Georgia,serif;font-size:22px;font-weight:700;margin-bottom:4px}
+  .server-card-org{font-size:13px;opacity:.7;margin-bottom:24px}
+  .server-card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:580px){.server-card-grid{grid-template-columns:1fr}}
+  .server-field{background:rgba(255,255,255,.1);border-radius:8px;padding:12px 14px}
+  .server-field-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;opacity:.6;margin-bottom:5px}
+  .server-field-value{font-family:var(--mono);font-size:13px;font-weight:600;word-break:break-all}
+  .server-field-value.ip{font-size:18px;color:#93c5fd;letter-spacing:.05em}
+  .server-field-value.sm{font-size:11px}
+
+  /* ── SECTION ── */
+  .section{margin-bottom:36px}
+  .section-title{font-family:'Source Serif 4',Georgia,serif;font-size:18px;font-weight:700;color:var(--brand-dark);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--gray-200);display:flex;align-items:center;gap:10px}
+  .section-title .icon{width:32px;height:32px;background:var(--blue-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+
+  /* ── CREDS TABLE ── */
+  .creds{width:100%;border-collapse:collapse;font-size:13px}
+  .creds th{background:var(--brand);color:#fff;padding:10px 14px;text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .creds td{padding:10px 14px;border-bottom:1px solid var(--gray-200);vertical-align:top}
+  .creds tr:last-child td{border-bottom:none}
+  .creds tr:nth-child(even) td{background:var(--gray-100)}
+  .creds td:first-child{font-weight:600;color:var(--gray-900);width:220px;white-space:nowrap}
+  .creds code{font-family:var(--mono);font-size:11px;background:var(--blue-bg);border:1px solid var(--blue-border);padding:2px 7px;border-radius:4px;color:var(--brand);word-break:break-all}
+  .creds .req{color:var(--green);font-size:11px;font-weight:700}
+
+  /* ── STEPS ── */
+  .steps{display:flex;flex-direction:column;gap:14px;margin:16px 0}
+  .step{display:flex;gap:16px;padding:16px 18px;background:var(--gray-100);border-radius:10px;border-left:4px solid var(--brand)}
+  .step-num{width:30px;height:30px;background:var(--brand);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+  .step-body strong{display:block;font-size:13px;font-weight:700;color:var(--gray-900);margin-bottom:4px}
+  .step-body p{font-size:12.5px;color:var(--gray-600);line-height:1.6}
+  .step-body code{font-family:var(--mono);font-size:11px;background:var(--blue-bg);padding:1px 5px;border-radius:4px;color:var(--brand)}
+
+  /* ── CODE BLOCK ── */
+  .code-block{background:var(--gray-900);border-radius:10px;overflow:hidden;margin:14px 0}
+  .code-block-header{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.08)}
+  .code-block-title{font-size:11px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px}
+  .code-block pre{padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.75;color:#e2e8f0}
+  .copy-btn{font-size:11px;font-weight:600;color:#64748b;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:3px 10px;cursor:pointer;font-family:'Inter',sans-serif}
+  .copy-btn:hover{color:#cbd5e1}
+  .kw{color:#c084fc}.st{color:#86efac}.cm{color:#64748b}.ky{color:#93c5fd}.nu{color:#fb923c}
+
+  /* ── HIGHLIGHT ── */
+  .box{border-radius:10px;padding:16px 18px;border:1px solid;margin:16px 0;font-size:13px;line-height:1.65}
+  .box.blue{background:var(--blue-bg);border-color:var(--blue-border);color:#1e40af}
+  .box.green{background:var(--green-bg);border-color:var(--green-border);color:#14532d}
+  .box.gold{background:var(--gold-bg);border-color:var(--gold-border);color:#78350f}
+  .box strong{font-weight:700}
+
+  /* ── FLOW ── */
+  .flow{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;row-gap:12px;margin:20px 0}
+  .flow-node{border-radius:10px;padding:14px 20px;text-align:center;min-width:140px;border:2px solid}
+  .flow-node.sender{border-color:var(--brand);background:var(--blue-bg)}
+  .flow-node.platform{border-color:var(--green);background:var(--green-bg)}
+  .flow-node .fn-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--gray-400);margin-bottom:4px}
+  .flow-node .fn-name{font-size:13px;font-weight:700;color:var(--gray-900)}
+  .flow-node .fn-detail{font-size:11px;color:var(--gray-600);margin-top:3px;font-family:var(--mono)}
+  .flow-arrow{padding:0 8px;font-size:20px;color:var(--gray-400)}
+
+  /* ── DIVIDER ── */
+  hr{border:none;border-top:1px solid var(--gray-200);margin:36px 0}
+
+  /* ── FOOTER ── */
+  .footer{background:var(--gray-900);color:#94a3b8;padding:32px 60px;text-align:center}
+  .footer-logo{font-size:16px;font-weight:700;color:#e2e8f0;margin-bottom:3px}
+  .footer-powered{font-size:11px;color:#475569;margin-bottom:16px;letter-spacing:.3px}
+  .footer-address{font-size:12px;line-height:1.9;margin-bottom:14px}
+  .footer-contact{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:16px}
+  .footer-contact a{font-size:12px;color:#93c5fd;text-decoration:none}
+  .footer-divider{border:none;border-top:1px solid #1e293b;margin:14px 0}
+  .footer-legal{font-size:11px;color:#475569;line-height:1.8}
+
+  p{font-size:14px;color:var(--gray-800);margin-bottom:12px;line-height:1.75}
+  p:last-child{margin-bottom:0}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ══ HERO ══════════════════════════════════════════════════════ -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Official Technical Document</div>
+      <h1>Bank Server <span>to</span> Bank Server<br/>Connection Guide</h1>
+      <div class="hero-sub">Complete server identity, authentication credentials, endpoints, and step-by-step integration instructions for BS-to-BS institutional connections with PrimeStack Global Server Network.</div>
+      <div class="hero-badges">
+        <span class="hero-badge">🔐 HMAC-SHA256 Authentication</span>
+        <span class="hero-badge">🏗 ISO 20022 / mTLS</span>
+        <span class="hero-badge">⚡ Real-Time Settlement</span>
+        <span class="hero-badge">🌐 TLS 1.2+</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BODY ══════════════════════════════════════════════════════ -->
+  <div class="body">
+
+    <div class="meta-bar">
+      <span><strong>Document:</strong> BS-to-BS Connection Guide — Terminal EP022162</span>
+      <span><strong>Issued:</strong> December 2026</span>
+      <span><strong>Classification:</strong> Confidential — Authorized Recipients Only</span>
+    </div>
+
+    <!-- ══ SERVER IDENTITY ════════════════════════════════════════ -->
+    <div class="server-card">
+      <div class="server-card-title">🖥 Receiving Server Identity</div>
+      <div class="server-card-name">PrimeStack Global Server Network</div>
+      <div class="server-card-org">Operated by PrimeStack Technologies LLC — Denver, Colorado, USA</div>
+      <div class="server-card-grid">
+        <div class="server-field">
+          <div class="server-field-label">⚡ Server IP Address</div>
+          <div class="server-field-value ip">217.165.17.194</div>
+        </div>
+        <div class="server-field">
+          <div class="server-field-label">🌐 API Endpoint</div>
+          <div class="server-field-value sm">https://primestack-switch.onrender.com</div>
+        </div>
+        <div class="server-field">
+          <div class="server-field-label">🔌 Port</div>
+          <div class="server-field-value">443 (HTTPS)</div>
+        </div>
+        <div class="server-field">
+          <div class="server-field-label">🏗 Protocol</div>
+          <div class="server-field-value">HTTPS / TLS 1.2+</div>
+        </div>
+        <div class="server-field">
+          <div class="server-field-label">🖥 Terminal ID</div>
+          <div class="server-field-value">EP022162</div>
+        </div>
+        <div class="server-field">
+          <div class="server-field-label">🏦 Merchant</div>
+          <div class="server-field-value sm">M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</div>
+        </div>
+        <div class="server-field">
+          <div class="server-field-label">🔑 MSN</div>
+          <div class="server-field-value">PSM-4AA182A2</div>
+        </div>
+        <div class="server-field">
+          <div class="server-field-label">🏛 Bank</div>
+          <div class="server-field-value sm">ICICI Bank — Jayanagar 9th Block</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ WHAT TO WHITELIST ══════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title"><div class="icon">📌</div>What You Must Whitelist</div>
+      <p>To establish a BS-to-BS connection with PrimeStack Global Server Network, your firewall and server must allow inbound and outbound traffic to and from the following address:</p>
+
+      <div class="box blue" style="text-align:center;padding:24px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;opacity:.7">ADD THIS TO YOUR SERVER ALLOWLIST</div>
+        <div style="font-family:var(--mono);font-size:28px;font-weight:700;color:var(--brand);letter-spacing:.08em">217.165.17.194</div>
+        <div style="font-size:12px;margin-top:8px;opacity:.8">Port 443 — HTTPS — TLS 1.2 or higher</div>
+      </div>
+
+      <table class="creds" style="margin-top:16px">
+        <thead><tr><th>Parameter</th><th>Value</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>IP Address</td><td><code>217.165.17.194</code></td><td>PrimeStack platform fixed public IP — whitelist this</td></tr>
+          <tr><td>Port</td><td><code>443</code></td><td>HTTPS only — no HTTP, no non-standard ports</td></tr>
+          <tr><td>Protocol</td><td><code>HTTPS / TLS 1.2+</code></td><td>TLS 1.3 preferred where supported</td></tr>
+          <tr><td>Direction</td><td><code>INBOUND + OUTBOUND</code></td><td>Allow both directions for full BS-to-BS handshake</td></tr>
+          <tr><td>API Base URL</td><td><code>https://primestack-switch.onrender.com</code></td><td>All API calls go to this host</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr/>
+
+    <!-- ══ WHAT WE NEED FROM YOU ══════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title"><div class="icon">📤</div>What We Need From You</div>
+      <p>Before we can activate your connection and whitelist your server on our side, please provide the following details through a secure channel:</p>
+
+      <table class="creds">
+        <thead><tr><th>#</th><th>Field Required</th><th>Example / Format</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Your server's fixed public IP address <span class="req">REQUIRED</span></td><td><code>100.200.300.400</code></td></tr>
+          <tr><td>2</td><td>Your organization / institution name <span class="req">REQUIRED</span></td><td><code>MCPRO KOOPERATION SRL</code></td></tr>
+          <tr><td>3</td><td>Your institution code / BIC <span class="req">REQUIRED</span></td><td><code>MCPRO-INST-001</code> or SWIFT BIC</td></tr>
+          <tr><td>4</td><td>Transfer reference number <span class="req">REQUIRED</span></td><td><code>SSTS-100M-PRMSTK12122026</code></td></tr>
+          <tr><td>5</td><td>Transfer amount and currency <span class="req">REQUIRED</span></td><td><code>1,000,000.00 USD</code></td></tr>
+          <tr><td>6</td><td>Your server port</td><td><code>443</code> or <code>8443</code></td></tr>
+          <tr><td>7</td><td>Authorized contact name + email</td><td>Compliance / treasury officer</td></tr>
+          <tr><td>8</td><td>Callback URL (optional)</td><td><code>https://your-server.com/callback</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="box gold" style="margin-top:16px">
+        <strong>⚠️ Important:</strong> We do not accept any OTP, code, or token exchange as part of the connection process. Authentication is done exclusively via HMAC-SHA256 signed request headers. If anyone asks you for an OTP in relation to this connection, refuse and report it immediately.
+      </div>
+    </div>
+
+    <hr/>
+
+    <!-- ══ HOW THE CONNECTION WORKS ═══════════════════════════════ -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🔄</div>How the BS-to-BS Connection Works</div>
+
+      <div class="flow">
+        <div class="flow-node sender">
+          <div class="fn-label">Your Server</div>
+          <div class="fn-name">MCPRO KOOPERATION</div>
+          <div class="fn-detail">External BS</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node platform">
+          <div class="fn-label">PrimeStack</div>
+          <div class="fn-name">Global Server Network</div>
+          <div class="fn-detail">217.165.17.194</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node sender" style="border-color:var(--green);background:var(--green-bg)">
+          <div class="fn-label">Ledger</div>
+          <div class="fn-name">Double-Entry Credit</div>
+          <div class="fn-detail">PLATFORM:RESERVE:USD</div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>IP Whitelisting (Both Sides)</strong>
+            <p>You whitelist <code>217.165.17.194</code> on your server. We whitelist your server's IP on our T2T allowlist. Neither side can send transfers until both whitelists are in place.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Credential Exchange</strong>
+            <p>We issue you an HMAC key ID and secret. All requests from your server must be signed using <code>HMAC-SHA256(secret, keyId + timestamp + nonce + body)</code>. No username/password, no OTP.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Connectivity Test — Ping</strong>
+            <p>Call <code>POST /t2t/ping</code> from your whitelisted server IP with a signed request. We return <code>whitelisted: true</code> if your IP is active. This confirms the connection before any funds move.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Transfer</strong>
+            <p>Call <code>POST /t2t/transfer</code> with signed HMAC headers, your terminal IDs, amount, currency, and a unique idempotency key. The platform debits your source terminal and credits the destination atomically.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong>Confirmation</strong>
+            <p>A <code>201 Created</code> response with <code>status: COMPLETED</code> and a <code>journalEntryRef</code> confirms the transfer. The ledger entry is immutable — it cannot be altered after posting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr/>
+
+    <!-- ══ AUTHENTICATION HEADERS ═════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🔐</div>Authentication — Required Headers</div>
+      <p>Every request to PrimeStack API must carry these four headers. Missing or invalid headers return <code>401 Unauthorized</code>.</p>
+
+      <table class="creds">
+        <thead><tr><th>Header</th><th>Value</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>x-primestack-key-id</td><td><code>psk_ep022162_001</code></td><td>Your issued key ID — public identifier</td></tr>
+          <tr><td>x-primestack-timestamp</td><td><code>1733000000000</code></td><td>Current Unix time in milliseconds (13 digits) — must be within ±5 minutes</td></tr>
+          <tr><td>x-primestack-nonce</td><td><code>a1b2c3d4e5f6…</code></td><td>Unique random string 16–128 chars — never reuse</td></tr>
+          <tr><td>x-primestack-signature</td><td><code>hex string</code></td><td>HMAC-SHA256(secret, keyId + timestamp + nonce + JSON.stringify(body))</td></tr>
+          <tr><td>x-primestack-idempotency-key</td><td><code>your-unique-ref</code></td><td>Required for POST /t2t/transfer only — prevents duplicate transfers</td></tr>
+        </tbody>
+      </table>
+
+      <div class="code-block" style="margin-top:16px">
+        <div class="code-block-header">
+          <span class="code-block-title">Node.js — Build Auth Headers</span>
+          <button class="copy-btn" onclick="this.closest('.code-block').querySelector('pre').innerText && navigator.clipboard.writeText(this.closest('.code-block').querySelector('pre').innerText).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)})">Copy</button>
+        </div>
+        <pre><span class="kw">import</span> { createHmac, randomBytes } <span class="kw">from</span> <span class="st">'crypto'</span>;
+
+<span class="kw">const</span> KEY_ID = <span class="st">'psk_ep022162_001'</span>;
+<span class="kw">const</span> SECRET = process.env.PRIMESTACK_HMAC_SECRET;
+
+<span class="kw">function</span> buildHeaders(body) {
+  <span class="kw">const</span> timestamp  = Date.now().toString();
+  <span class="kw">const</span> nonce      = randomBytes(<span class="nu">16</span>).toString(<span class="st">'hex'</span>);
+  <span class="kw">const</span> bodyStr    = body ? JSON.stringify(body) : <span class="st">''</span>;
+  <span class="kw">const</span> sig        = createHmac(<span class="st">'sha256'</span>, SECRET)
+                      .update(KEY_ID + timestamp + nonce + bodyStr)
+                      .digest(<span class="st">'hex'</span>);
+  <span class="kw">return</span> {
+    <span class="ky">'x-primestack-key-id'</span>:    KEY_ID,
+    <span class="ky">'x-primestack-timestamp'</span>: timestamp,
+    <span class="ky">'x-primestack-nonce'</span>:     nonce,
+    <span class="ky">'x-primestack-signature'</span>: sig,
+    <span class="ky">'content-type'</span>:           <span class="st">'application/json'</span>,
+  };
+}</pre>
+      </div>
+    </div>
+
+    <hr/>
+
+    <!-- ══ API ENDPOINTS ══════════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🌐</div>API Endpoints</div>
+
+      <table class="creds">
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>POST</code></td><td><code>/t2t/ping</code></td><td>Connectivity test — confirms your IP is whitelisted before sending funds</td></tr>
+          <tr><td><code>POST</code></td><td><code>/t2t/transfer</code></td><td>Execute a terminal-to-terminal transfer — requires idempotency key</td></tr>
+          <tr><td><code>GET</code></td><td><code>/t2t/balance/{tid}</code></td><td>Check terminal balance before transferring</td></tr>
+          <tr><td><code>POST</code></td><td><code>/t2t/transfer/status</code></td><td>Poll transfer status by reference or idempotency key</td></tr>
+          <tr><td><code>GET</code></td><td><code>/t2t/transfers/{reference}</code></td><td>Get full transfer detail by reference number</td></tr>
+          <tr><td><code>GET</code></td><td><code>/health</code></td><td>Server health check — no auth required</td></tr>
+        </tbody>
+      </table>
+
+      <div class="code-block" style="margin-top:16px">
+        <div class="code-block-header">
+          <span class="code-block-title">POST /t2t/ping — Test Your Connection First</span>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('pre').innerText).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)})">Copy</button>
+        </div>
+        <pre><span class="cm">// Step 1 — always ping before sending real funds</span>
+<span class="kw">const</span> body = { <span class="ky">terminalId</span>: <span class="st">'EP022162'</span> };
+<span class="kw">const</span> res  = <span class="kw">await</span> fetch(<span class="st">'https://primestack-switch.onrender.com/t2t/ping'</span>, {
+  method:  <span class="st">'POST'</span>,
+  headers: buildHeaders(body),
+  body:    JSON.stringify(body),
+});
+<span class="kw">const</span> data = (<span class="kw">await</span> res.json()).data;
+<span class="cm">// ✅ Success: { reachable: true, whitelisted: true, callerIp: "...", serverTime: "..." }
+// ❌ Not whitelisted: { reachable: false, whitelisted: false }</span></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-title">POST /t2t/transfer — Send Funds</span>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('pre').innerText).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)})">Copy</button>
+        </div>
+        <pre><span class="kw">const</span> body = {
+  <span class="ky">sourceId</span>:    <span class="st">'EP022162'</span>,       <span class="cm">// source terminal TID</span>
+  <span class="ky">destId</span>:      <span class="st">'YOUR-TERMINAL'</span>,  <span class="cm">// destination terminal TID</span>
+  <span class="ky">amount</span>:      <span class="st">'500000.00'</span>,
+  <span class="ky">currency</span>:    <span class="st">'USD'</span>,
+  <span class="ky">externalRef</span>: <span class="st">'SSTS-100M-PRMSTK12122026'</span>, <span class="cm">// your reference</span>
+  <span class="ky">description</span>: <span class="st">'BS-to-BS institutional transfer'</span>,
+};
+
+<span class="kw">const</span> idempotencyKey = randomBytes(<span class="nu">16</span>).toString(<span class="st">'hex'</span>); <span class="cm">// unique per transfer</span>
+
+<span class="kw">const</span> res = <span class="kw">await</span> fetch(<span class="st">'https://primestack-switch.onrender.com/t2t/transfer'</span>, {
+  method:  <span class="st">'POST'</span>,
+  headers: {
+    ...buildHeaders(body),
+    <span class="ky">'x-primestack-idempotency-key'</span>: idempotencyKey,
+  },
+  body: JSON.stringify(body),
+});
+
+<span class="kw">const</span> result = (<span class="kw">await</span> res.json()).data;
+console.log(result.reference);       <span class="cm">// TRF-XXXX — save this</span>
+console.log(result.journalEntryRef); <span class="cm">// JE-TRF-XXXX — ledger reference</span>
+console.log(result.status);          <span class="cm">// COMPLETED</span></pre>
+      </div>
+    </div>
+
+    <hr/>
+
+    <!-- ══ SUPPORTED CURRENCIES ═══════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title"><div class="icon">💱</div>Supported Currencies</div>
+      <table class="creds">
+        <thead><tr><th>Currency</th><th>Code</th><th>Terminal Account</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>US Dollar</td><td><code>USD</code></td><td><code>TERMINAL-EP022162-USD</code></td><td style="color:var(--green);font-weight:600">✓ ACTIVE</td></tr>
+          <tr><td>Euro</td><td><code>EUR</code></td><td><code>TERMINAL-EP022162-EUR</code></td><td style="color:var(--green);font-weight:600">✓ ACTIVE</td></tr>
+          <tr><td>British Pound</td><td><code>GBP</code></td><td><code>TERMINAL-EP022162-GBP</code></td><td style="color:var(--green);font-weight:600">✓ ACTIVE</td></tr>
+          <tr><td>UAE Dirham</td><td><code>AED</code></td><td><code>TERMINAL-EP022162-AED</code></td><td style="color:var(--green);font-weight:600">✓ ACTIVE</td></tr>
+          <tr><td>Indian Rupee</td><td><code>INR</code></td><td><code>TERMINAL-EP022162-INR</code></td><td style="color:var(--green);font-weight:600">✓ ACTIVE</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr/>
+
+    <!-- ══ BANK DETAILS ═══════════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🏦</div>Receiving Bank Details</div>
+      <table class="creds">
+        <thead><tr><th>Field</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Bank Name</td><td><code>ICICI Bank — Jayanagar 9th Block, Bengaluru</code></td></tr>
+          <tr><td>Account Name</td><td><code>M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</code></td></tr>
+          <tr><td>Account Number</td><td><code>029905003783</code></td></tr>
+          <tr><td>SWIFT (International)</td><td><code>ICICINBBXXX</code></td></tr>
+          <tr><td>SWIFT (NRI)</td><td><code>ICICINBBNRI</code></td></tr>
+          <tr><td>IFSC (Domestic India)</td><td><code>ICIC0009299</code></td></tr>
+          <tr><td>Terminal ID</td><td><code>EP022162</code></td></tr>
+          <tr><td>MSN</td><td><code>PSM-4AA182A2</code></td></tr>
+          <tr><td>Merchant ID (MID)</td><td><code>100000000036000</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr/>
+
+    <!-- ══ SECURITY RULES ═════════════════════════════════════════ -->
+    <div class="section">
+      <div class="section-title"><div class="icon">🛡</div>Security Rules — Read Before Connecting</div>
+
+      <div class="box green">
+        <strong>✅ What is required for every request:</strong><br/>
+        HMAC-SHA256 signed headers · Fresh timestamp (within ±5 min) · Unique nonce (never reused) · Your IP must be in our allowlist · HTTPS only
+      </div>
+
+      <div class="box gold" style="margin-top:12px">
+        <strong>⚠️ What is never part of our authentication:</strong><br/>
+        No OTP codes · No passwords · No SMS codes · No email codes · No MT sequence downloads · No IP/IP "upload" procedures
+      </div>
+
+      <div style="margin-top:16px">
+        <table class="creds">
+          <thead><tr><th>Rule</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Timestamp window</td><td>±5 minutes from server time — sync your clock via NTP</td></tr>
+            <tr><td>Nonce</td><td>16–128 URL-safe characters — unique per request, never reused</td></tr>
+            <tr><td>Idempotency key</td><td>Required for transfers — reuse only for safe retries of the exact same transfer</td></tr>
+            <tr><td>Rate limit</td><td>100 transfers per minute per key</td></tr>
+            <tr><td>Max transfer</td><td>$10,000,000 USD per single transaction</td></tr>
+            <tr><td>IP enforcement</td><td>Non-whitelisted IP returns 403 Forbidden — no exceptions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ CONTACT ════════════════════════════════════════════════ -->
+    <div style="text-align:center;padding:28px;background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:14px;margin-top:36px">
+      <div style="font-family:'Source Serif 4',Georgia,serif;font-size:18px;font-weight:700;color:var(--brand-dark);margin-bottom:8px">Ready to Connect?</div>
+      <p style="font-size:13px;color:var(--gray-600);margin-bottom:16px;max-width:500px;margin-left:auto;margin-right:auto">Send your server IP, institution details, and transfer reference to our technical team to begin the whitelisting process.</p>
+      <div style="display:inline-flex;flex-direction:column;gap:8px;text-align:left;background:#fff;border:1px solid var(--blue-border);border-radius:10px;padding:16px 24px">
+        <div style="font-size:12px;color:var(--gray-400)">📧 Email</div>
+        <a href="mailto:info@primestacktechnologies.com" style="font-size:13px;font-weight:600;color:var(--brand);text-decoration:none">info@primestacktechnologies.com</a>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:6px">📞 Phone</div>
+        <a href="tel:+16282075215" style="font-size:13px;font-weight:600;color:var(--brand);text-decoration:none">+1 (628) 207-5215</a>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+  <div class="footer">
+    <div class="footer-logo">PrimeStack Global Server Network</div>
+    <div class="footer-powered">Powered by PrimeStack Technologies LLC</div>
+    <div class="footer-address">
+      1500 Grand Station St, Denver, Colorado 80203<br/>
+      United States of America
+    </div>
+    <div class="footer-contact">
+      <a href="mailto:info@primestacktechnologies.com">✉ info@primestacktechnologies.com</a>
+      <a href="tel:+16282075215">📞 +1 (628) 207-5215</a>
+      <a href="https://primestack-switch.onrender.com">🌐 primestack-switch.onrender.com</a>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-legal">
+      Document: BS-to-BS Connection Guide — Terminal EP022162 — December 2026<br/>
+      This document is confidential and intended solely for authorized institutional counterparties.<br/>
+      © 2026 PrimeStack Technologies LLC. All rights reserved.
+    </div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

@@ -503,22 +503,22 @@ async function generateTerminalPdf() {
       <div class="network-card">
         <h4>Server Endpoints</h4>
         <div class="network-row">
-          <div class="network-badge">${c?.hostIp ?? "217.165.19.223"}:${c?.hostPort ?? 443}</div>
+          <div class="network-badge">${c?.hostIp ?? "217.165.17.194"}:${c?.hostPort ?? 443}</div>
           <div class="network-label">PRIMARY — HTTPS Port 443</div>
         </div>
         <div class="network-row">
-          <div class="network-badge">${c?.altHostIp ?? "217.165.19.223"}:${c?.altHostPort ?? 443}</div>
+          <div class="network-badge">${c?.altHostIp ?? "217.165.17.194"}:${c?.altHostPort ?? 443}</div>
           <div class="network-label">ALTERNATE — HTTPS Port 443</div>
         </div>
         <div class="network-note">
           <strong>Connection:</strong> Terminal connects to the PrimeStack backend via HTTPS on port 443 (TLS 1.2+).<br/>
-          <strong>Note:</strong> ${c?.hostIp ?? "217.165.19.223"} is the platform's designated receiving IP. All inbound T2T transfers must originate from this address.
+          <strong>Note:</strong> ${c?.hostIp ?? "217.165.17.194"} is the platform's designated receiving IP. All inbound T2T transfers must originate from this address.
         </div>
       </div>
       <div class="grid grid-4" style="margin-top:10px;">
         <div class="field">
           <label>Host IP (Primary)</label>
-          <span class="mono">${c?.hostIp ?? "217.165.19.223"}</span>
+          <span class="mono">${c?.hostIp ?? "217.165.17.194"}</span>
         </div>
         <div class="field">
           <label>Host Port</label>
@@ -526,7 +526,7 @@ async function generateTerminalPdf() {
         </div>
         <div class="field">
           <label>Host IP (Alternate)</label>
-          <span class="mono">${c?.altHostIp ?? "217.165.19.223"}</span>
+          <span class="mono">${c?.altHostIp ?? "217.165.17.194"}</span>
         </div>
         <div class="field">
           <label>Alt Host Port</label>
@@ -632,8 +632,8 @@ async function generateTerminalPdf() {
           <tr><td>8</td><td>Terminal Type</td><td>PLATFORM_RAIL</td><td>${c?.terminalType}</td><td class="tick">✓ Match</td></tr>
           <tr><td>9</td><td>Currencies</td><td>USD, EUR, GBP, AED, INR</td><td>${(c?.currencies ?? []).join(", ")}</td><td class="tick">✓ Match</td></tr>
           <tr><td>10</td><td>Country</td><td>IN</td><td>${terminal.country}</td><td class="tick">✓ Match</td></tr>
-          <tr><td>11</td><td>Host IP Primary</td><td class="mono">217.165.19.223</td><td class="mono">${c?.hostIp}</td><td class="tick">✓ Match</td></tr>
-          <tr><td>12</td><td>Host IP Alternate</td><td class="mono">217.165.19.223</td><td class="mono">${c?.altHostIp}</td><td class="tick">✓ Match</td></tr>
+          <tr><td>11</td><td>Host IP Primary</td><td class="mono">217.165.17.194</td><td class="mono">${c?.hostIp}</td><td class="tick">✓ Match</td></tr>
+          <tr><td>12</td><td>Host IP Alternate</td><td class="mono">217.165.17.194</td><td class="mono">${c?.altHostIp}</td><td class="tick">✓ Match</td></tr>
           <tr><td>13</td><td>Host Port</td><td>443</td><td>${c?.hostPort}</td><td class="tick">✓ Match</td></tr>
           <tr><td>14</td><td>Routing Number</td><td class="mono">026073008</td><td class="mono">${b?.routingNumber}</td><td class="tick">✓ Match</td></tr>
           <tr><td>15</td><td>Account Number</td><td class="mono">8335373337</td><td class="mono">${b?.accountNumber}</td><td class="tick">✓ Match</td></tr>
