@@ -434,6 +434,54 @@ footer span{color:var(--blue)}
         ['GET',  '/api/monitoring/dashboard', 'Rolling service metrics'],
         ['GET',  '/api/monitoring/errors', 'Recent error events']
       ]
+    },
+    'bhb': {
+      title: 'BHB Transfer File Generator',
+      description: 'Generates all 14 BH Private Group transfer file formats — MT103STP CSV, Telex KTT sets (199/103/202/940), MT103STP JSON and JSON-RPC 2.0 variants, ISO 20022 pacs.008 JSON, and ISO 20022 pacs.008.001.08/09/10 XML. All formats are built from a single unified transfer input object and returned as downloadable files or inline JSON.',
+      steps: [
+        'Authenticate with an ADMIN or OPERATOR JWT. The BHB endpoints are not accessible to MERCHANT or READONLY roles.',
+        'Call GET /bhb/formats to see all 14 format codes with descriptions and sample identifiers matching the BH Private Group format table.',
+        'Build the transfer input object — reference, currency, amount, valueDate, orderingCustomer, beneficiary, chargeBearer, and optional intermediary/creditor agent fields.',
+        'POST to /bhb/generate with the format code and transfer object. Add ?download=true to receive the file as a direct download attachment.',
+        'Use /bhb/generate-all to produce all 14 formats in one call — useful for generating a complete BHB file set for a single transaction.',
+        'For XML formats, the UETR field is auto-generated (UUID v4) if not supplied. Supply your own UETR for consistency across formats.'
+      ],
+      endpoints: [
+        ['GET',  '/api/bhb/formats',       'List all 14 format codes with descriptions'],
+        ['POST', '/api/bhb/generate',       'Generate a single format file (add ?download=true for direct download)'],
+        ['POST', '/api/bhb/generate-all',   'Generate all 14 formats in one call']
+      ],
+      connection: {
+        title: 'Supported Transfer File Formats',
+        note: 'All 14 formats accept the same unified transfer input. The format code selects the output structure. XML formats produce ISO 20022-compliant pacs.008 documents. JSON formats produce MT103STP-equivalent or pacs.008 JSON objects. KTT formats produce SWIFT Telex block-structured text. The CSV format matches the NexorONE MT103STP native export layout.',
+        rows: [
+          ['Sample 0',   'CSV — MT103STP outgoing transfer instruction'],
+          ['KTT 199',    'Telex TXT — Pre-advise'],
+          ['KTT 103',    'Telex TXT — Cash transfer'],
+          ['KTT 202',    'Telex TXT — Settlement instruction'],
+          ['KTT 940',    'Telex TXT — Account statement / transaction report'],
+          ['Sample A',   'JSON — MT103STP CREDIT transfer'],
+          ['Sample B',   'JSON-RPC 2.0 — MT103STP CREDIT transfer'],
+          ['Sample C',   'JSON — MT103STP + beneficiary info (56A and 57)'],
+          ['Sample D',   'JSON-RPC 2.0 — MT103STP + beneficiary info'],
+          ['Sample E',   'JSON — Basic pacs.008 customer credit transfer'],
+          ['Sample F',   'JSON — pacs.008.001.09 + CBPR BAH header'],
+          ['Sample 1',   'XML — pacs.008.001.08 (NexorONE native export)'],
+          ['Sample 2',   'XML — pacs.008.001.08 non-SWIFT FI ID'],
+          ['Sample 3',   'XML — pacs.008.001.08 + AppHdr + UETR + non-SWIFT FI ID'],
+          ['Sample 4',   'XML — pacs.008.001.10 FI-to-FI V10']
+        ],
+        examples: [
+          {
+            title: 'Generate MT103STP CSV — POST /bhb/generate',
+            code: 'POST /api/bhb/generate?download=true\nAuthorization: Bearer <admin-jwt>\n\n{\n  "format": "CSV",\n  "transfer": {\n    "reference": "SSTS-100M-PRMSTK12122026",\n    "currency": "USD",\n    "amount": "1000000.00",\n    "valueDate": "2026-12-15",\n    "chargeBearer": "SHA",\n    "senderBic": "BTRLRO22XXX",\n    "receiverBic": "ICICINBBXXX",\n    "orderingCustomer": {\n      "name": "MCPRO KOOPERATION SRL",\n      "iban": "RO97BTRLEURCRT0682311501",\n      "bic": "BTRLRO22XXX"\n    },\n    "beneficiary": {\n      "name": "M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES",\n      "account": "029905003783",\n      "bic": "ICICINBBXXX"\n    },\n    "remittanceInfo": "BS-to-BS Institutional Settlement"\n  }\n}'
+          },
+          {
+            title: 'Generate all 14 formats — POST /bhb/generate-all',
+            code: 'POST /api/bhb/generate-all\nAuthorization: Bearer <admin-jwt>\n\n{\n  "reference": "SSTS-100M-PRMSTK12122026",\n  "currency": "USD",\n  "amount": "1000000.00",\n  "valueDate": "2026-12-15",\n  "chargeBearer": "SHA",\n  "orderingCustomer": { "name": "MCPRO KOOPERATION SRL", "iban": "RO97BTRLEURCRT0682311501" },\n  "beneficiary": { "name": "M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES", "account": "029905003783" }\n}'
+          }
+        ]
+      }
     }
   };
 

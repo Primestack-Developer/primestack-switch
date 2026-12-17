@@ -21,7 +21,7 @@ const PLATFORM_ORIGIN = (process.env.PLATFORM_ORIGIN || 'https://primestack-swit
 // Every developer service slug renders the same document.
 const DEVELOPER_SERVICE_PAGES = [
   't2t', 's2s', 'external-terminal', 'api', 'security',
-  'banking', 'wallets', 'iso20022', 'iso8583', 'ping'
+  'banking', 'wallets', 'iso20022', 'iso8583', 'ping', 'bhb'
 ];
 
 const read = name => readFileSync(join(root, name), 'utf8');
