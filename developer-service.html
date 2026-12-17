@@ -189,7 +189,9 @@ footer span{color:var(--blue)}
         ['POST', '/api/t2t/ping', 'Signed connectivity probe from a registered sending terminal'],
         ['POST', '/api/t2t/transfer', 'Create an internal terminal-to-terminal transfer'],
         ['GET',  '/api/t2t/balance/:tid', 'Read a terminal receiving-account balance'],
-        ['GET',  '/api/t2t/transfers', 'List terminal-to-terminal transfers'],
+        ['GET',  '/api/t2t/transfers', 'List terminal-to-terminal transfers with filters and cursor pagination'],
+        ['GET',  '/api/t2t/transfers/:reference', 'Retrieve a single transfer by its TRF- reference'],
+        ['POST', '/api/t2t/transfer/status', 'Lightweight status check by reference or idempotency key'],
         ['POST', '/api/t2t/inbound', 'Operator-only credit of real funds that already arrived into a terminal'],
         ['POST', '/api/webhooks/inbound', 'Signed provider-agnostic webhook that credits received real funds'],
         ['POST', '/api/t2t/whitelist', 'Add or remove a sender IP from the T2T allowlist; optional callbackUrl receives the signed reachability notice'],
@@ -204,19 +206,22 @@ footer span{color:var(--blue)}
         note: 'Everything a sender needs to reach the platform, ping it, and open a terminal-to-terminal link. Call the platform on its API host; use the platform\u2019s fixed public IP when a counterparty has to allowlist it. Send the platform your own fixed public egress IP and a public HTTPS callback, which it stores with POST /t2t/whitelist and probes with POST /t2t/whitelist/ping. Transfers are authorized by the allowlist entry itself, not by a successful ping, and the callback notice is optional \u2014 a non-allowlisted IP cannot transfer even when it can reach the API, while a whitelisted IP can always transfer whether or not the notice is delivered. The HMAC secret is never published here \u2014 it is delivered out-of-band and kept only on your server.',
         rows: [
           ['Terminal ID (MID)', '100000000036000'],
+          ['Terminal TID', 'EP022162'],
+          ['MSN', 'PSM-4AA182A2'],
           ['Merchant ID', '493837949996'],
           ['Account holder', 'M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES'],
           ['Receiving account number', '029905003783'],
           ['Receiving VPA', 'MSUNITEDSOLARANDWINDPOWERTECHNOLOGIES.eazypay1@icici'],
-          ['Settlement currency', 'USD'],
+          ['Settlement currency', 'USD \u2014 EUR \u2014 GBP \u2014 AED \u2014 INR'],
           ['Platform API host', 'https://primestack-switch.onrender.com \u2014 call this host for /t2t/ping, /t2t/transfer and /t2t/whitelist'],
-          ['Platform fixed public IP', '217.165.17.194 \u2014 \u26a1 ADD THIS to your firewall/allowlist so the platform can reach your server'],
+          ['\u26a1 Platform fixed public IP', '217.165.17.194 \u2014 ADD THIS to your server firewall/allowlist so the platform can reach your server. Port 443, HTTPS, TLS 1.2+'],
           ['Platform notice callback', '&lt;receiver-https-callback&gt; \u2014 the sender POSTs the signed notice here'],
-          ['Sender fixed egress IP', '\u26a0\ufe0f REQUIRED \u2014 send your fixed public IPv4/IPv6 to PrimeStack operations so it is added to the T2T allowlist via POST /t2t/whitelist. A non-allowlisted IP is rejected with 403.'],
+          ['\u26a0\ufe0f Sender fixed egress IP', 'REQUIRED \u2014 send your fixed public IPv4/IPv6 to PrimeStack operations so it is added to the T2T allowlist via POST /t2t/whitelist. A non-allowlisted IP is rejected with 403.'],
           ['Sender notice callback', '&lt;your public https:// callback&gt; \u2014 receives {"event":"t2t.whitelist.ping",...}'],
           ['Sender merchant key ID', '&lt;issued-merchant-key-id&gt;'],
           ['HMAC secret', 'Delivered out-of-band \u2014 never published or embedded in browser code'],
-          ['Idempotency key', 'x-primestack-idempotency-key \u2014 unique per transfer, 16\u2013128 characters']
+          ['Idempotency key', 'x-primestack-idempotency-key \u2014 unique per transfer, 16\u2013128 characters'],
+          ['New fields (transfer body)', 'externalRef, feeAmount, metadata \u2014 optional fields added to POST /t2t/transfer']
         ],
         examples: [
           {
