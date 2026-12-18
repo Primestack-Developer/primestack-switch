@@ -84,6 +84,9 @@ export async function hmacAuthPlugin(app: FastifyInstance): Promise<void> {
         // Transak signs its webhook body with HS256 JWT (Partner Access Token),
         // verified inside the route handler — not by the platform HMAC plugin.
         path === "/transak/webhook" ||
+        // NowPayments signs its IPN with HMAC-SHA512 (x-nowpayments-sig),
+        // verified inside the route handler.
+        path === "/nowpayments/webhook" ||
         // The SUPE settlement ingest verifies its own raw-byte HMAC
         // (X-PrimeStack-Signature) plus a SHA256 checksum, matching the
         // partner manifest letter ΓÇö it does not use the 4-header scheme.

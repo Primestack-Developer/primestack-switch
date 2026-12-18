@@ -1397,6 +1397,47 @@ model RiskScore {
 }
 
 // ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+// NOWPAYMENTS ΓÇö CRYPTO PAYMENT ORDERS
+// ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+/// Tracks every NowPayments crypto payment order.
+/// On payment_status = "finished" credits the merchant wallet.
+model NowPaymentsOrder {
+  id                 String   @id @default(uuid())
+  nowPaymentsId      String   @unique               // NowPayments payment_id
+  invoiceId          String?                        // linked invoice id
+  paymentStatus      String                         // waiting, confirming, confirmed, sending, partially_paid, finished, failed, refunded, expired
+  payAddress         String?                        // crypto address customer pays to
+  payCurrency        String                         // e.g. usdttrc20
+  payAmount          Decimal? @db.Decimal(30, 10)   // amount in crypto
+  actuallyPaid       Decimal? @db.Decimal(30, 10)   // actual crypto received
+  priceCurrency      String                         // e.g. usd
+  priceAmount        Decimal  @db.Decimal(20, 4)    // amount in fiat
+  orderId            String?                        // partner order ID
+  orderDescription   String?
+  purchaseId         String?
+  outcomeCurrency    String?
+  outcomeAmount      Decimal? @db.Decimal(30, 10)
+  parentPaymentId    String?                        // for re-deposits
+
+  // Ledger reference — set when payment is finished and credited
+  journalEntryRef    String?
+  ledgerCredited     Boolean  @default(false)
+
+  // Raw IPN payload
+  rawPayload         Json?
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([paymentStatus])
+  @@index([ledgerCredited])
+  @@index([payCurrency])
+  @@index([createdAt])
+  @@index([orderId])
+}
+
+// ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 // TRANSAK ΓÇö CRYPTO ON-RAMP / OFF-RAMP ORDERS
 // ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 

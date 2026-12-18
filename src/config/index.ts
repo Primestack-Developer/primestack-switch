@@ -245,6 +245,27 @@ export const config = {
     /** Webhook endpoint registered in the Transak partner dashboard */
     webhookUrl: "https://primestack-switch.onrender.com/transak/webhook",
   },
+
+  nowpayments: {
+    /** API key from nowpayments.io dashboard → Settings → API Keys */
+    apiKey: process.env.NOWPAYMENTS_API_KEY?.trim() ?? "",
+    /** IPN secret key — used to verify HMAC-SHA512 webhook signatures */
+    ipnSecret: process.env.NOWPAYMENTS_IPN_SECRET?.trim() ?? "",
+    /** JWT token — obtained via POST /v1/auth (email+password) */
+    jwtToken: process.env.NOWPAYMENTS_JWT_TOKEN?.trim() ?? "",
+    /** sandbox or production */
+    get apiBaseUrl(): string {
+      return process.env.NOWPAYMENTS_SANDBOX === "true"
+        ? "https://api-sandbox.nowpayments.io/v1"
+        : "https://api.nowpayments.io/v1";
+    },
+    /** IPN callback URL registered on each payment */
+    ipnCallbackUrl: "https://primestack-switch.onrender.com/nowpayments/webhook",
+    /** Merchant that receives credits on payment completion */
+    creditMerchantCode: process.env.NOWPAYMENTS_CREDIT_MERCHANT_CODE?.trim() ?? "PSM-4AA182A2",
+    /** Default crypto currency for receiving payments */
+    defaultPayCurrency: process.env.NOWPAYMENTS_DEFAULT_PAY_CURRENCY?.trim() ?? "usdttrc20",
+  },
 } as const;
 
 export type AppConfig = typeof config;
