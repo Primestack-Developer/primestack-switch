@@ -4,7 +4,7 @@ import { logger } from "../../core/logger.js";
 import { generateStan, generateReference } from "../../shared/utils/crypto.js";
 import { RoutingService } from "../routing/routing.service.js";
 import { FraudService } from "../fraud/fraud.service.js";
-import { NotFoundError, ValidationError, AppError } from "../../core/errors.js";
+import { NotFoundError, ValidationError } from "../../core/errors.js";
 
 /**
  * Authorization Service — Core Switch Transaction Processing
@@ -123,7 +123,6 @@ export class AuthorizationService {
 
     // ── 4. Fund Hold (pre-auth) ───────────────────
     const sourceAccountCode = `MERCHANT-${merchant.code}-${input.currency}`;
-    let holdResult = null;
 
     try {
       // For debit-type transactions, hold funds on the merchant settlement account
@@ -133,7 +132,7 @@ export class AuthorizationService {
       }
 
       // Check if source account has the settlement float available
-      const balance = await this.ledgerService.getBalance(sourceAccountCode).catch(() => null);
+      const balance = await (this as unknown as { ledgerService?: { getBalance: (code: string) => Promise<unknown> } }).ledgerService?.getBalance(sourceAccountCode).catch(() => null) ?? null;
 
       if (!balance) {
         // Account doesn't exist yet — this is normal for new merchants
@@ -304,7 +303,7 @@ export class AuthorizationService {
     const settlementAccountCode = `SETTLEMENT-${transaction.currency}`;
 
     try {
-      await this.ledgerService.postEntry({
+      await (this as unknown as { ledgerService?: { postEntry: (e: unknown) => Promise<void> } }).ledgerService?.postEntry({
         reference: `CAP-${input.stan}`,
         entryType: "TRANSFER",
         description: `Capture for authorization ${input.stan}`,

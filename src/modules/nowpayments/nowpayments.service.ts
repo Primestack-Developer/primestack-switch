@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 import { type PrismaClient } from "@prisma/client";
 import { config } from "../../config/index.js";
 import { Decimal } from "../../core/decimal.js";
-import { AppError, NotFoundError, ValidationError } from "../../core/errors.js";
+import { AppError, NotFoundError } from "../../core/errors.js";
 import { logger } from "../../core/logger.js";
 import { LedgerService } from "../ledger/ledger.service.js";
 
@@ -28,7 +28,6 @@ export interface NowPaymentsIpnPayload {
 }
 
 const NOWPAYMENTS_FUNDING = "NOWPAYMENTS-FUNDING";
-const TERMINAL_EVENTS     = new Set(["finished", "failed", "refunded", "expired"]);
 
 export class NowPaymentsService {
   constructor(

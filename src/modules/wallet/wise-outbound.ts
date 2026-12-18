@@ -81,7 +81,7 @@ async function getPlatformReserveBalance(currency: string): Promise<string> {
     where: { code: `PLATFORM:RESERVE:${currency}` },
     select: { balance: true },
   });
-  return account?.balance ?? "0";
+  return account?.balance?.toString() ?? "0";
 }
 
 async function getSupeFundingBalance(currency: string): Promise<string> {
@@ -89,7 +89,7 @@ async function getSupeFundingBalance(currency: string): Promise<string> {
     where: { code: `SYSTEM-FUNDING:${currency}` },
     select: { balance: true },
   });
-  return account?.balance ?? "0";
+  return account?.balance?.toString() ?? "0";
 }
 
 function asRecord(value: unknown): Record<string, unknown> {

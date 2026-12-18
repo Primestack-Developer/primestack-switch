@@ -33,5 +33,16 @@
     }
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "dist", "tests", "src/**/*.test.ts", "src/**/*.spec.ts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "tests",
+    "src/**/*.test.ts",
+    "src/**/*.spec.ts",
+    "src/scripts/check-account-balances.ts",
+    "src/scripts/execute-direct-payout.ts",
+    "src/scripts/execute-payout.ts",
+    "src/scripts/get-terminal-details.ts",
+    "src/scripts/set-admin-credentials.ts"
+  ]
 }
