@@ -61,6 +61,7 @@ export async function hmacAuthPlugin(app: FastifyInstance): Promise<void> {
         request.url.startsWith("/health") ||
         request.url.startsWith("/docs") ||
         request.url.startsWith("/admin/login") ||
+        request.url.startsWith("/wise/webhook") ||
         path === "/merchant-portal" ||
         path.startsWith("/merchant-portal/") ||
         path === "/network" ||
@@ -79,7 +80,7 @@ export async function hmacAuthPlugin(app: FastifyInstance): Promise<void> {
         // Public dead-man's-switch ping for an external uptime monitor.
         path === "/alarm/ping" ||
         // Wise signs its webhook body with RSA (X-Signature-SHA256), verified
-        // inside the route.
+        // inside the route. The GET is a Wise verification ping.
         path.startsWith("/wise/webhook") ||
         // Transak signs its webhook body with HS256 JWT (Partner Access Token),
         // verified inside the route handler — not by the platform HMAC plugin.
