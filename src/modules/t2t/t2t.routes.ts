@@ -1906,6 +1906,21 @@ export function registerT2tRoutes(app: FastifyInstance): void {
       },
     );
 
+    // GET /wise/webhook — Wise verification ping
+    // Wise sends a GET request to verify the webhook URL is reachable.
+    wiseScope.get(
+      "/wise/webhook",
+      { config: { rateLimit: { max: 60, timeWindow: "1 minute" } } },
+      async (_req: FastifyRequest, reply: FastifyReply) => {
+        return reply.status(200).send({
+          success: true,
+          service: "primestack-global-server-network",
+          webhook: "wise",
+          status:  "ready",
+        });
+      },
+    );
+
     wiseScope.post(
       "/wise/webhook",
       { config: { rateLimit: { max: 240, timeWindow: "1 minute" } } },
