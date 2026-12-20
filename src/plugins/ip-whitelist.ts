@@ -21,8 +21,24 @@ declare module "fastify" {
   }
 }
 
-const WHITELIST_CACHE_KEY = "ipwhitelist:active";
+const WHITELIST_CACHE_KEY = "ipwhitelist:active:v2";
 const CACHE_TTL_SECONDS = 60;
+
+/**
+ * A single snapshot of every IP the platform accepts.
+ *
+ * `active` merges two stores that must behave as one list:
+ *  - `IpWhitelistEntry` — platform-wide entries (admin IP Whitelist page)
+ *  - `T2tIpWhitelist`    — sender IPs registered from the T2T Engine page
+ *
+ * `globalCount` is kept separately so "empty means open" still keys off the
+ * platform-wide store only, and registering a T2T sender never flips the whole
+ * platform into lockdown.
+ */
+type WhitelistSnapshot = {
+  active: string[];
+  globalCount: number;
+};
 
 function isIpInCidr(ip: string, cidr: string): boolean {
   const [base, prefixStr] = cidr.split("/");
@@ -46,13 +62,20 @@ function redisReady(): boolean {
   return redis.status === "ready";
 }
 
-async function getCachedWhitelist(): Promise<string[]> {
+async function getCachedWhitelist(): Promise<WhitelistSnapshot> {
   if (redisReady()) {
     try {
       const cached = await redis.get(WHITELIST_CACHE_KEY);
       if (cached) {
         try {
-          return JSON.parse(cached) as string[];
+          const parsed = JSON.parse(cached) as WhitelistSnapshot;
+          if (
+            parsed &&
+            Array.isArray(parsed.active) &&
+            typeof parsed.globalCount === "number"
+          ) {
+            return parsed;
+          }
         } catch {
           // cache corrupted — fall through to DB
         }
@@ -62,28 +85,42 @@ async function getCachedWhitelist(): Promise<string[]> {
     }
   }
 
-  const entries = await prisma.ipWhitelistEntry.findMany({
-    where: { status: "ACTIVE" },
-    select: { ipAddress: true },
-  });
+  const [globalEntries, t2tEntries] = await Promise.all([
+    prisma.ipWhitelistEntry.findMany({
+      where: { status: "ACTIVE" },
+      select: { ipAddress: true },
+    }),
+    prisma.$queryRaw<{ ip: string }[]>`SELECT ip FROM "T2tIpWhitelist"`,
+  ]);
 
-  const ips = entries.map((e) => e.ipAddress);
+  const snapshot: WhitelistSnapshot = {
+    active: [
+      ...globalEntries.map((e) => e.ipAddress),
+      ...t2tEntries.map((e) => e.ip),
+    ],
+    globalCount: globalEntries.length,
+  };
   if (redisReady()) {
     try {
-      await redis.set(WHITELIST_CACHE_KEY, JSON.stringify(ips), "EX", CACHE_TTL_SECONDS);
+      await redis.set(
+        WHITELIST_CACHE_KEY,
+        JSON.stringify(snapshot),
+        "EX",
+        CACHE_TTL_SECONDS,
+      );
     } catch (err) {
       logger.warn({ err }, "IP whitelist cache write failed");
     }
   }
-  return ips;
+  return snapshot;
 }
 
 export async function isIpWhitelisted(ip: string): Promise<boolean> {
-  // If no whitelist entries exist at all, allow all (open mode for dev)
-  const whitelist = await getCachedWhitelist();
-  if (whitelist.length === 0) return true;
+  const { active, globalCount } = await getCachedWhitelist();
+  // If no platform-wide entries exist at all, allow all (open mode for dev)
+  if (globalCount === 0) return true;
 
-  for (const entry of whitelist) {
+  for (const entry of active) {
     if (isIpInCidr(ip, entry)) return true;
   }
 

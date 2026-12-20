@@ -19,6 +19,7 @@ import { redis } from "../../core/redis.js";
 import { ledgerService } from "../ledger/ledger.module.js";
 import { ensureTerminalAccount } from "../terminal/terminal.service.js";
 import { handleWiseWebhook } from "../wallet/wise-webhook.handler.js";
+import { invalidateIpWhitelistCache } from "../../plugins/ip-whitelist.js";
 import { sendSuccess, sendCreated } from "../../shared/utils/response.js";
 
 const amountSchema = z
@@ -677,6 +678,9 @@ export function registerT2tRoutes(app: FastifyInstance): void {
           },
         });
       });
+      // The platform-wide gate reads this list too — drop its cache so the
+      // change applies immediately instead of after the 60s TTL.
+      await invalidateIpWhitelistCache();
       logger.info(
         { ip, action: b.action, userId, scope: scope.kind },
         "T2T IP whitelist updated",
