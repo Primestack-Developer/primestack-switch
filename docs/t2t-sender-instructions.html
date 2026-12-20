@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>T2T Transfer Instructions | PrimeStack</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#f0f4f8;color:#1e293b;font-size:14px;padding:28px 16px 60px}
+  .page{max-width:720px;margin:0 auto}
+  .header{background:linear-gradient(135deg,#093561,#0f4c81,#1a6bbf);color:#fff;border-radius:14px;padding:32px 36px;margin-bottom:24px;text-align:center}
+  .header h1{font-size:22px;font-weight:700;margin-bottom:4px}
+  .header p{font-size:12px;opacity:.7;margin-bottom:16px}
+  .badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;margin:3px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .card-title{font-size:13px;font-weight:700;color:#0f4c81;margin-bottom:14px;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #f1f5f9}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td{padding:9px 12px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td:first-child{color:#64748b;font-weight:500;width:46%;white-space:nowrap}
+  td:last-child{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#0f172a;word-break:break-all}
+  .highlight td{background:#eff6ff}
+  .highlight td:last-child{color:#0f4c81;font-size:13px}
+  .steps{display:flex;flex-direction:column;gap:10px}
+  .step{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:#f8fafc;border-radius:8px;border-left:3px solid #0f4c81}
+  .step-num{width:24px;height:24px;background:#0f4c81;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+  .step p{font-size:12.5px;color:#475569;line-height:1.6;margin-top:2px}
+  .step strong{font-size:13px;color:#0f172a;display:block;margin-bottom:2px}
+  .step code{font-family:'JetBrains Mono',monospace;font-size:11px;background:#e2e8f0;padding:1px 5px;border-radius:3px;color:#0f4c81}
+  .warn{background:#fefce8;border:1px solid #fde047;border-radius:8px;padding:12px 16px;font-size:12px;color:#78350f;margin-bottom:16px}
+  .warn strong{font-weight:700}
+  .success-box{background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:12px 16px;font-size:12px;color:#14532d;margin-top:14px}
+  .ip-box{background:#0f4c81;color:#fff;border-radius:10px;padding:16px 20px;text-align:center;margin:14px 0}
+  .ip-box .label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;opacity:.7;margin-bottom:6px}
+  .ip-box .ip{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;letter-spacing:.05em;color:#93c5fd}
+  .ip-box .sub{font-size:11px;opacity:.65;margin-top:5px}
+  .url-box{background:#0f172a;border-radius:10px;padding:14px 18px;text-align:center;margin:14px 0}
+  .url-box .url{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:#86efac;word-break:break-all}
+  .url-box .sub{font-size:11px;color:#64748b;margin-top:5px}
+  .footer{text-align:center;font-size:11px;color:#94a3b8;margin-top:28px;line-height:1.9}
+  @media print{body{background:#fff;padding:0}.page{max-width:100%}}
+  @media(max-width:500px){td:first-child{width:40%}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>T2T Transfer Instructions</h1>
+    <p>Terminal-to-Terminal · PrimeStack Global Server Network</p>
+    <div>
+      <span class="badge">🔐 HMAC-SHA256</span>
+      <span class="badge">🌐 HTTPS / TLS 1.2+</span>
+      <span class="badge">⚡ Real-Time Settlement</span>
+    </div>
+  </div>
+
+  <!-- LIVE API URL -->
+  <div class="card">
+    <div class="card-title">🌐 Live API Endpoint</div>
+    <div class="url-box">
+      <div class="url">https://primestack-switch-kui0.onrender.com</div>
+      <div class="sub">All T2T API calls go to this URL · Port 443 · HTTPS</div>
+    </div>
+    <table>
+      <tr class="highlight"><td>T2T Ping</td><td>POST /t2t/ping</td></tr>
+      <tr class="highlight"><td>T2T Transfer</td><td>POST /t2t/transfer</td></tr>
+      <tr><td>T2T Balance</td><td>GET /t2t/balance/:tid</td></tr>
+      <tr><td>T2T Status</td><td>POST /t2t/transfer/status</td></tr>
+      <tr><td>T2T History</td><td>GET /t2t/transfers</td></tr>
+    </table>
+  </div>
+
+  <!-- WHITELIST THIS IP -->
+  <div class="card">
+    <div class="card-title">⚡ Step 1 — Whitelist This IP on Your Server</div>
+    <div class="ip-box">
+      <div class="label">PrimeStack Platform IP — Add to Your Firewall</div>
+      <div class="ip">217.165.17.194</div>
+      <div class="sub">Port 443 · HTTPS · TLS 1.2+ · Add this to your server allowlist</div>
+    </div>
+    <div class="warn">
+      <strong>⚠️ Required:</strong> Add <strong>217.165.17.194</strong> to your server firewall. Also send us your server's fixed public IP — we whitelist it on our side. Without both, transfers will be rejected.
+    </div>
+  </div>
+
+  <!-- TERMINAL DETAILS -->
+  <div class="card">
+    <div class="card-title">🖥 Step 2 — Receiving Terminal Details</div>
+    <table>
+      <tr class="highlight"><td>Terminal ID (TID)</td><td>EP022162</td></tr>
+      <tr><td>MSN</td><td>PSM-4AA182A2</td></tr>
+      <tr><td>Merchant ID (MID)</td><td>100000000036000</td></tr>
+      <tr><td>Merchant Name</td><td>M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</td></tr>
+      <tr><td>Supported Currencies</td><td>USD · EUR · GBP · AED · INR</td></tr>
+      <tr><td>Status</td><td>✅ ACTIVE</td></tr>
+    </table>
+  </div>
+
+  <!-- CREDENTIALS -->
+  <div class="card">
+    <div class="card-title">🔑 Step 3 — Your API Credentials</div>
+    <table>
+      <tr class="highlight"><td>Key ID</td><td>psk_ep022162_001</td></tr>
+      <tr><td>Algorithm</td><td>HMAC-SHA256</td></tr>
+      <tr><td>Secret</td><td>Delivered separately — store in server vault only</td></tr>
+    </table>
+    <div class="warn" style="margin-top:14px">
+      <strong>⚠️ Never</strong> share your HMAC secret in email or chat. Store it only in your server environment variables.
+    </div>
+  </div>
+
+  <!-- REQUIRED HEADERS -->
+  <div class="card">
+    <div class="card-title">📋 Step 4 — Required Headers on Every Request</div>
+    <table>
+      <tr><td>x-primestack-key-id</td><td>psk_ep022162_001</td></tr>
+      <tr><td>x-primestack-timestamp</td><td>Current Unix ms (13 digits) e.g. 1734000000000</td></tr>
+      <tr><td>x-primestack-nonce</td><td>Unique random 16–128 chars — new every request</td></tr>
+      <tr><td>x-primestack-signature</td><td>HMAC-SHA256(secret, keyId+timestamp+nonce+body)</td></tr>
+      <tr class="highlight"><td>x-primestack-idempotency-key</td><td>Unique per transfer — required for POST /t2t/transfer</td></tr>
+    </table>
+  </div>
+
+  <!-- TRANSFER BODY -->
+  <div class="card">
+    <div class="card-title">💸 Step 5 — Transfer Request Body</div>
+    <table>
+      <tr class="highlight"><td>sourceId</td><td>Your terminal TID (sender)</td></tr>
+      <tr class="highlight"><td>destId</td><td>EP022162 (receiving terminal)</td></tr>
+      <tr><td>amount</td><td>e.g. "50000.00"</td></tr>
+      <tr><td>currency</td><td>USD · EUR · GBP · AED · INR</td></tr>
+      <tr><td>externalRef</td><td>Your own reference number (optional)</td></tr>
+      <tr><td>description</td><td>Payment description (optional)</td></tr>
+      <tr><td>feeAmount</td><td>Fee amount if applicable (optional, default 0)</td></tr>
+    </table>
+    <div class="success-box">
+      ✅ Success returns <strong>status: COMPLETED</strong> with <strong>journalEntryRef</strong> (JE-TRF-...) — save this for reconciliation.
+    </div>
+  </div>
+
+  <!-- TEST STEPS -->
+  <div class="card">
+    <div class="card-title">🔗 Step 6 — Test Before Sending Real Funds</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <strong>Ping the platform first</strong>
+          <p>Call <code>POST /t2t/ping</code> from your server. Response must show <code>"whitelisted": true</code> and <code>"reachable": true</code> before proceeding.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Check destination balance</strong>
+          <p>Call <code>GET /t2t/balance/EP022162?currency=USD</code> to confirm the terminal is active and check available balance.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Send a small test transfer first</strong>
+          <p>Start with a small amount (e.g. <code>10.00 USD</code>) before scaling. Use a unique idempotency key for every transfer.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <strong>Save the reference and reconcile</strong>
+          <p>Save the returned <code>reference</code> (TRF-...) and <code>journalEntryRef</code> (JE-TRF-...) for your records and reconciliation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANK DETAILS -->
+  <div class="card">
+    <div class="card-title">🏦 Receiving Bank Details</div>
+    <table>
+      <tr><td>Bank</td><td>ICICI Bank — Jayanagar 9th Block, Bengaluru</td></tr>
+      <tr class="highlight"><td>Account Number</td><td>029905003783</td></tr>
+      <tr><td>Account Name</td><td>M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</td></tr>
+      <tr><td>SWIFT (International)</td><td>ICICINBBXXX</td></tr>
+      <tr><td>IFSC (India)</td><td>ICIC0009299</td></tr>
+      <tr><td>UPI / VPA</td><td>MSUNITEDSOLARANDWINDPOWERTECHNOLOGIES.eazypay1@icici</td></tr>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <strong>PrimeStack Global Server Network</strong><br/>
+    Powered by PrimeStack Technologies LLC<br/>
+    ✉ info@primestacktechnologies.com · 📞 +1 (628) 207-5215<br/>
+    <span style="margin-top:6px;display:block">© 2026 PrimeStack Technologies LLC — Confidential</span>
+  </div>
+
+</div>
+</body>
+</html>

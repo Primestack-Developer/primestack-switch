@@ -213,7 +213,7 @@ footer span{color:var(--blue)}
           ['Receiving account number', '029905003783'],
           ['Receiving VPA', 'MSUNITEDSOLARANDWINDPOWERTECHNOLOGIES.eazypay1@icici'],
           ['Settlement currency', 'USD \u2014 EUR \u2014 GBP \u2014 AED \u2014 INR'],
-          ['Platform API host', 'https://primestack-switch.onrender.com \u2014 call this host for /t2t/ping, /t2t/transfer and /t2t/whitelist'],
+          ['Platform API host', 'https://primestack-switch-kui0.onrender.com \u2014 call this host for /t2t/ping, /t2t/transfer and /t2t/whitelist'],
           ['\u26a1 Platform fixed public IP', '217.165.17.194 \u2014 ADD THIS to your server firewall/allowlist so the platform can reach your server. Port 443, HTTPS, TLS 1.2+'],
           ['Platform notice callback', '&lt;receiver-https-callback&gt; \u2014 the sender POSTs the signed notice here'],
           ['\u26a0\ufe0f Sender fixed egress IP', 'REQUIRED \u2014 send your fixed public IPv4/IPv6 to PrimeStack operations so it is added to the T2T allowlist via POST /t2t/whitelist. A non-allowlisted IP is rejected with 403.'],
@@ -226,11 +226,11 @@ footer span{color:var(--blue)}
         examples: [
           {
             title: 'Allowlist a sender IP \u2014 POST /t2t/whitelist (operator or merchant JWT)',
-            code: 'POST https://primestack-switch.onrender.com/t2t/whitelist\nAuthorization: Bearer &lt;operator or merchant JWT&gt;\n\n{\n  "ip": "&lt;sender fixed public IP&gt;",\n  "action": "add",\n  "note": "sender egress",\n  "callbackUrl": "https://sender-host/t2t/whitelist-notice"\n}'
+            code: 'POST https://primestack-switch-kui0.onrender.com/t2t/whitelist\nAuthorization: Bearer &lt;operator or merchant JWT&gt;\n\n{\n  "ip": "&lt;sender fixed public IP&gt;",\n  "action": "add",\n  "note": "sender egress",\n  "callbackUrl": "https://sender-host/t2t/whitelist-notice"\n}'
           },
           {
             title: 'Ping the platform and probe allowlisted senders',
-            code: 'POST /t2t/ping              # signed probe from the allowlisted sender IP\nPOST /t2t/whitelist/ping    # platform probes allowlisted sender IPs on TCP 443/80\nGET  /t2t/whitelist         # list allowlisted sender IPs\n\nBase URL: https://primestack-switch.onrender.com'
+            code: 'POST /t2t/ping              # signed probe from the allowlisted sender IP\nPOST /t2t/whitelist/ping    # platform probes allowlisted sender IPs on TCP 443/80\nGET  /t2t/whitelist         # list allowlisted sender IPs\n\nBase URL: https://primestack-switch-kui0.onrender.com'
           }
         ]
       }

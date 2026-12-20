@@ -16,7 +16,7 @@ const out = join(root, 'netlify-dist');
 // Platform API/console origin. /api/* and sign-in are proxied here so the site
 // keeps working without the Node server. Override per deploy with the
 // PLATFORM_ORIGIN environment variable in Netlify.
-const PLATFORM_ORIGIN = (process.env.PLATFORM_ORIGIN || 'https://primestack-switch.onrender.com').replace(/\/+$/, '');
+const PLATFORM_ORIGIN = (process.env.PLATFORM_ORIGIN || 'https://primestack-switch-kui0.onrender.com').replace(/\/+$/, '');
 
 // Every developer service slug renders the same document.
 const DEVELOPER_SERVICE_PAGES = [
