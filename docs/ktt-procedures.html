@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>KTT Transfer Procedures | PrimeStack</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#f0f4f8;color:#1e293b;font-size:14px;padding:28px 16px 60px}
+  .page{max-width:760px;margin:0 auto}
+
+  .header{background:linear-gradient(135deg,#093561,#0f4c81,#1a6bbf);color:#fff;border-radius:14px;padding:32px 36px;margin-bottom:24px;text-align:center}
+  .header h1{font-size:22px;font-weight:700;margin-bottom:4px}
+  .header p{font-size:12px;opacity:.7;margin-bottom:16px}
+  .badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;margin:3px}
+
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .card-title{font-size:13px;font-weight:700;color:#0f4c81;margin-bottom:14px;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #f1f5f9}
+
+  .ktt-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+  .ktt-tab{background:#fff;border:2px solid #e2e8f0;border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s}
+  .ktt-tab:hover{border-color:#0f4c81;background:#eff6ff}
+  .ktt-tab.active{border-color:#0f4c81;background:#eff6ff}
+  .ktt-tab .num{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#0f4c81;display:block;margin-bottom:3px}
+  .ktt-tab .name{font-size:11px;font-weight:600;color:#475569}
+
+  .ktt-section{display:none}
+  .ktt-section.active{display:block}
+
+  .telex-box{background:#0f172a;border-radius:10px;padding:18px 20px;margin:12px 0;overflow-x:auto}
+  .telex-box pre{font-family:'JetBrains Mono',monospace;font-size:12px;color:#e2e8f0;line-height:1.75;white-space:pre-wrap;word-break:break-all}
+  .telex-box .field-tag{color:#93c5fd;font-weight:700}
+  .telex-box .field-val{color:#86efac}
+  .telex-box .comment{color:#64748b}
+  .telex-box .block{color:#fbbf24}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  td{padding:8px 12px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td:first-child{color:#64748b;font-weight:600;width:38%;white-space:nowrap}
+  td:last-child{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#0f172a;word-break:break-all}
+  .hl td{background:#eff6ff}
+  .hl td:last-child{color:#0f4c81}
+
+  .steps{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+  .step{display:flex;gap:11px;padding:11px 13px;background:#f8fafc;border-radius:8px;border-left:3px solid #0f4c81;font-size:12.5px}
+  .sn{width:22px;height:22px;background:#0f4c81;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+  .step p{color:#475569;line-height:1.55}
+  .step strong{color:#0f172a;display:block;margin-bottom:2px;font-size:13px}
+  code{font-family:'JetBrains Mono',monospace;font-size:11px;background:#e2e8f0;padding:1px 5px;border-radius:3px;color:#0f4c81}
+
+  .warn{background:#fefce8;border:1px solid #fde047;border-radius:8px;padding:11px 14px;font-size:12px;color:#78350f;margin:12px 0}
+  .info{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:11px 14px;font-size:12px;color:#1e40af;margin:12px 0}
+
+  .footer{text-align:center;font-size:11px;color:#94a3b8;margin-top:28px;line-height:1.9}
+  @media print{body{background:#fff;padding:0}}
+  @media(max-width:500px){.ktt-tabs{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>KTT Transfer Procedures</h1>
+    <p>Key Tested Telex — SWIFT MT Format Instructions</p>
+    <div>
+      <span class="badge">📡 KTT 199</span>
+      <span class="badge">💵 KTT 103</span>
+      <span class="badge">🏦 KTT 202</span>
+      <span class="badge">📋 KTT 940</span>
+    </div>
+  </div>
+
+  <!-- TAB NAVIGATION -->
+  <div class="ktt-tabs">
+    <div class="ktt-tab active" onclick="showKtt('ktt199',this)">
+      <span class="num">199</span>
+      <span class="name">Pre-Advise</span>
+    </div>
+    <div class="ktt-tab" onclick="showKtt('ktt103',this)">
+      <span class="num">103</span>
+      <span class="name">Cash Transfer</span>
+    </div>
+    <div class="ktt-tab" onclick="showKtt('ktt202',this)">
+      <span class="num">202</span>
+      <span class="name">Settlement</span>
+    </div>
+    <div class="ktt-tab" onclick="showKtt('ktt940',this)">
+      <span class="num">940</span>
+      <span class="name">Statement</span>
+    </div>
+  </div>
+
+  <!-- KTT 199 -->
+  <div id="ktt199" class="ktt-section active">
+    <div class="card">
+      <div class="card-title">📡 KTT 199 — Pre-Advise (Advance Notice of Funds)</div>
+      <p style="font-size:12.5px;color:#475569;margin-bottom:14px">The KTT 199 is sent <strong>before</strong> the actual transfer. It notifies the receiving bank that funds are coming, allowing them to prepare. It is not a payment instruction — it is a notice only.</p>
+
+      <div class="telex-box">
+        <pre><span class="comment">// HEADER</span>
+<span class="block">{1:F01BTRLRO22AXXX0000000000}</span>
+<span class="block">{2:I199ICICINBBXXXXN}</span>
+<span class="block">{3:{108:SSTS100MPRMSTK}}</span>
+<span class="comment">// BODY</span>
+<span class="block">{4:</span>
+<span class="field-tag">:20:</span><span class="field-val">SSTS-100M-PRMSTK12122026</span>     <span class="comment">← Transaction Reference</span>
+<span class="field-tag">:23B:</span><span class="field-val">CRED</span>                           <span class="comment">← Bank Operation Code</span>
+<span class="field-tag">:32A:</span><span class="field-val">261217USD50000,00</span>             <span class="comment">← Date + Currency + Amount</span>
+<span class="field-tag">:50K:</span><span class="field-val">/RO97BTRLEURCRT0682311501</span>
+<span class="field-val">MCPRO KOOPERATION SRL</span>
+<span class="field-val">SATIAZ COMUNA PLOPIS ROMANIA</span>   <span class="comment">← Ordering Customer</span>
+<span class="field-tag">:59:</span><span class="field-val">/029905003783</span>
+<span class="field-val">M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</span>
+<span class="field-val">BENGALURU INDIA</span>                <span class="comment">← Beneficiary</span>
+<span class="field-tag">:71A:</span><span class="field-val">SHA</span>                            <span class="comment">← Charge Bearer</span>
+<span class="field-tag">:79:</span><span class="field-val">PRE-ADVISE OF FUNDS TRANSFER</span>  <span class="comment">← Narrative</span>
+<span class="field-tag">:70:</span><span class="field-val">BS-TO-BS SETTLEMENT SSTS-100M-PRMSTK12122026</span>
+<span class="block">-}</span></pre>
+      </div>
+
+      <table style="margin-top:12px">
+        <tr class="hl"><td>Field :20</td><td>SSTS-100M-PRMSTK12122026</td></tr>
+        <tr><td>Field :23B</td><td>CRED (Credit transfer)</td></tr>
+        <tr><td>Field :32A</td><td>261217 USD 50000,00 (YYMMDD + CCY + amount)</td></tr>
+        <tr><td>Field :50K</td><td>Ordering customer — MCPRO KOOPERATION SRL</td></tr>
+        <tr><td>Field :59</td><td>Beneficiary — M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</td></tr>
+        <tr><td>Field :71A</td><td>SHA — charges shared between sender and receiver</td></tr>
+        <tr><td>Field :79</td><td>Free text narrative</td></tr>
+      </table>
+
+      <div class="info" style="margin-top:14px">
+        <strong>ℹ️ What to do after sending KTT 199:</strong> Wait for acknowledgement from the receiving bank. Once confirmed, proceed to send KTT 103 (the actual cash transfer).
+      </div>
+    </div>
+  </div>
+
+  <!-- KTT 103 -->
+  <div id="ktt103" class="ktt-section">
+    <div class="card">
+      <div class="card-title">💵 KTT 103 — Cash Transfer (Actual Payment)</div>
+      <p style="font-size:12.5px;color:#475569;margin-bottom:14px">The KTT 103 is the actual payment instruction. This is the MT103 equivalent that moves the funds. It must be sent after the KTT 199 is acknowledged.</p>
+
+      <div class="telex-box">
+        <pre><span class="comment">// HEADER</span>
+<span class="block">{1:F01BTRLRO22AXXX0000000000}</span>
+<span class="block">{2:I103ICICINBBXXXXN}</span>
+<span class="block">{3:{108:SSTS100MPRMSTK}}</span>
+<span class="comment">// BODY</span>
+<span class="block">{4:</span>
+<span class="field-tag">:20:</span><span class="field-val">SSTS-100M-PRMSTK12122026</span>     <span class="comment">← Transaction Reference</span>
+<span class="field-tag">:23B:</span><span class="field-val">CRED</span>
+<span class="field-tag">:32A:</span><span class="field-val">261217USD50000,00</span>             <span class="comment">← Value Date + CCY + Amount</span>
+<span class="field-tag">:50K:</span><span class="field-val">/RO97BTRLEURCRT0682311501</span>
+<span class="field-val">MCPRO KOOPERATION SRL</span>
+<span class="field-val">SATIAZ COMUNA PLOPIS ROMANIA</span>
+<span class="field-tag">:56A:</span><span class="field-val">BTRLRO22XXX</span>                   <span class="comment">← Intermediary Bank (optional)</span>
+<span class="field-tag">:57A:</span><span class="field-val">ICICINBBXXX</span>                   <span class="comment">← Account With Institution</span>
+<span class="field-tag">:59:</span><span class="field-val">/029905003783</span>
+<span class="field-val">M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</span>
+<span class="field-val">BENGALURU INDIA</span>
+<span class="field-tag">:70:</span><span class="field-val">BS-TO-BS SETTLEMENT SSTS-100M-PRMSTK12122026</span>
+<span class="field-tag">:71A:</span><span class="field-val">SHA</span>
+<span class="block">-}</span></pre>
+      </div>
+
+      <table style="margin-top:12px">
+        <tr class="hl"><td>Field :20</td><td>SSTS-100M-PRMSTK12122026 (same ref as KTT 199)</td></tr>
+        <tr><td>Field :32A</td><td>261217 USD 50000,00</td></tr>
+        <tr><td>Field :50K</td><td>Sender — MCPRO KOOPERATION SRL</td></tr>
+        <tr><td>Field :56A</td><td>Intermediary — BTRLRO22XXX (Banca Transilvania)</td></tr>
+        <tr class="hl"><td>Field :57A</td><td>ICICINBBXXX (Receiving bank — ICICI)</td></tr>
+        <tr class="hl"><td>Field :59</td><td>Account 029905003783 — M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</td></tr>
+        <tr><td>Field :70</td><td>Payment reference / remittance info</td></tr>
+        <tr><td>Field :71A</td><td>SHA</td></tr>
+      </table>
+
+      <div class="warn" style="margin-top:14px">
+        <strong>⚠️ Important:</strong> Use the exact same reference number as the KTT 199. The receiving bank matches them together to confirm the pre-advise.
+      </div>
+    </div>
+  </div>
+
+  <!-- KTT 202 -->
+  <div id="ktt202" class="ktt-section">
+    <div class="card">
+      <div class="card-title">🏦 KTT 202 — Settlement Instruction (Bank-to-Bank)</div>
+      <p style="font-size:12.5px;color:#475569;margin-bottom:14px">The KTT 202 is a bank-to-bank cover payment. It settles the interbank obligation created by the KTT 103. Sent by the sending bank to its correspondent to cover the customer payment.</p>
+
+      <div class="telex-box">
+        <pre><span class="comment">// HEADER</span>
+<span class="block">{1:F01BTRLRO22AXXX0000000000}</span>
+<span class="block">{2:I202ICICINBBXXXXN}</span>
+<span class="block">{3:{108:SSTS100MPRMSTK}}</span>
+<span class="comment">// BODY</span>
+<span class="block">{4:</span>
+<span class="field-tag">:20:</span><span class="field-val">SSTS-100M-PRMSTK12122026</span>     <span class="comment">← Transaction Reference</span>
+<span class="field-tag">:21:</span><span class="field-val">SSTS-100M-PRMSTK12122026</span>     <span class="comment">← Related Reference (same)</span>
+<span class="field-tag">:32A:</span><span class="field-val">261217USD50000,00</span>
+<span class="field-tag">:53B:</span><span class="field-val">/RO97BTRLEURCRT0682311501</span>    <span class="comment">← Sender's Correspondent</span>
+<span class="field-tag">:58A:</span><span class="field-val">/029905003783</span>
+<span class="field-val">ICICINBBXXX</span>                    <span class="comment">← Beneficiary Institution</span>
+<span class="field-tag">:72:</span><span class="field-val">/BNF/M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</span>
+<span class="block">-}</span></pre>
+      </div>
+
+      <table style="margin-top:12px">
+        <tr class="hl"><td>Field :20</td><td>Transaction reference</td></tr>
+        <tr><td>Field :21</td><td>Related reference (links back to KTT 103)</td></tr>
+        <tr><td>Field :32A</td><td>Settlement amount and date</td></tr>
+        <tr><td>Field :53B</td><td>Sender's correspondent account</td></tr>
+        <tr class="hl"><td>Field :58A</td><td>Beneficiary institution — ICICI Bank ICICINBBXXX</td></tr>
+        <tr><td>Field :72</td><td>Sender-to-receiver information</td></tr>
+      </table>
+
+      <div class="info" style="margin-top:14px">
+        <strong>ℹ️ Note:</strong> The KTT 202 is sent by MCPRO's bank (Banca Transilvania) to ICICI Bank directly. It is a pure interbank message — no customer details are needed beyond the reference.
+      </div>
+    </div>
+  </div>
+
+  <!-- KTT 940 -->
+  <div id="ktt940" class="ktt-section">
+    <div class="card">
+      <div class="card-title">📋 KTT 940 — Account Statement / Transaction Report</div>
+      <p style="font-size:12.5px;color:#475569;margin-bottom:14px">The KTT 940 is the account statement sent by the bank to confirm that the transaction has been posted to the account. It serves as final proof of receipt.</p>
+
+      <div class="telex-box">
+        <pre><span class="comment">// HEADER</span>
+<span class="block">{1:F01ICICINBBXXXX0000000000}</span>
+<span class="block">{2:I940BTRLRO22AXXXN}</span>
+<span class="comment">// BODY</span>
+<span class="block">{4:</span>
+<span class="field-tag">:20:</span><span class="field-val">SSTS-100M-PRMSTK12122026</span>     <span class="comment">← Reference</span>
+<span class="field-tag">:25:</span><span class="field-val">/029905003783</span>                 <span class="comment">← Account Number</span>
+<span class="field-tag">:28C:</span><span class="field-val">00001/001</span>                     <span class="comment">← Statement Number</span>
+<span class="field-tag">:60F:</span><span class="field-val">C261217USD0,00</span>                <span class="comment">← Opening Balance</span>
+<span class="field-tag">:61:</span><span class="field-val">261217261217CUSD50000,00NTRF</span>
+<span class="field-val">SSTS-100M-PRMSTK12122026</span>       <span class="comment">← Transaction Line</span>
+<span class="field-tag">:86:</span><span class="field-val">BS-TO-BS SETTLEMENT FROM MCPRO KOOPERATION SRL</span>
+<span class="field-val">REF: SSTS-100M-PRMSTK12122026</span> <span class="comment">← Narrative</span>
+<span class="field-tag">:62F:</span><span class="field-val">C261217USD50000,00</span>            <span class="comment">← Closing Balance</span>
+<span class="block">-}</span></pre>
+      </div>
+
+      <table style="margin-top:12px">
+        <tr><td>Field :20</td><td>Reference number</td></tr>
+        <tr class="hl"><td>Field :25</td><td>029905003783 — receiving account</td></tr>
+        <tr><td>Field :28C</td><td>Statement / sequence number</td></tr>
+        <tr><td>Field :60F</td><td>Opening balance before the credit</td></tr>
+        <tr class="hl"><td>Field :61</td><td>Transaction entry — C = Credit, USD, 50000.00</td></tr>
+        <tr><td>Field :86</td><td>Transaction narrative / details</td></tr>
+        <tr class="hl"><td>Field :62F</td><td>Closing balance after credit — confirms receipt</td></tr>
+      </table>
+
+      <div class="info" style="margin-top:14px">
+        <strong>✅ When you receive KTT 940:</strong> This is your final confirmation that funds have been credited to account <strong>029905003783</strong>. Record the journal entry in PrimeStack via <code>POST /admin/server-funds/bank-server</code> or <code>POST /t2t/inbound</code>.
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL SEQUENCE -->
+  <div class="card">
+    <div class="card-title">🔄 Complete KTT Sequence — In Order</div>
+    <div class="steps">
+      <div class="step">
+        <div class="sn">1</div>
+        <div>
+          <strong>KTT 199 — Pre-Advise</strong>
+          <p>Sender notifies receiving bank that funds are coming. Sent from MCPRO → PrimeStack/ICICI. <strong>Not a payment</strong> — just advance notice.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">2</div>
+        <div>
+          <strong>KTT 103 — Cash Transfer</strong>
+          <p>Actual payment instruction. Sender's bank debits the account and instructs ICICI to credit <code>029905003783</code> with USD 50,000.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">3</div>
+        <div>
+          <strong>KTT 202 — Settlement Instruction</strong>
+          <p>Banca Transilvania sends interbank cover to ICICI Bank. Settles the obligation created by KTT 103 at the correspondent banking level.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">4</div>
+        <div>
+          <strong>KTT 940 — Statement Confirmation</strong>
+          <p>ICICI Bank sends account statement confirming funds credited to <code>029905003783</code>. This is your proof of receipt — record in PrimeStack.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERATION -->
+  <div class="card">
+    <div class="card-title">⚙️ Generate KTT Files via PrimeStack API</div>
+    <p style="font-size:12.5px;color:#475569;margin-bottom:12px">PrimeStack can generate all 4 KTT files automatically from a single transfer input using the BHB Transfer File Generator.</p>
+    <table>
+      <tr class="hl"><td>Endpoint</td><td>POST /bhb/generate</td></tr>
+      <tr><td>KTT 199 format</td><td>{ "format": "KTT_199", "transfer": {...} }</td></tr>
+      <tr><td>KTT 103 format</td><td>{ "format": "KTT_103", "transfer": {...} }</td></tr>
+      <tr><td>KTT 202 format</td><td>{ "format": "KTT_202", "transfer": {...} }</td></tr>
+      <tr><td>KTT 940 format</td><td>{ "format": "KTT_940", "transfer": {...} }</td></tr>
+      <tr class="hl"><td>All 4 at once</td><td>POST /bhb/generate-all</td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    <strong>PrimeStack Global Server Network</strong><br/>
+    Powered by PrimeStack Technologies LLC<br/>
+    ✉ info@primestacktechnologies.com · 📞 +1 (628) 207-5215<br/>
+    <span style="margin-top:6px;display:block">© 2026 PrimeStack Technologies LLC — Confidential</span>
+  </div>
+
+</div>
+
+<script>
+function showKtt(id, tab) {
+  document.querySelectorAll('.ktt-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.ktt-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+}
+</script>
+</body>
+</html>

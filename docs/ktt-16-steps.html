@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>KTT 16-Step Procedure | PrimeStack</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#f0f4f8;color:#1e293b;font-size:14px;padding:28px 16px 60px}
+  .page{max-width:760px;margin:0 auto}
+
+  .header{background:linear-gradient(135deg,#093561,#0f4c81,#1a6bbf);color:#fff;border-radius:14px;padding:32px 36px;margin-bottom:24px;text-align:center}
+  .header h1{font-size:22px;font-weight:700;margin-bottom:4px}
+  .header p{font-size:12px;opacity:.7;margin-bottom:16px}
+  .badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;margin:3px}
+
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .card-title{font-size:13px;font-weight:700;color:#0f4c81;margin-bottom:14px;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #f1f5f9}
+
+  /* party columns */
+  .parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+  @media(max-width:500px){.parties{grid-template-columns:1fr}}
+  .party{border-radius:10px;padding:14px 16px;border:2px solid}
+  .party.sender{border-color:#bfdbfe;background:#eff6ff}
+  .party.receiver{border-color:#86efac;background:#f0fdf4}
+  .party-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+  .party.sender .party-label{color:#1d4ed8}
+  .party.receiver .party-label{color:#15803d}
+  .party-name{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:6px}
+  .party-row{font-size:11.5px;color:#475569;margin-bottom:3px}
+  .party-row span{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#0f172a}
+
+  /* steps */
+  .step-list{display:flex;flex-direction:column;gap:10px}
+  .step{display:flex;gap:12px;padding:13px 15px;border-radius:10px;border-left:4px solid;font-size:12.5px}
+  .step.bank{background:#f8fafc;border-color:#94a3b8}
+  .step.action{background:#eff6ff;border-color:#0f4c81}
+  .step.primestack{background:#f0fdf4;border-color:#15803d}
+  .step.warning{background:#fefce8;border-color:#f59e0b}
+  .step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;color:#fff}
+  .step.bank .step-num{background:#94a3b8}
+  .step.action .step-num{background:#0f4c81}
+  .step.primestack .step-num{background:#15803d}
+  .step.warning .step-num{background:#f59e0b}
+  .step-body strong{display:block;font-size:13px;font-weight:700;color:#0f172a;margin-bottom:3px}
+  .step-body p{color:#475569;line-height:1.6}
+  .step-body .who{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+  .step.bank .who{color:#94a3b8}
+  .step.action .who{color:#0f4c81}
+  .step.primestack .who{color:#15803d}
+  .step.warning .who{color:#b45309}
+  code{font-family:'JetBrains Mono',monospace;font-size:11px;background:#e2e8f0;padding:1px 5px;border-radius:3px;color:#0f4c81}
+
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;padding:12px 16px;background:#fff;border-radius:10px;border:1px solid #e2e8f0}
+  .legend-item{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600}
+  .legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+
+  /* summary table */
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  td,th{padding:9px 12px;border-bottom:1px solid #f1f5f9;text-align:left;vertical-align:top}
+  th{background:#f8fafc;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#64748b;font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .ok{color:#15803d;font-weight:700}
+  .bank-action{color:#94a3b8;font-weight:600}
+  .pending{color:#f59e0b;font-weight:700}
+
+  .footer{text-align:center;font-size:11px;color:#94a3b8;margin-top:28px;line-height:1.9}
+  @media print{body{background:#fff;padding:0}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>KTT 16-Step Procedure</h1>
+    <p>MCPRO KOOPERATION SRL → PrimeStack Global Server Network</p>
+    <div>
+      <span class="badge">Ref: SSTS-100M-PRMSTK12122026</span>
+      <span class="badge">USD 50,000.00</span>
+      <span class="badge">December 2026</span>
+    </div>
+  </div>
+
+  <!-- PARTIES -->
+  <div class="parties">
+    <div class="party sender">
+      <div class="party-label">📤 Sending Party</div>
+      <div class="party-name">MCPRO KOOPERATION SRL</div>
+      <div class="party-row">Bank: <span>Banca Transilvania</span></div>
+      <div class="party-row">IBAN: <span>RO97BTRLEURCRT0682311501</span></div>
+      <div class="party-row">BIC: <span>BTRLRO22XXX</span></div>
+      <div class="party-row">Rep: <span>Jaloliddin Fayziev</span></div>
+    </div>
+    <div class="party receiver">
+      <div class="party-label">📥 Receiving Party</div>
+      <div class="party-name">PrimeStack Technologies LLC</div>
+      <div class="party-row">Bank: <span>ICICI Bank</span></div>
+      <div class="party-row">Account: <span>029905003783</span></div>
+      <div class="party-row">SWIFT: <span>ICICINBBXXX</span></div>
+      <div class="party-row">Terminal: <span>EP022162</span></div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#0f4c81"></div> Your action required</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#15803d"></div> PrimeStack records it</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#94a3b8"></div> Bank-level (automatic)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> Waiting / pending</div>
+  </div>
+
+  <!-- 16 STEPS -->
+  <div class="card">
+    <div class="card-title">📋 All 16 Steps — Full Procedure</div>
+    <div class="step-list">
+
+      <div class="step bank">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="who">🏦 Banca Transilvania → ICICI Bank</div>
+          <strong>MT999 Test Telex</strong>
+          <p>MCPRO's bank sends a test telex to ICICI Bank. No customer data needed — pure bank-to-bank connectivity test. MCPRO must tell us the date and time it was sent.</p>
+        </div>
+      </div>
+
+      <div class="step action">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="who">📋 MCPRO → PrimeStack</div>
+          <strong>Bank Protocol Confirmation</strong>
+          <p>MCPRO obtains the transmission protocol from Banca Transilvania and sends it to us. This is our proof that Step 1 happened.</p>
+        </div>
+      </div>
+
+      <div class="step primestack">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="who">✅ PrimeStack provides to MCPRO</div>
+          <strong>Receiver Identification</strong>
+          <p>We provide: Account <code>029905003783</code> · Bank: ICICI Bank Bengaluru · SWIFT: <code>ICICINBBXXX</code> · Contact: info@primestacktechnologies.com · KTT Code: IN</p>
+        </div>
+      </div>
+
+      <div class="step action">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="who">🤝 Both Parties Confirm</div>
+          <strong>Declare Transfer Amount</strong>
+          <p>Both parties confirm the tranche amount. First tranche: <code>USD 50,000.00</code>. Reference: <code>SSTS-100M-PRMSTK12122026</code>.</p>
+        </div>
+      </div>
+
+      <div class="step primestack">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="who">✅ PrimeStack provides to MCPRO</div>
+          <strong>Supporting Transaction Documents</strong>
+          <p>We provide: Wire Transfer Instructions, pacs.008.001.08 XML (Sample 3), KTT procedure document, and T2T Sender Instructions. All generated and ready.</p>
+        </div>
+      </div>
+
+      <div class="step action">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <div class="who">📤 MCPRO → Banca Transilvania</div>
+          <strong>Submit Documents to Bank</strong>
+          <p>MCPRO delivers supporting documents to their bank officer at Banca Transilvania for release and processing approval.</p>
+        </div>
+      </div>
+
+      <div class="step action">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <div class="who">📤 MCPRO → Banca Transilvania</div>
+          <strong>Payment Instruction Issued</strong>
+          <p>MCPRO instructs Banca Transilvania to issue the payment order authorising withdrawal of <code>USD 50,000.00</code> from account <code>RO97BTRLEURCRT0682311501</code>.</p>
+        </div>
+      </div>
+
+      <div class="step action">
+        <div class="step-num">8</div>
+        <div class="step-body">
+          <div class="who">📤 MCPRO → PrimeStack</div>
+          <strong>Confirm Instruction Given</strong>
+          <p>MCPRO notifies us that the payment instruction has been submitted to Banca Transilvania. We monitor <code>GET /t2t/transfers</code> and ICICI statement.</p>
+        </div>
+      </div>
+
+      <div class="step bank">
+        <div class="step-num">9</div>
+        <div class="step-body">
+          <div class="who">🏦 Banca Transilvania → ICICI Bank</div>
+          <strong>MT999 KTT Pre-Notification</strong>
+          <p>Banca Transilvania sends the MT999 pre-notification telex to ICICI Bank advising the incoming payment. Equivalent to our <strong>KTT 199 Pre-Advise</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step bank">
+        <div class="step-num">10</div>
+        <div class="step-body">
+          <div class="who">🏦 ICICI Bank → Banca Transilvania</div>
+          <strong>ICICI Acknowledges MT999</strong>
+          <p>ICICI Bank responds by authenticated telex confirming receipt of the MT999 and requests keys / authentication data. This is handled by ICICI's correspondent banking team.</p>
+        </div>
+      </div>
+
+      <div class="step bank">
+        <div class="step-num">11</div>
+        <div class="step-body">
+          <div class="who">🏦 Banca Transilvania → ICICI Bank</div>
+          <strong>MT999 Key Exchange</strong>
+          <p>Banca Transilvania sends the required MT999 message for key exchange and authentication. Internal bank procedure between the two correspondent banks.</p>
+        </div>
+      </div>
+
+      <div class="step bank">
+        <div class="step-num">12</div>
+        <div class="step-body">
+          <div class="who">🏦 ICICI Bank → Banca Transilvania</div>
+          <strong>Authentication Confirmed</strong>
+          <p>ICICI Bank replies with key authentication confirmation. Both banks are now authenticated and ready to process the actual transfer.</p>
+        </div>
+      </div>
+
+      <div class="step bank">
+        <div class="step-num">13</div>
+        <div class="step-body">
+          <div class="who">🏦 Banca Transilvania → ICICI Bank</div>
+          <strong>MT103 KTT Cash Transfer SENT</strong>
+          <p>Banca Transilvania sends the <strong>MT103 payment instruction</strong> to ICICI Bank for credit to account <code>029905003783</code>. Equivalent to our <strong>KTT 103</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step bank">
+        <div class="step-num">14</div>
+        <div class="step-body">
+          <div class="who">🏦 ICICI Bank → Banca Transilvania</div>
+          <strong>MT900 Debit Confirmation</strong>
+          <p>ICICI Bank sends MT900 to confirm the debit on the correspondent account. This is a bank-to-bank message — we may receive a copy from ICICI.</p>
+        </div>
+      </div>
+
+      <div class="step bank">
+        <div class="step-num">15</div>
+        <div class="step-body">
+          <div class="who">🏦 Banca Transilvania → ICICI Bank</div>
+          <strong>MT910 Credit Confirmation</strong>
+          <p>Banca Transilvania sends MT910 confirming the credit. ICICI processes and credits account <code>029905003783</code>. Equivalent to our <strong>KTT 940 Statement</strong>.</p>
+        </div>
+      </div>
+
+      <div class="step primestack">
+        <div class="step-num">16</div>
+        <div class="step-body">
+          <div class="who">✅ PrimeStack records receipt</div>
+          <strong>TRANSFER COMPLETE — Record in PrimeStack</strong>
+          <p>Funds confirmed on ICICI bank statement. Admin records via dashboard: <strong>Platform → Server Funds → Bank Server</strong> or calls <code>POST /admin/server-funds/bank-server</code>. Journal entry posted. Transfer complete.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div class="card">
+    <div class="card-title">📊 Quick Reference — Who Does What</div>
+    <table>
+      <thead><tr><th>Step</th><th>Action</th><th>Who</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>MT999 test telex to ICICI</td><td>Banca Transilvania</td><td class="bank-action">Bank action</td></tr>
+        <tr><td>2</td><td>Send protocol to PrimeStack</td><td>MCPRO</td><td class="pending">⏳ Pending MCPRO</td></tr>
+        <tr><td>3</td><td>Provide receiver details</td><td>PrimeStack</td><td class="ok">✅ Ready</td></tr>
+        <tr><td>4</td><td>Confirm tranche amount</td><td>Both parties</td><td class="pending">⏳ Confirm</td></tr>
+        <tr><td>5</td><td>Provide supporting documents</td><td>PrimeStack</td><td class="ok">✅ Ready</td></tr>
+        <tr><td>6</td><td>Submit docs to bank</td><td>MCPRO</td><td class="pending">⏳ Pending MCPRO</td></tr>
+        <tr><td>7</td><td>Issue payment instruction</td><td>MCPRO → Banca Transilvania</td><td class="pending">⏳ Pending MCPRO</td></tr>
+        <tr><td>8</td><td>Confirm instruction given</td><td>MCPRO → PrimeStack</td><td class="pending">⏳ Pending MCPRO</td></tr>
+        <tr><td>9–12</td><td>MT999 telex exchange + auth</td><td>Banca Transilvania ↔ ICICI</td><td class="bank-action">Bank action</td></tr>
+        <tr><td>13</td><td>MT103 cash transfer sent</td><td>Banca Transilvania → ICICI</td><td class="bank-action">Bank action</td></tr>
+        <tr><td>14–15</td><td>MT900 / MT910 confirmation</td><td>ICICI ↔ Banca Transilvania</td><td class="bank-action">Bank action</td></tr>
+        <tr><td>16</td><td>Record receipt in PrimeStack</td><td>PrimeStack admin</td><td class="ok">✅ System ready</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WHAT TO DO NOW -->
+  <div class="card" style="border-color:#bfdbfe">
+    <div class="card-title" style="color:#1d4ed8">🎯 What PrimeStack Needs From MCPRO Right Now</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div style="padding:10px 13px;background:#eff6ff;border-radius:8px;font-size:12.5px;border-left:3px solid #0f4c81">
+        <strong style="color:#0f4c81">1.</strong> Send the <strong>Banca Transilvania bank protocol</strong> confirming the MT999 test telex was sent to ICICI (Step 2)
+      </div>
+      <div style="padding:10px 13px;background:#eff6ff;border-radius:8px;font-size:12.5px;border-left:3px solid #0f4c81">
+        <strong style="color:#0f4c81">2.</strong> Confirm the <strong>first tranche amount</strong> and value date (Step 4)
+      </div>
+      <div style="padding:10px 13px;background:#eff6ff;border-radius:8px;font-size:12.5px;border-left:3px solid #0f4c81">
+        <strong style="color:#0f4c81">3.</strong> Submit the <strong>payment instruction</strong> to Banca Transilvania with reference <code>SSTS-100M-PRMSTK12122026</code> (Step 7)
+      </div>
+      <div style="padding:10px 13px;background:#f0fdf4;border-radius:8px;font-size:12.5px;border-left:3px solid #15803d">
+        <strong style="color:#15803d">PrimeStack is ready</strong> — terminal EP022162 is ACTIVE, account 029905003783 is verified, all documents are prepared. We are waiting on Steps 1–8.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>PrimeStack Global Server Network</strong><br/>
+    Powered by PrimeStack Technologies LLC<br/>
+    ✉ info@primestacktechnologies.com · 📞 +1 (628) 207-5215<br/>
+    <span style="margin-top:6px;display:block">© 2026 PrimeStack Technologies LLC — Confidential</span>
+  </div>
+
+</div>
+</body>
+</html>
