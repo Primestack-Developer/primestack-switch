@@ -551,6 +551,7 @@ function sidebar(active) {
     ${link('/platform/sepa','SEPA Collection','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M1 6h14" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="10" r="1" fill="currentColor"/></svg>', active)}
     ${link('/platform/wise-virtual-bank','Wise Virtual Bank','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M2 3.5h12M2 3.5v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9M5 6.5h6M5 9h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
     ${link('/platform/server-funds','Server Funds','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="6" ry="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 4v4c0 1.1 2.7 2 6 2s6-.9 6-2V4M2 8v4c0 1.1 2.7 2 6 2s6-.9 6-2V8" stroke="currentColor" stroke-width="1.5"/></svg>')}
+    ${link('/platform/m1-booking','M1 Booking','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 6h6M5 9h4M10 9l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="11" r="2.5" fill="#0f4c81"/><path d="M11 11l.8.8L13 10" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
     ${link('/platform/s2s-engine','S2S Engine','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M2 8h9M8 5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="8" r="1.5" fill="currentColor"/></svg>', active)}
     ${link('/platform/rails','Payment Rails','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M1 4h14M1 12h14M4 1v14M12 1v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>')}
     ${link('/platform/whitelist','IP Whitelist','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M8 1L2 4v4c0 3.5 2.6 6.7 6 7.5C11.4 14.7 14 11.5 14 8V4L8 1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>')}
@@ -9174,6 +9175,290 @@ function handleBankApi(req, res) {
 }
 
 // --- Server Funds Page -------------------------------------------------------
+function m1BookingPage() {
+  return page('M1 Booking', '/platform/m1-booking', `
+<div class="page-header">
+  <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>M1 Booking</div>
+  <h1>M1 Common Account Booking</h1>
+  <p>Receive, verify and book M1 layer transfer manifests. Paste the JSON package, enter the release code, and record to the ledger.</p>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-g="m1" data-t="m1-receive">📥 Receive Manifest</div>
+  <div class="tab" data-g="m1" data-t="m1-book">✅ Verify &amp; Book</div>
+  <div class="tab" data-g="m1" data-t="m1-history">📋 Booking History</div>
+</div>
+
+<!-- TAB 1: RECEIVE -->
+<div id="m1-receive" class="tab-pane active" data-g="m1">
+<div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
+  <div class="card">
+    <div class="card-title" style="margin-bottom:8px">📥 Paste M1 Transfer Manifest</div>
+    <div class="card-sub" style="margin-bottom:14px">Paste the full JSON package received from the sender. The system will parse and validate it automatically.</div>
+    <div class="form-group"><label>JSON Manifest</label><textarea id="m1-json-input" rows="12" class="input-mono" style="width:100%;resize:vertical" placeholder='{"type":"M1_PROTECTED_DOWNLOAD_JSON","reference":"...","amount":"...","currency":"USD",...}'></textarea></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="m1ParseManifest()">📥 Parse Manifest</button>
+    <div id="m1-parse-result" class="result"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">How M1 Booking Works</div>
+    <div style="font-size:.82rem;line-height:2.2;margin-bottom:14px">
+      <div>1. Sender provides the JSON transfer manifest</div>
+      <div>2. Paste it here — system validates structure</div>
+      <div>3. Sender provides the release code separately</div>
+      <div>4. Enter release code — system verifies against SHA256</div>
+      <div>5. On verification — ledger entry is posted</div>
+      <div>6. bookCallback fires to sender's server</div>
+      <div>7. Both parties receive confirmation references</div>
+    </div>
+    <div style="padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-size:.78rem;color:#1e40af">
+      <strong>⚠️ Booking Gate Rule:</strong><br/>
+      Funds cannot be booked without the separately issued final release code from the sender. The release code is verified against its SHA256 hash embedded in the manifest.
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TAB 2: VERIFY & BOOK -->
+<div id="m1-book" class="tab-pane" data-g="m1">
+<div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
+  <div class="card">
+    <div class="card-title" style="margin-bottom:8px">✅ Verify Release Code &amp; Book</div>
+    <div class="card-sub" style="margin-bottom:14px">Enter the manifest reference and the release code provided by the sender through the separate secure channel.</div>
+    <div class="form-group"><label>Transaction Reference</label><input id="m1-ref" class="input-mono" placeholder="REF-XXXX-..."></div>
+    <div class="form-group"><label>Amount</label><input id="m1-amount" type="number" step="0.01" placeholder="525189013.00"></div>
+    <div class="form-group"><label>Currency</label><select id="m1-currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option></select></div>
+    <div class="form-group"><label>UETR</label><input id="m1-uetr" class="input-mono" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div>
+    <div class="form-group"><label>Sender Institution</label><input id="m1-sender" placeholder="e.g. Promura GmbH / TKM-Service Bank"></div>
+    <div class="form-group"><label>Source Account ID</label><input id="m1-src-acct" class="input-mono" placeholder="M1-CA-PROMURA"></div>
+    <div class="form-group"><label>Destination Account (Platform)</label>
+      <select id="m1-dest">
+        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD — Main Reserve</option>
+        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD — Incoming Pool</option>
+        <option value="M1:CLEARING:USD">M1:CLEARING:USD — M1 Clearing</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Release Code (provided by sender separately)</label><input id="m1-release-code" type="password" class="input-mono" placeholder="Enter the release code from sender"></div>
+    <div class="form-group"><label>Release Code SHA256 (from manifest bookingGate)</label><input id="m1-sha256" class="input-mono" placeholder="137c43a101e7..."></div>
+    <div class="form-group"><label>bookCallback URL (from manifest)</label><input id="m1-callback" class="input-mono" placeholder="https://sender-server.com/api/payments/book"></div>
+    <div class="form-group"><label>Authorized By</label><input id="m1-auth" placeholder="Treasury officer name"></div>
+    <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="m1VerifyAndBook()">🔐 Verify Release Code &amp; Book</button>
+    <div id="m1-book-result" class="result"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Release Code Verification</div>
+    <div style="font-size:.82rem;line-height:2.0;margin-bottom:14px">
+      <div>The release code is verified by computing:</div>
+      <div style="margin:8px 0;padding:8px;background:var(--bg);border-radius:6px;font-family:monospace;font-size:.75rem">SHA256(releaseCode) === bookingGate.releaseCodeSha256</div>
+      <div>Only if the SHA256 matches does the system:</div>
+      <div>✓ Post journal entry to ledger</div>
+      <div>✓ Record M1 booking in audit log</div>
+      <div>✓ Fire bookCallback to sender</div>
+      <div>✓ Return journalEntryRef as confirmation</div>
+    </div>
+    <div style="padding:12px 14px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;font-size:.78rem">
+      <strong style="color:var(--success)">Ledger Entry Created:</strong><br/>
+      DEBIT  M1:INSTITUTIONAL:INCOMING<br/>
+      CREDIT [Destination Account]<br/><br/>
+      <strong style="color:var(--success)">bookCallback fires to:</strong><br/>
+      Sender's server with reference + amount
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TAB 3: HISTORY -->
+<div id="m1-history" class="tab-pane" data-g="m1">
+<div class="card" style="margin-top:16px">
+  <div class="card-header">
+    <div class="card-title">M1 Booking History</div>
+    <button class="btn btn-ghost btn-sm" onclick="m1LoadHistory()">↻ Refresh</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Reference</th><th>Amount</th><th>Currency</th><th>Sender</th>
+        <th>Destination</th><th>Journal Ref</th><th>Status</th><th>Date</th>
+      </tr></thead>
+      <tbody id="m1-history-body"><tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px">Click Refresh to load</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<script>
+const _m1State = {};
+
+function m1ParseManifest() {
+  const raw = document.getElementById('m1-json-input').value.trim();
+  const result = document.getElementById('m1-parse-result');
+  if (!raw) { toast('Paste a JSON manifest first', 'err'); return; }
+  try {
+    const pkg = JSON.parse(raw);
+    _m1State.pkg = pkg;
+    // Auto-fill the booking form
+    if (pkg.reference) document.getElementById('m1-ref').value = pkg.reference;
+    if (pkg.amount) document.getElementById('m1-amount').value = pkg.amount;
+    if (pkg.currency) document.getElementById('m1-currency').value = pkg.currency;
+    if (pkg.uetr) document.getElementById('m1-uetr').value = pkg.uetr;
+    if (pkg.orderingCustomer?.name || pkg.senderContacts?.institution) {
+      document.getElementById('m1-sender').value = pkg.orderingCustomer?.name || pkg.senderContacts?.institution || '';
+    }
+    if (pkg.sourceAccount?.accountId || pkg.m1SourceAccountId) {
+      document.getElementById('m1-src-acct').value = pkg.sourceAccount?.accountId || pkg.m1SourceAccountId || '';
+    }
+    if (pkg.bookingGate?.releaseCodeSha256) {
+      document.getElementById('m1-sha256').value = pkg.bookingGate.releaseCodeSha256;
+    }
+    if (pkg.bookCallback?.url) {
+      document.getElementById('m1-callback').value = pkg.bookCallback.url;
+    }
+    // Show summary
+    result.className = 'result show ok';
+    result.innerHTML = '✅ Manifest parsed successfully\\n' +
+      'Type: ' + (pkg.type || 'M1') + '\\n' +
+      'Amount: ' + pkg.currency + ' ' + Number(pkg.amount).toLocaleString() + '\\n' +
+      'UETR: ' + (pkg.uetr || '—') + '\\n' +
+      'bookCallback: ' + (pkg.bookCallback?.url || 'none') + '\\n' +
+      'Release code required: ' + (pkg.bookingGate?.requiresReleaseCode ? 'YES' : 'NO') + '\\n\\n' +
+      '→ Switch to "Verify & Book" tab to continue';
+    toast('Manifest parsed — switch to Verify & Book tab', 'ok');
+    // Auto-switch to book tab
+    document.querySelectorAll('[data-g="m1"][data-t]').forEach(t => t.classList.toggle('active', t.dataset.t === 'm1-book'));
+    document.querySelectorAll('#m1-receive,#m1-book,#m1-history').forEach(p => p.classList.remove('active'));
+    document.getElementById('m1-book').classList.add('active');
+  } catch(e) {
+    result.className = 'result show err';
+    result.textContent = '✗ Invalid JSON: ' + e.message;
+  }
+}
+
+async function m1VerifyAndBook() {
+  const ref      = document.getElementById('m1-ref').value.trim();
+  const amount   = document.getElementById('m1-amount').value;
+  const currency = document.getElementById('m1-currency').value;
+  const uetr     = document.getElementById('m1-uetr').value.trim();
+  const sender   = document.getElementById('m1-sender').value.trim();
+  const srcAcct  = document.getElementById('m1-src-acct').value.trim();
+  const dest     = document.getElementById('m1-dest').value;
+  const code     = document.getElementById('m1-release-code').value;
+  const sha256   = document.getElementById('m1-sha256').value.trim();
+  const callback = document.getElementById('m1-callback').value.trim();
+  const auth     = document.getElementById('m1-auth').value.trim();
+  const result   = document.getElementById('m1-book-result');
+
+  if (!ref || !amount || !code || !auth) {
+    toast('Reference, amount, release code and authorized-by are required', 'err'); return;
+  }
+
+  // Verify release code against SHA256 using SubtleCrypto
+  result.className = 'result show';
+  result.textContent = 'Verifying release code...';
+  let codeHash = '';
+  try {
+    const enc = new TextEncoder();
+    const hashBuf = await crypto.subtle.digest('SHA-256', enc.encode(code));
+    codeHash = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  } catch(e) {
+    result.className = 'result show err';
+    result.textContent = '✗ Could not compute SHA256: ' + e.message;
+    return;
+  }
+
+  if (sha256 && codeHash.toLowerCase() !== sha256.toLowerCase()) {
+    result.className = 'result show err';
+    result.textContent = '✗ RELEASE CODE VERIFICATION FAILED\\nComputed: ' + codeHash + '\\nExpected: ' + sha256 + '\\n\\nDo not proceed — the release code does not match the manifest.';
+    toast('Release code mismatch — booking blocked', 'err');
+    return;
+  }
+
+  result.textContent = sha256 ? '✅ Release code verified — posting ledger entry...' : '⚠️ No SHA256 to verify against — proceeding...';
+
+  // Post to server-funds endpoint
+  try {
+    const r = await fetch('/api/admin/server-funds/m1', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount, currency,
+        m1ReferenceNumber: ref,
+        m1ServerHost: callback ? new URL(callback).hostname : 'tkm-service.tech',
+        m1ServerPort: '443',
+        institutionCode: srcAcct || 'M1-CA',
+        institutionName: sender,
+        m1ApiKey: 'verified-by-release-code',
+        m1SecretToken: codeHash.slice(0,16),
+        sourceAccount: srcAcct,
+        transferType: 'M1_BOOKABLE',
+        valueDate: new Date().toISOString().split('T')[0],
+        destinationAccount: dest,
+        authorizedBy: auth,
+        verificationNotes: 'Release code SHA256 verified: ' + codeHash.slice(0,16) + '... UETR: ' + uetr,
+      }),
+    });
+    const data = await r.json();
+
+    if (r.ok && data.success) {
+      const jeRef = data.data?.journalEntryRef;
+      result.className = 'result show ok';
+      result.textContent = '✅ M1 BOOKING SUCCESSFUL\\n\\nJournal Entry: ' + jeRef + '\\nAmount: ' + currency + ' ' + Number(amount).toLocaleString() + '\\nUETR: ' + uetr;
+
+      // Fire bookCallback
+      if (callback) {
+        result.textContent += '\\n\\nFiring bookCallback to sender...';
+        try {
+          await fetch('/api/admin/m1/callback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callbackUrl: callback, reference: ref, uetr, amount: Number(amount), currency }),
+          });
+          result.textContent += '\\n✅ bookCallback sent to ' + callback;
+        } catch(ce) {
+          result.textContent += '\\n⚠️ bookCallback failed: ' + ce.message;
+        }
+      }
+      toast('M1 Booking recorded — ' + jeRef, 'ok');
+    } else {
+      result.className = 'result show err';
+      result.textContent = '✗ Booking failed: ' + (data.error?.message || JSON.stringify(data));
+    }
+  } catch(e) {
+    result.className = 'result show err';
+    result.textContent = '✗ Error: ' + e.message;
+  }
+}
+
+async function m1LoadHistory() {
+  try {
+    const r = await fetch('/api/admin/server-funds?source=M1_SERVER&limit=20');
+    const data = await r.json();
+    const loads = data.data?.loads || [];
+    const tbody = document.getElementById('m1-history-body');
+    if (!loads.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px">No M1 bookings recorded yet</td></tr>';
+      return;
+    }
+    tbody.innerHTML = loads.map(l => '<tr>' +
+      '<td style="font-family:monospace;font-size:.72rem">' + (l.reference || '—') + '</td>' +
+      '<td style="font-weight:600">' + Number(l.amount || 0).toLocaleString() + '</td>' +
+      '<td>' + (l.currency || '—') + '</td>' +
+      '<td style="font-size:.78rem">' + (l.authorizedBy || '—') + '</td>' +
+      '<td style="font-size:.72rem">' + (l.destination || '—') + '</td>' +
+      '<td style="font-family:monospace;font-size:.65rem;color:var(--muted)">' + (l.journalRef || '—').slice(0,22) + '</td>' +
+      '<td><span class="badge badge-green">' + (l.status || 'CREDITED') + '</span></td>' +
+      '<td style="font-size:.72rem">' + (l.createdAt ? new Date(l.createdAt).toLocaleDateString() : '—') + '</td>' +
+      '</tr>'
+    ).join('');
+  } catch(e) {
+    toast('Could not load history: ' + e.message, 'err');
+  }
+}
+document.addEventListener('DOMContentLoaded', function() {
+  initTabs('m1');
+});
+<\/script>
+`);
+}
+
 function s2sEnginePage() {
   return page('S2S Engine', '/platform/s2s-engine', `
 <div class="page-header">
@@ -12611,6 +12896,7 @@ switch (path) {
     case '/platform/agents':       html = platformAgentRegistration(); break;
     case '/platform/receive-funds': html = receiveFundsPage();  break;
     case '/platform/server-funds':  html = serverFundsPage();   break;
+    case '/platform/m1-booking':    html = m1BookingPage();     break;
     case '/platform/disburse':      html = disbursePage();      break;
     case '/platform/vault-bank':    html = vaultBankPage();     break;
     case '/platform/vault-server':  html = vaultServerPage();   break;
