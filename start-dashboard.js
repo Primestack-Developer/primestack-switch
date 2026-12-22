@@ -38,7 +38,7 @@ const MERCHANT_PORTAL_ORIGIN =
 const API_URL = process.env.API_URL || 'http://localhost:9009';
 
 // --- Service Port Map -------------------------------------------------------
-// Display identifiers only � nothing listens on these values. They key the
+// Display identifiers only ... nothing listens on these values. They key the
 // tiles on the monitoring page. Modules that are not part of this deployment
 // (e.g. the standalone crypto-payout service) are deliberately absent, so they
 // can never be reported as online.
@@ -68,7 +68,7 @@ const SVC = {
 // above) before the localhost default.
 const API_ORIGIN = process.env.PRIMESTACK_API_URL || process.env.INTERNAL_API_URL || process.env.API_URL || 'http://127.0.0.1:9009';
 
-// Payment rails service (rails-service.js) � runs alongside the API in this service.
+// Payment rails service (rails-service.js) ... runs alongside the API in this service.
 const RAILS_ORIGIN = process.env.RAILS_SERVICE_URL || `http://127.0.0.1:${process.env.RAILS_PORT || 9007}`;
 
 // host:port of each upstream, rendered in the gateway route table.
@@ -77,13 +77,13 @@ function originAddress(origin) {
 }
 const apiAddr = originAddress(API_ORIGIN);
 
-// Console operator HMAC credentials � sign proxied API calls so the
+// Console operator HMAC credentials ... sign proxied API calls so the
 // closed-by-default API accepts them. Created by prisma/seed.ts.
 const CONSOLE_HMAC_KEY_ID = process.env.CONSOLE_HMAC_KEY_ID || 'psk_console_001';
 const CONSOLE_HMAC_SECRET = process.env.CONSOLE_HMAC_SECRET || '';
 const HMAC_HEADER_PREFIX = process.env.HMAC_HEADER_PREFIX || 'x-primestack';
 
-// JWT secret shared with the API � verifies the operator session cookie.
+// JWT secret shared with the API ... verifies the operator session cookie.
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-in-production';
 const SESSION_COOKIE =
   PORTAL_MODE === 'merchant'
@@ -103,7 +103,7 @@ const ACTIVITY_COOKIE =
       ? 'ps_admin_seen'
       : 'ps_console_seen';
 
-// Live receiving bank accounts � LOUIS CALTEN INTERNATIONAL LLP
+// Live receiving bank accounts ... LOUIS CALTEN INTERNATIONAL LLP
 const banks = [
   {
     id: 'bnk_us_001',
@@ -127,7 +127,7 @@ const banks = [
     currency: 'EUR',
     country: 'DE',
     connectionType: 'SEPA',
-    address: 'Banking Circle S.A. � German Branch, Maximilianstra�e 54, 80538 M�nchen, Germany',
+    address: 'Banking Circle S.A. ... German Branch, Maximilianstra...e 54, 80538 M...nchen, Germany',
     status: 'active',
   },
   {
@@ -151,7 +151,7 @@ const banks = [
     currency: 'INR',
     country: 'IN',
     connectionType: 'SWIFT',
-    address: 'Koramangala 4th Block Premium Branch, Bangalore � 560095',
+    address: 'Koramangala 4th Block Premium Branch, Bangalore ... 560095',
     status: 'active',
   },
   {
@@ -401,7 +401,7 @@ function toast(msg, type) {
   setTimeout(function() { el.remove(); }, 3500);
 }
 
-// API helper � prepends /api
+// API helper ... prepends /api
 function api(method, path, body) {
   var opts = { method: method, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' } };
   if (body) opts.body = JSON.stringify(body);
@@ -437,7 +437,7 @@ function showResult(id, data, isOk) {
   el.textContent = JSON.stringify(data, null, 2);
 }
 
-// Tab init � uses event delegation on data-g / data-t attributes
+// Tab init ... uses event delegation on data-g / data-t attributes
 function initTabs(groupId, onActivate) {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-g="' + groupId + '"].tab'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('[data-g="' + groupId + '"].tab-pane'));
@@ -533,7 +533,7 @@ function sidebar(active) {
 <nav class="sidebar" aria-label="Main navigation">
   <div class="sidebar-logo">
     <div class="logo-mark"><span class="logo-icon">${svgIcon('grid')}</span><span>PrimeStack Global Server Network</span></div>
-    <div class="logo-sub">v201.3 � Global Payment Network &amp; Asset Gateway</div>
+    <div class="logo-sub">v201.3 ... Global Payment Network &amp; Asset Gateway</div>
   </div>
   <div class="nav-tabs" role="tablist" aria-label="Workspace sections">
     <button class="nav-category" type="button" role="tab" id="nav-tab-platform" aria-controls="nav-platform" data-nav-tab="platform">Platform</button>
@@ -620,7 +620,7 @@ function sidebar(active) {
   })();
   <\/script>
   <div class="sidebar-footer">
-    <div>PrimeStack Global Server Network v201.3 � <a href="/platform/monitoring" style="color:var(--accent);text-decoration:none">14 services</a> � <a href="/platform/guide" style="color:var(--accent);text-decoration:none">Instructions</a></div>
+    <div>PrimeStack Global Server Network v201.3 ... <a href="/platform/monitoring" style="color:var(--accent);text-decoration:none">14 services</a> ... <a href="/platform/guide" style="color:var(--accent);text-decoration:none">Instructions</a></div>
     <a class="sidebar-signout" href="/logout" aria-label="Sign out of this dashboard">Sign out</a>
   </div>
 </nav>`;
@@ -633,7 +633,7 @@ function page(title, active, content) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>window.__API_URL__=${JSON.stringify(API_URL)};<\/script>
-<title>${title} � PrimeStack</title>
+<title>${title} ... PrimeStack</title>
 ${CSS}
 </head>
 <body>
@@ -753,7 +753,7 @@ function landingPage() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>window.__API_URL__=${JSON.stringify(API_URL)};<\/script>
-<title>PrimeStack � Console</title>
+<title>PrimeStack ... Console</title>
 ${CSS}
 <style>
 .launch{padding:0 28px 44px;max-width:1040px}
@@ -906,7 +906,7 @@ function platformOverview(title = 'Platform Overview') {
 </div>
 <div class="grid-4" style="margin-bottom:24px">
   <div class="stat-card"><div class="stat-label">Services</div><div class="stat-value" id="svc-count">14</div><div class="stat-note">microservices</div></div>
-  <div class="stat-card"><div class="stat-label">Status</div><div class="stat-value stat-ok" id="platform-status">�</div><div class="stat-note">overall health</div></div>
+  <div class="stat-card"><div class="stat-label">Status</div><div class="stat-value stat-ok" id="platform-status">...</div><div class="stat-note">overall health</div></div>
   <div class="stat-card"><div class="stat-label">Switch Core</div><div class="stat-value">:9019</div><div class="stat-note">transactions + routing</div></div>
   <div class="stat-card"><div class="stat-label">Gateway</div><div class="stat-value">:9024</div><div class="stat-note">API proxy</div></div>
 </div>
@@ -961,12 +961,12 @@ function platformMerchantPortalAccess() {
 <div class="page-header">
   <div class="breadcrumb"><a href="/admin">Admin</a><span>/</span>Merchant Portal Access</div>
   <h1>Merchant Portal Access</h1>
-  <p>Provision or rotate a merchant�s temporary browser sign-in. Credentials are shown once and must be changed on first sign-in.</p>
+  <p>Provision or rotate a merchant...s temporary browser sign-in. Credentials are shown once and must be changed on first sign-in.</p>
 </div>
 <div class="card" style="max-width:680px">
   <div class="form-group">
     <label for="portal-merchant">Merchant</label>
-    <select id="portal-merchant"><option value="">Loading merchants�</option></select>
+    <select id="portal-merchant"><option value="">Loading merchants...</option></select>
   </div>
   <button class="btn btn-primary" type="button" id="portal-provision">Create / reset temporary credentials</button>
   <p class="muted" style="margin-top:12px">Resetting credentials immediately replaces the prior portal password and issues a new access PIN. Give the merchant the email, password and PIN.</p>
@@ -1007,7 +1007,7 @@ function platformMerchantPortalAccess() {
     api('POST','/merchants/'+encodeURIComponent(select.value)+'/portal-credentials',{}).then(function(response){
       var credentials=response.data&&response.data.data||response.data;
       if(!response.ok||!credentials||!credentials.temporaryPassword){throw new Error(response.error||'Unable to create merchant credentials.');}
-      result.textContent='Sign-in: '+credentials.email+' | Temporary password: '+credentials.temporaryPassword+' | Access PIN: '+(credentials.portalPin||'�')+' | Give the merchant this PIN to enter alongside the password at sign-in.';
+      result.textContent='Sign-in: '+credentials.email+' | Temporary password: '+credentials.temporaryPassword+' | Access PIN: '+(credentials.portalPin||'...')+' | Give the merchant this PIN to enter alongside the password at sign-in.';
     }).catch(function(cause){error.textContent=cause.message;}).finally(function(){button.disabled=false;});
   });
   document.getElementById('portal-pin-check').addEventListener('click',function(){
@@ -1032,7 +1032,7 @@ function platformMerchantPortalAccess() {
       var issued=response.data&&response.data.data;
       if(!response.ok||!issued||!issued.portalPin)throw new Error(apiErrorMessage(response.data,'Unable to reset the merchant PIN.'));
       pinResult.className='result show ok';
-      pinResult.textContent='New PIN for '+issued.email+': '+issued.portalPin+' � share it securely; it will not be shown again.';
+      pinResult.textContent='New PIN for '+issued.email+': '+issued.portalPin+' ... share it securely; it will not be shown again.';
     }).catch(function(cause){pinResult.className='result show err';pinResult.textContent=cause.message;}).finally(function(){button.disabled=false;});
   });
   loadMerchants();
@@ -1062,7 +1062,7 @@ function platformBanks() {
       <button class="btn btn-ghost btn-sm" onclick="loadBanks()">? Refresh</button>
     </div>
     <div class="table-wrap"><table><thead><tr><th>Bank Name</th><th>BIC/SWIFT</th><th>Currency</th><th>Connection Type</th><th>Status</th><th>Actions</th></tr></thead>
-    <tbody id="banks-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table></div>
+    <tbody id="banks-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div>
   </div>
 </div>
 <div id="banks-add" class="tab-pane" data-g="banks">
@@ -1084,7 +1084,7 @@ function platformBanks() {
 <div id="banks-test" class="tab-pane" data-g="banks">
   <div class="card" style="max-width:480px">
     <div class="card-title" style="margin-bottom:20px">Test Bank Connectivity</div>
-    <div class="form-group"><label>Select Bank</label><select id="b-test-sel"><option value="">� select a bank �</option></select></div>
+    <div class="form-group"><label>Select Bank</label><select id="b-test-sel"><option value="">... select a bank ...</option></select></div>
     <p class="card-sub" style="margin:12px 0">Tests live connectivity to the selected bank via SWIFT / ISO 8583. Ensure the bank connector is configured and the host is reachable before running.</p>
     <button class="btn btn-primary" onclick="testBank()">Run Connectivity Test</button>
     <div id="bank-test-result" class="result"></div>
@@ -1105,7 +1105,7 @@ function loadBanks(){
     tbody.replaceChildren();
     banks.forEach(function(b){
       var row=document.createElement('tr');
-      [b.name,b.bic||'�',b.currency,b.connectionType||'�'].forEach(function(value,index){
+      [b.name,b.bic||'...',b.currency,b.connectionType||'...'].forEach(function(value,index){
         var cell=document.createElement('td');
         cell.textContent=String(value);
         if(index===0){var strong=document.createElement('strong');strong.textContent=cell.textContent;cell.replaceChildren(strong);}
@@ -1142,7 +1142,7 @@ function loadBanks(){
     sel.replaceChildren();
     var placeholder=document.createElement('option');
     placeholder.value='';
-    placeholder.textContent='� select a bank �';
+    placeholder.textContent='... select a bank ...';
     sel.appendChild(placeholder);
     banks.forEach(function(b){
       var option=document.createElement('option');
@@ -1168,7 +1168,7 @@ function addBank(){
   if(!name){bkToast('Bank name is required','err');return;}
   var body={name:name,bic:document.getElementById('b-bic').value.trim(),currency:document.getElementById('b-cur').value,connectionType:document.getElementById('b-type').value};
   var btn=document.querySelector('[onclick="addBank()"]');
-  if(btn){btn.disabled=true;btn.textContent='Adding�';}
+  if(btn){btn.disabled=true;btn.textContent='Adding...';}
   fetch('/api/platform/banks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'HTTP '+r.status);return d;});}).then(function(d){
     var resultEl=document.getElementById('bank-add-result');
     resultEl.className='result show '+(d.bank?'ok':'err');
@@ -1256,7 +1256,7 @@ function platformFunding() {
       <div class="form-group"><label>Amount</label><input id="fr-amount" type="number" step="0.01" placeholder="5000.00"></div>
       <div class="form-group"><label>Currency</label><select id="fr-cur"><option>USD</option><option>EUR</option><option>GBP</option></select></div>
     </div>
-    <div class="form-group"><label>Sender Bank</label><select id="fr-bank"><option value="">� select bank �</option></select></div>
+    <div class="form-group"><label>Sender Bank</label><select id="fr-bank"><option value="">... select bank ...</option></select></div>
     <div class="form-group"><label>Reference / UETR</label><input id="fr-ref" class="input-mono" placeholder="UETR-xxxx"></div>
     <button class="btn btn-primary" onclick="receiveFunds()">Record Receipt</button>
     <div id="fund-receive-result" class="result"></div>
@@ -1356,7 +1356,7 @@ function platformWhitelist() {
     <div class="card" style="margin-bottom:16px">
       <div class="card-title" style="margin-bottom:16px">Add IP Entry</div>
       <div class="form-group"><label>IP Address / CIDR</label><input id="ip-addr" class="input-mono" placeholder="203.0.113.1 or 10.0.0.0/24"></div>
-      <div class="form-group"><label>Label</label><input id="ip-label" placeholder="Office � Production server"></div>
+      <div class="form-group"><label>Label</label><input id="ip-label" placeholder="Office ... Production server"></div>
       <div class="form-group"><label>Expires (optional)</label><input id="ip-exp" type="datetime-local"></div>
       <button class="btn btn-primary" onclick="addIp()">Add Entry</button>
       <div id="ip-add-result" class="result"></div>
@@ -1395,7 +1395,7 @@ function loadIps() {
     if(!entries.length){body.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted)">No entries</td></tr>';return;}
     entries.forEach(function(entry){
       var row=document.createElement('tr');var ipCell=document.createElement('td');var code=document.createElement('code');code.textContent=entry.ipAddress;ipCell.appendChild(code);
-      var labelCell=document.createElement('td');labelCell.textContent=entry.label||'�';
+      var labelCell=document.createElement('td');labelCell.textContent=entry.label||'...';
       var expiryCell=document.createElement('td');expiryCell.textContent=entry.expiresAt?new Date(entry.expiresAt).toLocaleString():'Never';
       var actionCell=document.createElement('td');var remove=document.createElement('button');remove.type='button';remove.className='btn btn-danger btn-sm';remove.textContent='Delete';remove.addEventListener('click',function(){deleteIp(entry.id);});actionCell.appendChild(remove);
       row.append(ipCell,labelCell,expiryCell,actionCell);body.appendChild(row);
@@ -1494,9 +1494,9 @@ function loadApprovals(){
         cell(t.type),
         cell(t.amount+' '+t.currency),
         cell((t.commissionAmount||'0')+' '+t.currency),
-        cell(t.sourceId||'�'),
-        cell(t.destId||'�'),
-        cell(t.createdAt?new Date(t.createdAt).toLocaleString():'�'),
+        cell(t.sourceId||'...'),
+        cell(t.destId||'...'),
+        cell(t.createdAt?new Date(t.createdAt).toLocaleString():'...'),
         actions
       );
       body.appendChild(row);
@@ -1540,11 +1540,11 @@ function loadMerchantRequests(){
         var reject=document.createElement('button');reject.type='button';reject.className='btn btn-danger btn-sm';reject.textContent='Reject';reject.style.marginLeft='6px';
         reject.addEventListener('click',function(){reviewMerchantRequest(item.id,'REJECT');});
         actions.append(approve,reject);
-      }else{actions.textContent='�';}
+      }else{actions.textContent='...';}
       row.append(
-        cell((item.transaction.stan||item.transaction.id)+' � '+item.transaction.status,true),
-        cell(item.merchant.code+' � '+item.merchant.legalName),
-        cell(item.action+' � '+item.status),
+        cell((item.transaction.stan||item.transaction.id)+' ... '+item.transaction.status,true),
+        cell(item.merchant.code+' ... '+item.merchant.legalName),
+        cell(item.action+' ... '+item.status),
         cell(item.suspicious?'Yes':'No'),
         cell(item.reason),
         cell(item.adminRemarks||'No administrator remarks yet'),
@@ -1576,10 +1576,10 @@ function platformSettlement() {
   <p>Run end-of-day settlement, review batches, and manage reversals.</p>
 </div>
 <div class="grid-4" style="margin-bottom:24px">
-  <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value" id="settle-pending">�</div><div class="stat-note">transactions</div></div>
-  <div class="stat-card"><div class="stat-label">Last EOD</div><div class="stat-value" id="settle-last">�</div><div class="stat-note">run</div></div>
-  <div class="stat-card"><div class="stat-label">Queue</div><div class="stat-value" id="settle-queue">�</div><div class="stat-note">items</div></div>
-  <div class="stat-card"><div class="stat-label">Net Position</div><div class="stat-value" id="settle-net">�</div><div class="stat-note">USD</div></div>
+  <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value" id="settle-pending">...</div><div class="stat-note">transactions</div></div>
+  <div class="stat-card"><div class="stat-label">Last EOD</div><div class="stat-value" id="settle-last">...</div><div class="stat-note">run</div></div>
+  <div class="stat-card"><div class="stat-label">Queue</div><div class="stat-value" id="settle-queue">...</div><div class="stat-note">items</div></div>
+  <div class="stat-card"><div class="stat-label">Net Position</div><div class="stat-value" id="settle-net">...</div><div class="stat-note">USD</div></div>
 </div>
 <div class="grid-2" style="gap:20px;align-items:start">
   <div class="card">
@@ -1619,7 +1619,7 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('eod-date').value = today;
   loadBatches();
   api('GET','/settlement/queue').then(function(r){document.getElementById('settle-queue').textContent=(r.data.total||r.data.count||'0');});
-  api('GET','/settlement/net').then(function(r){document.getElementById('settle-net').textContent=(r.data.net||r.data.total||'�');});
+  api('GET','/settlement/net').then(function(r){document.getElementById('settle-net').textContent=(r.data.net||r.data.total||'...');});
 });
 <\/script>
 `);
@@ -1639,7 +1639,7 @@ function platformSecurity() {
       <div class="card-title">Two-Factor Authentication</div>
       <button class="btn btn-ghost btn-sm" onclick="loadMfaStatus()">${svgIcon("refresh")} Refresh</button>
     </div>
-    <div id="mfa-status" style="color:var(--muted);font-size:.85rem">Loading�</div>
+    <div id="mfa-status" style="color:var(--muted);font-size:.85rem">Loading...</div>
     <div id="mfa-body"></div>
   </div>
 </div>
@@ -1671,7 +1671,7 @@ function beginMfa(){
     var d=(r.data&&r.data.data)?r.data.data:{};
     document.getElementById('mfa-body').innerHTML=
       '<ol style="font-size:.85rem;color:var(--text2);margin:12px 0 12px 18px;line-height:1.6">'+
-        '<li>Open your authenticator app and choose �add account�, then �enter a setup key�.</li>'+
+        '<li>Open your authenticator app and choose ...add account..., then ...enter a setup key....</li>'+
         '<li>Type in the setup key below and keep the time-based (TOTP) default.</li>'+
         '<li>Enter the 6-digit code the app shows to confirm.</li>'+
       '</ol>'+
@@ -1689,8 +1689,8 @@ function copyMfaSecret(){
   if(!el)return;
   var text=el.textContent;
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){toast('Setup key copied','ok');},function(){toast('Copy unavailable � select the key manually','err');});
-  }else{toast('Copy unavailable � select the key manually','err');}
+    navigator.clipboard.writeText(text).then(function(){toast('Setup key copied','ok');},function(){toast('Copy unavailable ... select the key manually','err');});
+  }else{toast('Copy unavailable ... select the key manually','err');}
 }
 function confirmMfa(){
   var code=(document.getElementById('mfa-verify-code').value||'').trim();
@@ -1754,7 +1754,7 @@ function platformRisk() {
   <div class="grid-2" style="gap:16px;align-items:start">
     <div class="card">
       <div class="card-title" style="margin-bottom:16px">Add to Blacklist</div>
-      <div class="form-group"><label>Identifier</label><input id="bl-id" class="input-mono" placeholder="Card, IP, merchant, account�"></div>
+      <div class="form-group"><label>Identifier</label><input id="bl-id" class="input-mono" placeholder="Card, IP, merchant, account..."></div>
       <div class="form-group"><label>Type</label><select id="bl-type"><option value="CARD">Card</option><option value="IP">IP</option><option value="MERCHANT">Merchant</option><option value="ACCOUNT">Account</option><option value="DEVICE">Device</option><option value="WALLET">Wallet</option></select></div>
       <div class="form-group"><label>Reason</label><input id="bl-reason" placeholder="Fraud confirmed"></div>
       <button class="btn btn-danger" onclick="addBlacklist()">Blacklist</button>
@@ -1783,7 +1783,7 @@ function platformRisk() {
     <div class="form-group"><label>Entity ID</label><input id="aml-entity" placeholder="Entity or account identifier"></div>
   </div>
   <div class="form-row">
-    <div class="form-group"><label>Risk Score</label><input id="aml-score" type="number" min="0" max="100" placeholder="0�100"></div>
+    <div class="form-group"><label>Risk Score</label><input id="aml-score" type="number" min="0" max="100" placeholder="0...100"></div>
     <div class="form-group"><label>Total Amount</label><input id="aml-amount" type="number" min="0" step="0.01" placeholder="1000.00"></div>
   </div>
   <div class="form-group"><label>Currency</label><select id="aml-currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>NGN</option><option>KES</option></select></div>
@@ -1816,7 +1816,7 @@ function loadBlacklist(){
   api('GET','/risk/blacklist').then(function(r){
     var entries=riskRows(r.data);
     if(!r.ok){document.getElementById('bl-tbody').innerHTML='<tr><td colspan="5">Unable to load blacklist</td></tr>';toast('Could not load blacklist','err');return;}
-    var rows=entries.map(function(e){return '<tr><td><code>'+riskHtml(e.value)+'</code></td><td>'+riskHtml(e.blacklist_type)+'</td><td>'+riskHtml(e.reason||'�')+'</td><td>'+(e.created_at?new Date(e.created_at).toLocaleDateString():'�')+'</td><td><button class="btn btn-danger btn-sm" data-blacklist-type="'+riskHtml(e.blacklist_type)+'" data-blacklist-value="'+riskHtml(e.value)+'">Remove</button></td></tr>';}).join('');
+    var rows=entries.map(function(e){return '<tr><td><code>'+riskHtml(e.value)+'</code></td><td>'+riskHtml(e.blacklist_type)+'</td><td>'+riskHtml(e.reason||'...')+'</td><td>'+(e.created_at?new Date(e.created_at).toLocaleDateString():'...')+'</td><td><button class="btn btn-danger btn-sm" data-blacklist-type="'+riskHtml(e.blacklist_type)+'" data-blacklist-value="'+riskHtml(e.value)+'">Remove</button></td></tr>';}).join('');
     var tbody=document.getElementById('bl-tbody');tbody.innerHTML=rows||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">No blacklist entries</td></tr>';
     tbody.querySelectorAll('[data-blacklist-value]').forEach(function(button){button.addEventListener('click',function(){removeBlacklist(button.dataset.blacklistType,button.dataset.blacklistValue);});});
   });
@@ -1829,7 +1829,7 @@ function loadReviewQueue(){
   api('GET','/risk/review').then(function(r){
     var entries=riskRows(r.data);
     if(!r.ok){document.getElementById('rq-tbody').innerHTML='<tr><td colspan="6">Unable to load review queue</td></tr>';toast('Could not load review queue','err');return;}
-    var rows=entries.map(function(e){var factors=e.risk_factors;var factorText=typeof factors==='string'?factors:JSON.stringify(factors||{});var canReview=e.status==='OPEN'||e.status==='ASSIGNED';return '<tr><td><code>'+riskHtml(e.transaction_ref||'�')+'</code></td><td>'+riskHtml(e.amount||'�')+' '+riskHtml(e.currency||'')+'</td><td>'+riskHtml(e.risk_score)+'</td><td>'+riskHtml(factorText)+'</td><td><span class="badge badge-yellow">'+riskHtml(e.status)+'</span></td><td>'+(canReview?'<button class="btn btn-success btn-sm" data-review-id="'+riskHtml(e.id)+'" data-review-action="approve">Approve</button> <button class="btn btn-danger btn-sm" data-review-id="'+riskHtml(e.id)+'" data-review-action="reject">Reject</button>':'�')+'</td></tr>';}).join('');
+    var rows=entries.map(function(e){var factors=e.risk_factors;var factorText=typeof factors==='string'?factors:JSON.stringify(factors||{});var canReview=e.status==='OPEN'||e.status==='ASSIGNED';return '<tr><td><code>'+riskHtml(e.transaction_ref||'...')+'</code></td><td>'+riskHtml(e.amount||'...')+' '+riskHtml(e.currency||'')+'</td><td>'+riskHtml(e.risk_score)+'</td><td>'+riskHtml(factorText)+'</td><td><span class="badge badge-yellow">'+riskHtml(e.status)+'</span></td><td>'+(canReview?'<button class="btn btn-success btn-sm" data-review-id="'+riskHtml(e.id)+'" data-review-action="approve">Approve</button> <button class="btn btn-danger btn-sm" data-review-id="'+riskHtml(e.id)+'" data-review-action="reject">Reject</button>':'...')+'</td></tr>';}).join('');
     var tbody=document.getElementById('rq-tbody');tbody.innerHTML=rows||'<tr><td colspan="6" style="text-align:center;color:var(--muted)">No cases awaiting review</td></tr>';
     tbody.querySelectorAll('[data-review-id]').forEach(function(button){button.addEventListener('click',function(){reviewRiskCase(button.dataset.reviewId,button.dataset.reviewAction);});});
   });
@@ -1849,7 +1849,7 @@ function loadCountries(){
   api('GET','/risk/countries').then(function(r){
     var entries=riskRows(r.data);
     if(!r.ok){document.getElementById('ctry-tbody').innerHTML='<tr><td colspan="4">Unable to load country rules</td></tr>';toast('Could not load country rules','err');return;}
-    var rows=entries.map(function(c){var score=Number(c.risk_score)||0;var level=score>70?'High':score>40?'Medium':'Low';var badge=score>70?'badge-red':score>40?'badge-yellow':'badge-green';var allowed=Boolean(c.allowed);return '<tr><td>'+riskHtml(c.country_name||c.country_code)+' <code>'+riskHtml(c.country_code)+'</code></td><td><span class="badge '+badge+'">'+level+' � '+score+'</span></td><td><span class="badge '+(allowed?'badge-green':'badge-red')+'">'+(allowed?'Allowed':'Blocked')+'</span></td><td><button class="btn '+(allowed?'btn-danger':'btn-success')+' btn-sm" data-country-code="'+riskHtml(c.country_code)+'" data-country-allowed="'+String(allowed)+'" data-risk-score="'+score+'">'+(allowed?'Block':'Allow')+'</button></td></tr>';}).join('');
+    var rows=entries.map(function(c){var score=Number(c.risk_score)||0;var level=score>70?'High':score>40?'Medium':'Low';var badge=score>70?'badge-red':score>40?'badge-yellow':'badge-green';var allowed=Boolean(c.allowed);return '<tr><td>'+riskHtml(c.country_name||c.country_code)+' <code>'+riskHtml(c.country_code)+'</code></td><td><span class="badge '+badge+'">'+level+' ... '+score+'</span></td><td><span class="badge '+(allowed?'badge-green':'badge-red')+'">'+(allowed?'Allowed':'Blocked')+'</span></td><td><button class="btn '+(allowed?'btn-danger':'btn-success')+' btn-sm" data-country-code="'+riskHtml(c.country_code)+'" data-country-allowed="'+String(allowed)+'" data-risk-score="'+score+'">'+(allowed?'Block':'Allow')+'</button></td></tr>';}).join('');
     var tbody=document.getElementById('ctry-tbody');tbody.innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted)">No country rules configured</td></tr>';
     tbody.querySelectorAll('[data-country-code]').forEach(function(button){button.addEventListener('click',function(){updateCountryRule(button.dataset.countryCode,button.dataset.countryAllowed!=='true',Number(button.dataset.riskScore));});});
   });
@@ -1867,7 +1867,7 @@ document.addEventListener('DOMContentLoaded', function(){initTabs('risk');});
 function platformMonitoring() {
   // Every entry below is a module registered inside the single Fastify API.
   // The :90xx values are stable service identifiers used to key the status
-  // tiles � they are not listening ports, and this deployment starts only one
+  // tiles ... they are not listening ports, and this deployment starts only one
   // API process. Only modules that actually exist in this deployment are listed.
   const svcs = [
     { key:'ledger',      port:9010, name:'Ledger',         routes:'/ledger/accounts, /ledger/entries',               href:'/admin/svc/ledger' },
@@ -1892,9 +1892,9 @@ function platformMonitoring() {
     <div class="svc-name">${s.name}</div>
     <span id="badge-${s.key}" class="badge badge-gray" aria-live="polite"><span class="dot"></span> Checking</span>
   </div>
-  <div class="svc-port" title="Stable service identifier � not a listening port">#${s.port}</div>
+  <div class="svc-port" title="Stable service identifier ... not a listening port">#${s.port}</div>
   <div class="svc-routes">${s.routes}</div>
-  <div class="svc-status"><span class="svc-overview-note">API /health</span><span id="latency-${s.key}" class="svc-overview-note">�</span></div>
+  <div class="svc-status"><span class="svc-overview-note">API /health</span><span id="latency-${s.key}" class="svc-overview-note">...</span></div>
   <div class="svc-health-track" aria-hidden="true"><span class="svc-health-fill"></span></div>
 </a>`).join('\n');
 
@@ -1903,7 +1903,7 @@ function platformMonitoring() {
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Monitoring</div>
   <h1>Service Operations Matrix</h1>
   <p>Live health status for the ${svcs.length} service modules in this deployment. Select a service card to open its admin panel.</p>
-  <p class="svc-overview-note" style="margin-top:6px">All modules run inside a single API process. The <code>#90xx</code> labels are stable identifiers used to key these tiles, not listening ports � one probe result therefore covers every card. Services that are not part of this deployment are not listed here.</p>
+  <p class="svc-overview-note" style="margin-top:6px">All modules run inside a single API process. The <code>#90xx</code> labels are stable identifiers used to key these tiles, not listening ports ... one probe result therefore covers every card. Services that are not part of this deployment are not listed here.</p>
 </div>
 <section class="svc-status-panel" aria-label="Service status summary">
   <div class="svc-overview">
@@ -1916,14 +1916,14 @@ function platformMonitoring() {
   </div>
   <div class="svc-metrics">
     <div class="svc-metric"><div class="svc-metric-label">Total services</div><div class="svc-metric-value">${svcs.length}</div></div>
-    <div class="svc-metric"><div class="svc-metric-label">Online</div><div id="svc-online" class="svc-metric-value">�</div></div>
-    <div class="svc-metric"><div class="svc-metric-label">Offline</div><div id="svc-offline" class="svc-metric-value">�</div></div>
+    <div class="svc-metric"><div class="svc-metric-label">Online</div><div id="svc-online" class="svc-metric-value">...</div></div>
+    <div class="svc-metric"><div class="svc-metric-label">Offline</div><div id="svc-offline" class="svc-metric-value">...</div></div>
   </div>
 </section>
 <div class="svc-toolbar">
   <button class="btn btn-primary" onclick="refreshAll()">${svgIcon("refresh")} Refresh All</button>
   <span id="overall-badge" class="badge badge-gray" role="status" aria-live="polite"><span class="dot"></span> Checking</span>
-  <span id="svc-last-checked" class="svc-last-checked">Last checked �</span>
+  <span id="svc-last-checked" class="svc-last-checked">Last checked ...</span>
   <time id="svc-clock" class="svc-clock" aria-label="Local time">--:--:--</time>
 </div>
 <div class="svc-grid">${cards}</div>
@@ -1978,8 +1978,8 @@ function refreshAll() {
     ob.title=error.message;
     document.getElementById('svc-summary').textContent='Health data unavailable';
     document.getElementById('svc-summary-note').textContent=error.message;
-    document.getElementById('svc-online').textContent='�';
-    document.getElementById('svc-offline').textContent='�';
+    document.getElementById('svc-online').textContent='...';
+    document.getElementById('svc-offline').textContent='...';
     document.getElementById('svc-summary-fill').style.width='0';
     document.querySelector('.svc-overview-track[role="progressbar"]').setAttribute('aria-valuenow','0');
     SVC_KEYS.forEach(function(s){
@@ -2006,7 +2006,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 // --- Platform Ping -----------------------------------------------------------
 function platformPing() {
-  // Same module list as Monitoring � the stable #90xx identifiers key each row.
+  // Same module list as Monitoring ... the stable #90xx identifiers key each row.
   const svcs = [
     { key:'ledger',      port:9010, name:'Ledger' },
     { key:'ipwhitelist', port:9011, name:'IP Whitelist' },
@@ -2029,8 +2029,8 @@ function platformPing() {
   <td><strong>${s.name}</strong></td>
   <td><code>#${s.port}</code></td>
   <td><span id="pbadge-${s.key}" class="badge badge-gray" aria-live="polite"><span class="dot"></span> Checking</span></td>
-  <td id="plat-${s.key}" style="font-variant-numeric:tabular-nums">�</td>
-  <td id="ptime-${s.key}" style="color:var(--muted)">�</td>
+  <td id="plat-${s.key}" style="font-variant-numeric:tabular-nums">...</td>
+  <td id="ptime-${s.key}" style="color:var(--muted)">...</td>
   <td style="text-align:right"><button class="btn btn-ghost btn-sm" onclick="pingService('${s.key}')">Ping</button></td>
 </tr>`).join('');
 
@@ -2039,27 +2039,27 @@ function platformPing() {
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Ping</div>
   <h1>Service Ping</h1>
   <p>Send a reachability probe to every service in this deployment and read back reachable/unreachable plus round-trip latency.</p>
-  <p class="svc-overview-note" style="margin-top:6px">All modules run inside a single API process, so one upstream <code>/health</code> probe covers every row � per-service results reflect that shared round-trip.</p>
+  <p class="svc-overview-note" style="margin-top:6px">All modules run inside a single API process, so one upstream <code>/health</code> probe covers every row ... per-service results reflect that shared round-trip.</p>
 </div>
 <section class="svc-status-panel" aria-label="Ping summary">
   <div class="svc-overview">
     <div class="svc-overview-title">Sweep Status</div>
     <div id="ping-summary" class="svc-overview-value" aria-live="polite">Ready to ping</div>
-    <div id="ping-summary-note" class="svc-overview-note">Press �Ping All Services� to start a sweep.</div>
+    <div id="ping-summary-note" class="svc-overview-note">Press ...Ping All Services... to start a sweep.</div>
     <div class="svc-overview-track" id="ping-track" role="progressbar" aria-label="Reachable services" aria-valuemin="0" aria-valuemax="${svcs.length}" aria-valuenow="0">
       <span id="ping-summary-fill" class="svc-overview-fill"></span>
     </div>
   </div>
   <div class="svc-metrics">
-    <div class="svc-metric"><div class="svc-metric-label">Reachable</div><div id="ping-reachable" class="svc-metric-value">�</div></div>
-    <div class="svc-metric"><div class="svc-metric-label">Unreachable</div><div id="ping-unreachable" class="svc-metric-value">�</div></div>
-    <div class="svc-metric"><div class="svc-metric-label">Avg Latency</div><div id="ping-avg" class="svc-metric-value">�</div></div>
+    <div class="svc-metric"><div class="svc-metric-label">Reachable</div><div id="ping-reachable" class="svc-metric-value">...</div></div>
+    <div class="svc-metric"><div class="svc-metric-label">Unreachable</div><div id="ping-unreachable" class="svc-metric-value">...</div></div>
+    <div class="svc-metric"><div class="svc-metric-label">Avg Latency</div><div id="ping-avg" class="svc-metric-value">...</div></div>
   </div>
 </section>
 <div class="svc-toolbar">
   <button id="ping-all" class="btn btn-primary" onclick="pingAll(true)">${svgIcon("refresh")} Ping All Services</button>
   <span id="ping-overall" class="badge badge-gray" role="status" aria-live="polite"><span class="dot"></span> Idle</span>
-  <span id="ping-last" class="svc-last-checked">Last ping �</span>
+  <span id="ping-last" class="svc-last-checked">Last ping ...</span>
   <time id="ping-clock" class="svc-clock" aria-label="Local time">--:--:--</time>
 </div>
 <div class="card">
@@ -2107,7 +2107,7 @@ function applyPingRow(s, info) {
   var ok = !!(info && info.ok);
   if (badge) { badge.className = 'badge ' + (ok ? 'badge-green' : 'badge-red'); badge.innerHTML = '<span class="dot"></span> ' + (ok ? 'Reachable' : 'Unreachable'); }
   if (row) row.dataset.state = ok ? 'online' : 'offline';
-  if (lat) lat.textContent = info && Number.isFinite(Number(info.responseMs)) ? Math.max(0, Number(info.responseMs)) + ' ms' : '�';
+  if (lat) lat.textContent = info && Number.isFinite(Number(info.responseMs)) ? Math.max(0, Number(info.responseMs)) + ' ms' : '...';
   if (time) time.textContent = new Date().toLocaleTimeString();
   return ok;
 }
@@ -2118,7 +2118,7 @@ function pingAll(manual) {
   var btn = document.getElementById('ping-all');
   var ob = document.getElementById('ping-overall');
   if (btn) btn.disabled = true;
-  if (ob) { ob.className = 'badge badge-gray'; ob.innerHTML = '<span class="dot"></span> Pinging�'; }
+  if (ob) { ob.className = 'badge badge-gray'; ob.innerHTML = '<span class="dot"></span> Pinging...'; }
   pingSweep(function(err, services) {
     var total = PING_SVCS.length, up = 0, sum = 0, n = 0;
     var summary = document.getElementById('ping-summary');
@@ -2131,11 +2131,11 @@ function pingAll(manual) {
       if (note) note.textContent = err.message;
       if (fill) fill.style.width = '0';
       if (track) track.setAttribute('aria-valuenow', '0');
-      document.getElementById('ping-reachable').textContent = '�';
+      document.getElementById('ping-reachable').textContent = '...';
       document.getElementById('ping-unreachable').textContent = total;
-      document.getElementById('ping-avg').textContent = '�';
+      document.getElementById('ping-avg').textContent = '...';
       if (ob) { ob.className = 'badge badge-yellow'; ob.textContent = 'Sweep failed'; ob.title = err.message; }
-      pingLog('sweep failed � ' + err.message, 'var(--danger)');
+      pingLog('sweep failed ... ' + err.message, 'var(--danger)');
     } else {
       PING_SVCS.forEach(function(s) {
         var info = services['port_' + s.port];
@@ -2150,7 +2150,7 @@ function pingAll(manual) {
       if (track) track.setAttribute('aria-valuenow', String(up));
       document.getElementById('ping-reachable').textContent = String(up);
       document.getElementById('ping-unreachable').textContent = String(down);
-      document.getElementById('ping-avg').textContent = avg === null ? '�' : avg + ' ms';
+      document.getElementById('ping-avg').textContent = avg === null ? '...' : avg + ' ms';
       if (ob) {
         if (up === total) { ob.className = 'badge badge-green'; ob.innerHTML = '<span class="dot"></span> ' + total + ' reachable'; }
         else if (up === 0) { ob.className = 'badge badge-red'; ob.innerHTML = '<span class="dot"></span> All unreachable'; }
@@ -2158,7 +2158,7 @@ function pingAll(manual) {
       }
       var now = new Date().toLocaleTimeString();
       document.getElementById('ping-last').textContent = 'Last ping ' + now;
-      if (manual) pingLog('sweep complete � ' + up + '/' + total + ' reachable' + (avg === null ? '' : ', avg ' + avg + ' ms'), up === total ? 'var(--success)' : 'var(--warn)');
+      if (manual) pingLog('sweep complete ... ' + up + '/' + total + ' reachable' + (avg === null ? '' : ', avg ' + avg + ' ms'), up === total ? 'var(--success)' : 'var(--warn)');
     }
     pingBusy = false;
     if (btn) btn.disabled = false;
@@ -2179,7 +2179,7 @@ function pingService(key) {
     } else {
       var info = services['port_' + s.port];
       var ok = applyPingRow(s, info);
-      var ms = info && Number.isFinite(Number(info.responseMs)) ? Math.max(0, Number(info.responseMs)) + ' ms' : '�';
+      var ms = info && Number.isFinite(Number(info.responseMs)) ? Math.max(0, Number(info.responseMs)) + ' ms' : '...';
       pingLog('ping <code>#' + s.port + '</code> ' + s.name + ' ? ' + (ok ? 'reachable' : 'unreachable') + ' ' + ms, ok ? 'var(--success)' : 'var(--danger)');
       document.getElementById('ping-last').textContent = 'Last ping ' + new Date().toLocaleTimeString();
     }
@@ -2215,7 +2215,7 @@ function platformMerchants() {
   </div>
   <div class="table-wrap">
     <table><thead><tr><th>Merchant ID</th><th>Name</th><th>MCC</th><th>Currency</th><th>Status</th><th>Created</th></tr></thead>
-    <tbody id="merchants-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table>
+    <tbody id="merchants-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table>
   </div>
 </div>
 <script>
@@ -2239,10 +2239,10 @@ function merchantDashboard() {
   <p>Your payment activity at a glance.</p>
 </div>
 <div class="grid-4" style="margin-bottom:24px">
-  <div class="stat-card"><div class="stat-label">Balance</div><div class="stat-value" id="m-balance">�</div><div class="stat-note">USD</div></div>
-  <div class="stat-card"><div class="stat-label">Today Txns</div><div class="stat-value" id="m-txns">�</div><div class="stat-note">transactions</div></div>
-  <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value stat-warn" id="m-pending">�</div><div class="stat-note">settlements</div></div>
-  <div class="stat-card"><div class="stat-label">Terminals</div><div class="stat-value" id="m-terminals">�</div><div class="stat-note">active</div></div>
+  <div class="stat-card"><div class="stat-label">Balance</div><div class="stat-value" id="m-balance">...</div><div class="stat-note">USD</div></div>
+  <div class="stat-card"><div class="stat-label">Today Txns</div><div class="stat-value" id="m-txns">...</div><div class="stat-note">transactions</div></div>
+  <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value stat-warn" id="m-pending">...</div><div class="stat-note">settlements</div></div>
+  <div class="stat-card"><div class="stat-label">Terminals</div><div class="stat-value" id="m-terminals">...</div><div class="stat-note">active</div></div>
 </div>
 <div class="grid-3" style="gap:12px">
   <a href="/merchant/send" class="card" style="text-decoration:none">
@@ -2416,8 +2416,8 @@ function merchantPayout() {
   <tbody id="pay-hist-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted)">Click refresh</td></tr></tbody></table></div></div>
 </div>
 <script>
-function payBank(){api('POST','/merchant-portal/payouts',{type:'bank_payout',beneficiaryName:document.getElementById('pb-name').value,iban:document.getElementById('pb-iban').value,bic:document.getElementById('pb-bic').value,amount:document.getElementById('pb-amount').value,currency:document.getElementById('pb-cur').value,reference:document.getElementById('pb-ref').value}).then(function(r){showResult('pay-bank-result',r.data,r.ok);if(r.ok){toast('Payout submitted � awaiting admin approval','ok');loadPayHistory();}});}
-function payCrypto(){api('POST','/merchant-portal/payouts',{type:'crypto_payout',address:document.getElementById('pc-addr').value,amount:document.getElementById('pc-amount').value,currency:'USD',asset:document.getElementById('pc-asset').value,network:document.getElementById('pc-net').value}).then(function(r){showResult('pay-crypto-result',r.data,r.ok);if(r.ok){toast('Crypto payout submitted � awaiting admin approval','ok');loadPayHistory();}});}
+function payBank(){api('POST','/merchant-portal/payouts',{type:'bank_payout',beneficiaryName:document.getElementById('pb-name').value,iban:document.getElementById('pb-iban').value,bic:document.getElementById('pb-bic').value,amount:document.getElementById('pb-amount').value,currency:document.getElementById('pb-cur').value,reference:document.getElementById('pb-ref').value}).then(function(r){showResult('pay-bank-result',r.data,r.ok);if(r.ok){toast('Payout submitted ... awaiting admin approval','ok');loadPayHistory();}});}
+function payCrypto(){api('POST','/merchant-portal/payouts',{type:'crypto_payout',address:document.getElementById('pc-addr').value,amount:document.getElementById('pc-amount').value,currency:'USD',asset:document.getElementById('pc-asset').value,network:document.getElementById('pc-net').value}).then(function(r){showResult('pay-crypto-result',r.data,r.ok);if(r.ok){toast('Crypto payout submitted ... awaiting admin approval','ok');loadPayHistory();}});}
 function loadPayHistory(){api('GET','/merchant-portal/payouts').then(function(r){var rows=(r.data.data||r.data||[]).slice(0,50).map(function(t){var badge=t.approvalStatus==='PENDING'?'badge-yellow':t.status==='COMPLETED'?'badge-green':t.status==='REJECTED'?'badge-red':'badge-gray';return '<tr><td><code>'+t.reference+'</code></td><td>'+t.type+'</td><td>'+t.amount+' '+t.currency+'</td><td>'+(t.commissionAmount||'0')+' '+t.currency+'</td><td>'+escapeHtml(t.destId||'')+'</td><td><span class="badge '+badge+'">'+(t.approvalStatus==='PENDING'?'AWAITING APPROVAL':t.status)+'</span></td><td>'+(t.createdAt?new Date(t.createdAt).toLocaleDateString():'')+'</td></tr>';}).join('');document.getElementById('pay-hist-tbody').innerHTML=rows||'<tr><td colspan="7" style="text-align:center;color:var(--muted)">No payouts</td></tr>';});}
 document.addEventListener('DOMContentLoaded', function(){initTabs('payout');});
 <\/script>
@@ -2432,15 +2432,15 @@ function merchantBalance() {
   <h1>Balance &amp; History</h1>
 </div>
 <div class="grid-3" style="margin-bottom:24px">
-  <div class="stat-card"><div class="stat-label">Available</div><div class="stat-value stat-ok" id="bal-avail">�</div><div class="stat-note">USD</div></div>
-  <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value stat-warn" id="bal-pending">�</div><div class="stat-note">USD</div></div>
-  <div class="stat-card"><div class="stat-label">Total Entries</div><div class="stat-value" id="bal-entries">�</div><div class="stat-note">journal lines</div></div>
+  <div class="stat-card"><div class="stat-label">Available</div><div class="stat-value stat-ok" id="bal-avail">...</div><div class="stat-note">USD</div></div>
+  <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value stat-warn" id="bal-pending">...</div><div class="stat-note">USD</div></div>
+  <div class="stat-card"><div class="stat-label">Total Entries</div><div class="stat-value" id="bal-entries">...</div><div class="stat-note">journal lines</div></div>
 </div>
 <div class="card">
   <div class="card-header"><div class="card-title">Transaction History</div><button class="btn btn-ghost btn-sm" onclick="loadHistory()">${svgIcon("refresh")} Refresh</button></div>
   <div class="table-wrap">
     <table><thead><tr><th>Entry ID</th><th>Type</th><th>Amount</th><th>Currency</th><th>Description</th><th>Date</th></tr></thead>
-    <tbody id="history-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table>
+    <tbody id="history-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table>
   </div>
 </div>
 <script>
@@ -2473,7 +2473,7 @@ function merchantTerminals() {
   <div class="card-header"><div class="card-title">Terminal Fleet</div><button class="btn btn-ghost btn-sm" onclick="loadTerminals()">${svgIcon("refresh")} Refresh</button></div>
   <div class="table-wrap">
     <table><thead><tr><th>Terminal ID</th><th>Name</th><th>Location</th><th>Model</th><th>Status</th><th>Last Seen</th></tr></thead>
-    <tbody id="term-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table>
+    <tbody id="term-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table>
   </div>
 </div>
 <script>
@@ -2499,7 +2499,7 @@ function merchantKeys() {
 <div class="grid-2" style="gap:20px;align-items:start">
   <div class="card">
     <div class="card-title" style="margin-bottom:16px">Generate New Key</div>
-    <div class="form-group"><label>Key Label</label><input id="key-label" placeholder="Production � Mobile App"></div>
+    <div class="form-group"><label>Key Label</label><input id="key-label" placeholder="Production ... Mobile App"></div>
     <div class="form-group"><label>Expiry</label><select id="key-exp"><option value="never">Never</option><option value="90d">90 days</option><option value="365d">1 year</option></select></div>
     <button class="btn btn-primary" onclick="genKey()">Generate Key</button>
     <div id="key-gen-result" class="result"></div>
@@ -2525,7 +2525,7 @@ function merchantPaymentLink() {
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/merchant">Merchant</a><span>/</span>Payment Links</div>
   <h1>Payment Links</h1>
-  <p>Create shareable payment links for customers � no integration required.</p>
+  <p>Create shareable payment links for customers ... no integration required.</p>
 </div>
 
 <div class="grid-2" style="gap:20px;align-items:start">
@@ -2552,7 +2552,7 @@ function merchantPaymentLink() {
 
     <div class="form-group">
       <label>Description</label>
-      <input id="pl-description" placeholder="e.g. Invoice #INV-2026-001, Subscription payment�">
+      <input id="pl-description" placeholder="e.g. Invoice #INV-2026-001, Subscription payment...">
     </div>
 
     <div class="form-group">
@@ -2637,7 +2637,7 @@ function merchantPaymentLink() {
 
       <!-- QR Code visual -->
       <div style="text-align:center;padding:16px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
-        <div style="font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">QR Code � Scan to Pay</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">QR Code ... Scan to Pay</div>
         <div id="pl-qr" style="display:inline-block"></div>
         <div style="font-size:10px;color:var(--muted);margin-top:8px" id="pl-qr-ref"></div>
       </div>
@@ -2669,7 +2669,7 @@ function merchantPaymentLink() {
             </tr>
           </thead>
           <tbody id="pl-table-body">
-            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">No payment links yet � create one on the left</td></tr>
+            <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">No payment links yet ... create one on the left</td></tr>
           </tbody>
         </table>
       </div>
@@ -2739,7 +2739,7 @@ function createPaymentLink() {
   var expStr = expiryDate(expiry);
   var fmtAmt = parseFloat(amount).toFixed(2) + ' ' + currency;
 
-  var link = { ref, url, amount: fmtAmt, description: desc, customer: customer||'Open', email: email||'�', expiry: expStr, method, redirect, status: 'ACTIVE', created: new Date().toLocaleDateString() };
+  var link = { ref, url, amount: fmtAmt, description: desc, customer: customer||'Open', email: email||'...', expiry: expStr, method, redirect, status: 'ACTIVE', created: new Date().toLocaleDateString() };
   _links.unshift(link);
 
   // Show output card
@@ -2824,14 +2824,14 @@ function merchantTerminalRegister() {
 </div>
 
 <div class="tabs">
-  <button class="tab active" data-g="treg" data-t="treg-identity">1 � Identity</button>
-  <button class="tab" data-g="treg" data-t="treg-financial">2 � Financial</button>
-  <button class="tab" data-g="treg" data-t="treg-auth">3 � Authentication</button>
-  <button class="tab" data-g="treg" data-t="treg-protocol">4 � Protocol</button>
-  <button class="tab" data-g="treg" data-t="treg-review">5 � Review &amp; Submit</button>
+  <button class="tab active" data-g="treg" data-t="treg-identity">1 ... Identity</button>
+  <button class="tab" data-g="treg" data-t="treg-financial">2 ... Financial</button>
+  <button class="tab" data-g="treg" data-t="treg-auth">3 ... Authentication</button>
+  <button class="tab" data-g="treg" data-t="treg-protocol">4 ... Protocol</button>
+  <button class="tab" data-g="treg" data-t="treg-review">5 ... Review &amp; Submit</button>
 </div>
 
-<!-- STEP 1 � Identity -->
+<!-- STEP 1 ... Identity -->
 <div id="treg-identity" class="tab-pane active" data-g="treg">
   <div class="grid-2" style="gap:20px;align-items:start">
     <div class="card">
@@ -2841,13 +2841,13 @@ function merchantTerminalRegister() {
         <div class="form-group"><label>Terminal ID (TID) *</label><input id="tr-tid" class="input-mono" placeholder="TID00001" maxlength="8"></div>
         <div class="form-group"><label>Merchant ID (MID) *</label><input id="tr-mid" class="input-mono" placeholder="MER000001"></div>
       </div>
-      <div class="form-group"><label>Terminal Name / Label *</label><input id="tr-name" placeholder="Main Counter � Branch 1"></div>
+      <div class="form-group"><label>Terminal Name / Label *</label><input id="tr-name" placeholder="Main Counter ... Branch 1"></div>
       <div class="form-row">
         <div class="form-group"><label>Terminal Type *</label>
           <select id="tr-type">
-            <option value="POS">POS � Physical Point of Sale</option>
+            <option value="POS">POS ... Physical Point of Sale</option>
             <option value="VIRTUAL">Virtual Terminal (API)</option>
-            <option value="MPOS">mPOS � Mobile POS</option>
+            <option value="MPOS">mPOS ... Mobile POS</option>
             <option value="KIOSK">Self-Service Kiosk</option>
             <option value="ATM">ATM</option>
             <option value="GATEWAY">API Gateway Terminal</option>
@@ -2879,9 +2879,9 @@ function merchantTerminalRegister() {
       <div style="margin-top:16px">
         <div class="form-group"><label>Operating Mode</label>
           <select id="tr-mode">
-            <option value="ONLINE">Online Only � requires live network</option>
-            <option value="OFFLINE">Offline Capable � store and forward</option>
-            <option value="HYBRID">Hybrid � online preferred, offline fallback</option>
+            <option value="ONLINE">Online Only ... requires live network</option>
+            <option value="OFFLINE">Offline Capable ... store and forward</option>
+            <option value="HYBRID">Hybrid ... online preferred, offline fallback</option>
           </select>
         </div>
       </div>
@@ -2892,7 +2892,7 @@ function merchantTerminalRegister() {
   </div>
 </div>
 
-<!-- STEP 2 � Financial -->
+<!-- STEP 2 ... Financial -->
 <div id="treg-financial" class="tab-pane" data-g="treg">
   <div class="grid-2" style="gap:20px;align-items:start">
     <div class="card">
@@ -2902,10 +2902,10 @@ function merchantTerminalRegister() {
       <div class="form-row">
         <div class="form-group"><label>Account Currency *</label>
           <select id="tr-settle-ccy">
-            <option value="USD">USD � US Dollar</option><option value="EUR">EUR � Euro</option>
-            <option value="GBP">GBP � British Pound</option><option value="SGD">SGD � Singapore Dollar</option>
-            <option value="SSP">SSP � South Sudanese Pound</option><option value="AED">AED � UAE Dirham</option>
-            <option value="VND">VND � Vietnamese Dong</option><option value="IDR">IDR � Indonesian Rupiah</option>
+            <option value="USD">USD ... US Dollar</option><option value="EUR">EUR ... Euro</option>
+            <option value="GBP">GBP ... British Pound</option><option value="SGD">SGD ... Singapore Dollar</option>
+            <option value="SSP">SSP ... South Sudanese Pound</option><option value="AED">AED ... UAE Dirham</option>
+            <option value="VND">VND ... Vietnamese Dong</option><option value="IDR">IDR ... Indonesian Rupiah</option>
           </select>
         </div>
         <div class="form-group"><label>Settlement Cycle *</label>
@@ -2920,9 +2920,9 @@ function merchantTerminalRegister() {
       </div>
       <div class="form-group"><label>Charge Bearer</label>
         <select id="tr-charge-bearer">
-          <option value="SHAR">SHAR � Shared (standard)</option>
-          <option value="OUR">OUR � Sender pays all charges</option>
-          <option value="BEN">BEN � Beneficiary pays all charges</option>
+          <option value="SHAR">SHAR ... Shared (standard)</option>
+          <option value="OUR">OUR ... Sender pays all charges</option>
+          <option value="BEN">BEN ... Beneficiary pays all charges</option>
         </select>
       </div>
     </div>
@@ -2952,12 +2952,12 @@ function merchantTerminalRegister() {
   </div>
 </div>
 
-<!-- STEP 3 � Authentication -->
+<!-- STEP 3 ... Authentication -->
 <div id="treg-auth" class="tab-pane" data-g="treg">
   <div class="grid-2" style="gap:20px;align-items:start">
     <div class="card">
       <div class="card-title" style="margin-bottom:16px">Terminal Authentication Keys</div>
-      <div class="alert alert-info" style="margin-bottom:12px">The HMAC key authenticates every message your terminal sends to the switch. Generate a key pair here � keep the secret safe.</div>
+      <div class="alert alert-info" style="margin-bottom:12px">The HMAC key authenticates every message your terminal sends to the switch. Generate a key pair here ... keep the secret safe.</div>
       <div class="form-group"><label>HMAC Algorithm</label>
         <select id="tr-hmac-algo"><option value="SHA256">HMAC-SHA256 (recommended)</option><option value="SHA512">HMAC-SHA512</option></select>
       </div>
@@ -2977,7 +2977,7 @@ function merchantTerminalRegister() {
         <button class="btn btn-ghost btn-sm" onclick="addIp()">+ Add</button>
       </div>
       <div style="margin-top:16px">
-        <div class="card-title" style="font-size:.82rem;margin-bottom:8px">Certificate (mTLS � optional)</div>
+        <div class="card-title" style="font-size:.82rem;margin-bottom:8px">Certificate (mTLS ... optional)</div>
         <div class="form-group"><label>Certificate PEM (public key only)</label>
           <textarea id="tr-cert" class="input-mono" rows="4" placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----"></textarea>
         </div>
@@ -2990,7 +2990,7 @@ function merchantTerminalRegister() {
   </div>
 </div>
 
-<!-- STEP 4 � Protocol -->
+<!-- STEP 4 ... Protocol -->
 <div id="treg-protocol" class="tab-pane" data-g="treg">
   <div class="grid-2" style="gap:20px;align-items:start">
     <div class="card">
@@ -3026,7 +3026,7 @@ function merchantTerminalRegister() {
       <div class="card-title" style="margin-bottom:16px">ISO 20022 / SWIFT Configuration</div>
       <div class="form-group"><label>ISO 20022 Message Types Supported</label>
         <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
-          ${['pacs.008.001.10 � Customer Credit Transfer','pacs.009.001.10 � FI Credit Transfer','pacs.002.001.12 � Payment Status Report','pain.001.001.13 � Payment Initiation','camt.053.001.10 � Bank Statement'].map((m,i)=>`
+          ${['pacs.008.001.10 ... Customer Credit Transfer','pacs.009.001.10 ... FI Credit Transfer','pacs.002.001.12 ... Payment Status Report','pain.001.001.13 ... Payment Initiation','camt.053.001.10 ... Bank Statement'].map((m,i)=>`
           <label style="display:flex;align-items:center;gap:8px;font-size:.82rem;cursor:pointer">
             <input type="checkbox" id="tr-iso20-${i}" value="${m.split(' ')[0]}" style="width:auto;margin:0" ${i<3?'checked':''}> ${m}
           </label>`).join('')}
@@ -3046,7 +3046,7 @@ function merchantTerminalRegister() {
   </div>
 </div>
 
-<!-- STEP 5 � Review & Submit -->
+<!-- STEP 5 ... Review & Submit -->
 <div id="treg-review" class="tab-pane" data-g="treg">
   <div class="card">
     <div class="card-title" style="margin-bottom:16px">Registration Summary</div>
@@ -3099,7 +3099,7 @@ function generateTerminalKey() {
   api('POST', '/security/hmac/keys', { label: label, algorithm: algo, expiry: exp }).then(function(r) {
     showResult('tr-key-result', r.data, r.ok);
     if (r.ok) { _tr_hmac = r.data; toast('HMAC key generated', 'ok'); }
-    else { toast('Key generation failed � will use placeholder', 'warning'); }
+    else { toast('Key generation failed ... will use placeholder', 'warning'); }
   });
 }
 
@@ -3179,7 +3179,7 @@ function buildReview() {
   var cfg = collectConfig();
   var rows = function(obj) {
     return Object.entries(obj).map(function(kv) {
-      var v = Array.isArray(kv[1]) ? kv[1].join(', ') : (kv[1] || '�');
+      var v = Array.isArray(kv[1]) ? kv[1].join(', ') : (kv[1] || '...');
       return '<tr><td style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:6px 10px;background:var(--bg);width:36%">'+kv[0].replace(/_/g,' ')+'</td><td style="padding:6px 10px;font-family:monospace;font-size:.82rem">'+v+'</td></tr>';
     }).join('');
   };
@@ -3212,7 +3212,7 @@ function submitTerminal() {
     config: cfg,
   }).then(function(r) {
     showResult('tr-submit-result', r.data, r.ok);
-    toast(r.ok ? 'Terminal registered successfully' : 'Registration failed � saved locally', r.ok ? 'ok' : 'warning');
+    toast(r.ok ? 'Terminal registered successfully' : 'Registration failed ... saved locally', r.ok ? 'ok' : 'warning');
   });
 }
 
@@ -3240,14 +3240,14 @@ function merchantBankConnect() {
 </div>
 
 <div class="tabs">
-  <button class="tab active" data-g="rbs" data-t="rbs-bank">1 � Bank Details</button>
-  <button class="tab" data-g="rbs" data-t="rbs-account">2 � Account &amp; Routing</button>
-  <button class="tab" data-g="rbs" data-t="rbs-chain">3 � Correspondent Chain</button>
-  <button class="tab" data-g="rbs" data-t="rbs-api">4 � API / Connectivity</button>
-  <button class="tab" data-g="rbs" data-t="rbs-review">5 � Review &amp; Save</button>
+  <button class="tab active" data-g="rbs" data-t="rbs-bank">1 ... Bank Details</button>
+  <button class="tab" data-g="rbs" data-t="rbs-account">2 ... Account &amp; Routing</button>
+  <button class="tab" data-g="rbs" data-t="rbs-chain">3 ... Correspondent Chain</button>
+  <button class="tab" data-g="rbs" data-t="rbs-api">4 ... API / Connectivity</button>
+  <button class="tab" data-g="rbs" data-t="rbs-review">5 ... Review &amp; Save</button>
 </div>
 
-<!-- STEP 1 � Bank Details -->
+<!-- STEP 1 ... Bank Details -->
 <div id="rbs-bank" class="tab-pane active" data-g="rbs">
   <div class="grid-2" style="gap:20px;align-items:start">
     <div class="card">
@@ -3295,10 +3295,10 @@ function merchantBankConnect() {
       <div class="form-row">
         <div class="form-group"><label>Purpose Code (ISO 20022)</label>
           <select id="rb-purp">
-            <option value="SUPP">SUPP � Supplier Payment</option><option value="BEXP">BEXP � Business Expense</option>
-            <option value="INTC">INTC � Intra-Company</option><option value="SALA">SALA � Salary</option>
-            <option value="DIVI">DIVI � Dividend</option><option value="LOAN">LOAN � Loan Repayment</option>
-            <option value="S2S">S2S � Settlement to Settlement</option>
+            <option value="SUPP">SUPP ... Supplier Payment</option><option value="BEXP">BEXP ... Business Expense</option>
+            <option value="INTC">INTC ... Intra-Company</option><option value="SALA">SALA ... Salary</option>
+            <option value="DIVI">DIVI ... Dividend</option><option value="LOAN">LOAN ... Loan Repayment</option>
+            <option value="S2S">S2S ... Settlement to Settlement</option>
           </select>
         </div>
         <div class="form-group"><label>Category Purpose</label>
@@ -3314,7 +3314,7 @@ function merchantBankConnect() {
   </div>
 </div>
 
-<!-- STEP 2 � Account & Routing -->
+<!-- STEP 2 ... Account & Routing -->
 <div id="rbs-account" class="tab-pane" data-g="rbs">
   <div class="grid-2" style="gap:20px;align-items:start">
     <div class="card">
@@ -3329,7 +3329,7 @@ function merchantBankConnect() {
         </div>
         <div class="form-group"><label>Account Name</label><input id="rb-acct-name" placeholder="BEAUT UNIVERSE COMPANY LIMITED"></div>
       </div>
-      <div class="form-group"><label>Secondary Account (optional � e.g. EUR account at same bank)</label><input id="rb-acct2" class="input-mono" placeholder="Optional secondary IBAN or account number"></div>
+      <div class="form-group"><label>Secondary Account (optional ... e.g. EUR account at same bank)</label><input id="rb-acct2" class="input-mono" placeholder="Optional secondary IBAN or account number"></div>
       <div class="form-row">
         <div class="form-group"><label>Secondary Currency</label>
           <select id="rb-acct2-ccy">
@@ -3337,7 +3337,7 @@ function merchantBankConnect() {
           </select>
         </div>
         <div class="form-group"><label>Account Type</label>
-          <select id="rb-acct-type"><option value="CACC">CACC � Current Account</option><option value="SVGS">SVGS � Savings</option><option value="NREX">NREX � Non-Resident External</option><option value="LOAN">LOAN � Loan</option></select>
+          <select id="rb-acct-type"><option value="CACC">CACC ... Current Account</option><option value="SVGS">SVGS ... Savings</option><option value="NREX">NREX ... Non-Resident External</option><option value="LOAN">LOAN ... Loan</option></select>
         </div>
       </div>
     </div>
@@ -3346,16 +3346,16 @@ function merchantBankConnect() {
       <div class="form-group"><label>Remittance Reference Template</label><input id="rb-remit-ref" placeholder="INV-TCB-2026-0001"></div>
       <div class="form-group"><label>Service Level</label>
         <select id="rb-svc-level">
-          <option value="SDVA">SDVA � Same Day Value</option><option value="URGP">URGP � Urgent</option>
-          <option value="GABA">GABA � Batch</option><option value="SEPA">SEPA</option>
+          <option value="SDVA">SDVA ... Same Day Value</option><option value="URGP">URGP ... Urgent</option>
+          <option value="GABA">GABA ... Batch</option><option value="SEPA">SEPA</option>
         </select>
       </div>
       <div class="form-row">
         <div class="form-group"><label>Priority</label>
-          <select id="rb-priority"><option value="NORM">NORM � Normal</option><option value="HIGH">HIGH</option><option value="URGT">URGT � Urgent</option></select>
+          <select id="rb-priority"><option value="NORM">NORM ... Normal</option><option value="HIGH">HIGH</option><option value="URGT">URGT ... Urgent</option></select>
         </div>
         <div class="form-group"><label>Charge Bearer</label>
-          <select id="rb-chg"><option value="SHAR">SHAR � Shared</option><option value="OUR">OUR � Sender pays all</option><option value="BEN">BEN � Beneficiary pays</option></select>
+          <select id="rb-chg"><option value="SHAR">SHAR ... Shared</option><option value="OUR">OUR ... Sender pays all</option><option value="BEN">BEN ... Beneficiary pays</option></select>
         </div>
       </div>
       <div class="form-group"><label>Delivery Mode</label>
@@ -3371,7 +3371,7 @@ function merchantBankConnect() {
   </div>
 </div>
 
-<!-- STEP 3 � Correspondent Chain -->
+<!-- STEP 3 ... Correspondent Chain -->
 <div id="rbs-chain" class="tab-pane" data-g="rbs">
   <div class="card">
     <div class="card-title" style="margin-bottom:8px">Correspondent Banking Chain</div>
@@ -3410,7 +3410,7 @@ function merchantBankConnect() {
   </div>
 </div>
 
-<!-- STEP 4 � API / Connectivity -->
+<!-- STEP 4 ... API / Connectivity -->
 <div id="rbs-api" class="tab-pane" data-g="rbs">
   <div class="grid-2" style="gap:20px;align-items:start">
     <div class="card">
@@ -3420,13 +3420,13 @@ function merchantBankConnect() {
       <div class="form-group"><label>OAuth2 Token URL</label><input id="rb-token-url" class="input-mono" placeholder="https://api.bank.com/oauth2/token"></div>
       <div class="form-row">
         <div class="form-group"><label>API Key / Client ID</label><input id="rb-api-key" class="input-mono" placeholder="client_id or API key"></div>
-        <div class="form-group"><label>API Secret / Client Secret</label><input id="rb-api-secret" class="input-mono" type="password" placeholder="��������"></div>
+        <div class="form-group"><label>API Secret / Client Secret</label><input id="rb-api-secret" class="input-mono" type="password" placeholder="........................"></div>
       </div>
       <div class="form-group"><label>Destination IP (if fixed)</label><input id="rb-dest-ip" class="input-mono" placeholder="185.157.32.63"></div>
       <div class="form-group"><label>Auth Method</label>
         <select id="rb-auth-method">
           <option value="oauth2">OAuth2 Client Credentials</option><option value="apikey">API Key Header</option>
-          <option value="basic">HTTP Basic Auth</option><option value="mtls">mTLS (certificate)</option><option value="none">None � SWIFT only</option>
+          <option value="basic">HTTP Basic Auth</option><option value="mtls">mTLS (certificate)</option><option value="none">None ... SWIFT only</option>
         </select>
       </div>
     </div>
@@ -3435,8 +3435,8 @@ function merchantBankConnect() {
       <div class="form-group"><label>Confirmation Callback URL</label><input id="rb-webhook" class="input-mono" placeholder="https://your.system.com/callbacks/payment-confirm"></div>
       <div class="form-group"><label>Expected Confirmation Status</label>
         <select id="rb-expected-status">
-          <option value="ACCC">ACCC � Accepted Settlement Completed</option><option value="ACSP">ACSP � Accepted Settlement In Process</option>
-          <option value="PDNG">PDNG � Pending</option>
+          <option value="ACCC">ACCC ... Accepted Settlement Completed</option><option value="ACSP">ACSP ... Accepted Settlement In Process</option>
+          <option value="PDNG">PDNG ... Pending</option>
         </select>
       </div>
       <div class="form-group"><label>Retry Policy</label>
@@ -3445,10 +3445,10 @@ function merchantBankConnect() {
         </select>
       </div>
       <div class="form-group"><label>GPI Tracking Enabled</label>
-        <select id="rb-gpi"><option value="YES">Yes � SWIFT GPI</option><option value="NO">No</option></select>
+        <select id="rb-gpi"><option value="YES">Yes ... SWIFT GPI</option><option value="NO">No</option></select>
       </div>
       <div class="form-group"><label>Notes / Remarks (internal)</label>
-        <textarea id="rb-notes" rows="3" placeholder="e.g. Relationship manager: John Smith +84-xxx � requires 2-day advance notice for amounts above USD 1M"></textarea>
+        <textarea id="rb-notes" rows="3" placeholder="e.g. Relationship manager: John Smith +84-xxx ... requires 2-day advance notice for amounts above USD 1M"></textarea>
       </div>
     </div>
   </div>
@@ -3458,7 +3458,7 @@ function merchantBankConnect() {
   </div>
 </div>
 
-<!-- STEP 5 � Review & Save -->
+<!-- STEP 5 ... Review & Save -->
 <div id="rbs-review" class="tab-pane" data-g="rbs">
   <div class="grid-2" style="gap:20px;align-items:start">
     <div class="card" id="rb-review-card">
@@ -3499,7 +3499,7 @@ function previewChain() {
   var bic1 = document.getElementById('rb-intr1-bic').value;
   var bic2 = document.getElementById('rb-intr2-bic').value;
   var rbBic = document.getElementById('rb-bic').value;
-  if (!bic1 && !bic2) { document.getElementById('rb-chain-preview').textContent = 'No intermediaries configured � direct payment.'; return; }
+  if (!bic1 && !bic2) { document.getElementById('rb-chain-preview').textContent = 'No intermediaries configured ... direct payment.'; return; }
   var chain = 'Sender Bank';
   if (bic1) chain += ' ? ' + bic1 + ' (' + (document.getElementById('rb-intr1-name').value || 'Intermediary 1') + ')';
   if (bic2) chain += ' ? ' + bic2 + ' (' + (document.getElementById('rb-intr2-name').value || 'Intermediary 2') + ')';
@@ -3574,7 +3574,7 @@ function saveBankConfig() {
   if (!cfg.account.primary_account) { toast('Account number is required', 'err'); return; }
   api('POST', '/banks/receivers', cfg).then(function(r) {
     showResult('rb-save-result', r.data, r.ok);
-    toast(r.ok ? 'Bank configuration saved' : 'Saved locally � microservice offline', r.ok ? 'ok' : 'warning');
+    toast(r.ok ? 'Bank configuration saved' : 'Saved locally ... microservice offline', r.ok ? 'ok' : 'warning');
   });
 }
 
@@ -3657,7 +3657,7 @@ function merchantWallet() {
   <div class="grid-2" style="gap:16px">
     <div class="card">
       <div class="card-title" style="margin-bottom:14px">Credit Account</div>
-      <div class="alert alert-info" style="margin-bottom:12px">Post a credit entry to any ledger account. All credits are double-entry � a corresponding debit is auto-created.</div>
+      <div class="alert alert-info" style="margin-bottom:12px">Post a credit entry to any ledger account. All credits are double-entry ... a corresponding debit is auto-created.</div>
       <div class="form-group"><label>Debit Account (Source) *</label>
         <select id="credit-debit-acct" style="font-family:monospace;font-size:.82rem">
           <option value="">Select source account...</option>
@@ -3674,7 +3674,7 @@ function merchantWallet() {
           <select id="credit-ccy"><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
         </div>
       </div>
-      <div class="form-group"><label>Description *</label><input id="credit-desc" placeholder="Payment received from customer � Invoice #INV-001"></div>
+      <div class="form-group"><label>Description *</label><input id="credit-desc" placeholder="Payment received from customer ... Invoice #INV-001"></div>
       <div class="form-group"><label>Reference</label><input id="credit-ref" class="input-mono" placeholder="REF-20261022-001"></div>
       <div class="form-group"><label>Source Type</label>
         <select id="credit-source">
@@ -3846,16 +3846,16 @@ function merchantWallet() {
 
       <!-- Step 1: Asset & Amount -->
       <div style="border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px;background:var(--bg)">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:10px">Step 1 � Choose Asset &amp; Amount</div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:10px">Step 1 ... Choose Asset &amp; Amount</div>
         <div class="form-row">
           <div class="form-group">
             <label>Asset *</label>
             <select id="crypto-send-asset" onchange="updateCryptoSendBalance()" style="font-size:.88rem">
-              <option value="BTC">BTC � Bitcoin</option>
-              <option value="ETH">ETH � Ethereum</option>
-              <option value="USDT">USDT � Tether (ERC-20)</option>
-              <option value="USDC">USDC � USD Coin (ERC-20)</option>
-              <option value="BNB">BNB � BNB Chain</option>
+              <option value="BTC">BTC ... Bitcoin</option>
+              <option value="ETH">ETH ... Ethereum</option>
+              <option value="USDT">USDT ... Tether (ERC-20)</option>
+              <option value="USDC">USDC ... USD Coin (ERC-20)</option>
+              <option value="BNB">BNB ... BNB Chain</option>
             </select>
           </div>
           <div class="form-group">
@@ -3895,7 +3895,7 @@ function merchantWallet() {
             </div>
           </div>
           <div class="form-group">
-            <label>� USD Value</label>
+            <label>... USD Value</label>
             <input id="crypto-usd-preview" readonly style="background:var(--bg);color:var(--muted)" placeholder="0.00 USD">
           </div>
         </div>
@@ -3918,7 +3918,7 @@ function merchantWallet() {
 
       <!-- Step 2: Destination -->
       <div style="border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px;background:var(--bg)">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:10px">Step 2 � Destination Wallet</div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:10px">Step 2 ... Destination Wallet</div>
 
         <div class="form-group">
           <label>Destination Wallet Address *</label>
@@ -3952,7 +3952,7 @@ function merchantWallet() {
       <div style="display:flex;gap:10px">
         <button class="btn btn-ghost" onclick="reviewCryptoSend()" style="flex:1">Review Transaction</button>
         <button class="btn btn-danger" onclick="sendCrypto()" id="btn-send-crypto" style="flex:2" disabled>
-          ${svgIcon('send')} Send � Confirm &amp; Broadcast
+          ${svgIcon('send')} Send ... Confirm &amp; Broadcast
         </button>
       </div>
       <div id="send-crypto-result" class="result" style="margin-top:10px"></div>
@@ -3973,7 +3973,7 @@ function merchantWallet() {
     <div class="card">
       <div class="card-title" style="margin-bottom:12px">Receive Fiat (Wire / SWIFT)</div>
       <div style="padding:14px;background:var(--bg);border-radius:8px;margin-bottom:14px">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px">Bank Details for Incoming Transfers � USD</div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px">Bank Details for Incoming Transfers ... USD</div>
         ${[
           ['Beneficiary Name',  'LOUIS CALTEN INTERNATIONAL LLP'],
           ['Bank',              'Community Federal Savings Bank'],
@@ -3988,7 +3988,7 @@ function merchantWallet() {
         </div>`).join('')}
       </div>
       <div style="padding:14px;background:var(--bg);border-radius:8px;margin-bottom:14px">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px">Bank Details for Incoming Transfers � EUR (SEPA)</div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px">Bank Details for Incoming Transfers ... EUR (SEPA)</div>
         ${[
           ['Beneficiary Name',  'LOUIS CALTEN INTERNATIONAL LLP'],
           ['Bank',              'Banking Circle'],
@@ -4003,7 +4003,7 @@ function merchantWallet() {
         </div>`).join('')}
       </div>
       <div style="padding:14px;background:var(--bg);border-radius:8px;margin-bottom:14px">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px">Bank Details for Incoming Transfers � SGD</div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px">Bank Details for Incoming Transfers ... SGD</div>
         ${[
           ['Beneficiary Name',  'LOUIS CALTEN INTERNATIONAL LLP'],
           ['Bank',              'DBS Bank Limited'],
@@ -4017,7 +4017,7 @@ function merchantWallet() {
           <span style="font-family:monospace;font-size:.82rem;color:var(--text)">${v}</span>
         </div>`).join('')}
       </div>
-      <div style="font-size:11px;color:var(--muted);line-height:1.7">All incoming wires are credited to your ledger account within 1�2 business days. Include your reference number in the payment details to ensure correct attribution.</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.7">All incoming wires are credited to your ledger account within 1...2 business days. Include your reference number in the payment details to ensure correct attribution.</div>
     </div>
 
     <div class="card">
@@ -4047,10 +4047,10 @@ var _accounts = [];
 var _cryptoBalances = {BTC:0,ETH:0,USDT:0,USDC:0,BNB:0};
 var _cryptoTxns = [];
 
-// Live prices � fetched from CoinGecko on load
+// Live prices ... fetched from CoinGecko on load
 var _prices = {BTC:0,ETH:0,USDT:1,USDC:1,BNB:0};
 
-// Live crypto holdings � pulled from ledger entries tagged CRYPTO_HOLDING
+// Live crypto holdings ... pulled from ledger entries tagged CRYPTO_HOLDING
 // Start at zero; loadCryptoPrices() fetches real values and updates these
 var _holdings = {BTC:0,ETH:0,USDT:0,USDC:0,BNB:0};
 
@@ -4066,7 +4066,7 @@ function formatCurrencyTotals(accounts, field) {
   });
   var currencies = Object.keys(totals).sort();
   return currencies.length
-    ? currencies.map(function(currency) { return fmtAmt(totals[currency]) + ' ' + currency; }).join(' � ')
+    ? currencies.map(function(currency) { return fmtAmt(totals[currency]) + ' ' + currency; }).join(' ... ')
     : '0.00 USD';
 }
 
@@ -4106,7 +4106,7 @@ function loadFiatAccounts() {
 
     // Fill account dropdowns
     var opts = _accounts.map(function(a){
-      return '<option value="'+a.account_number+'">'+a.account_number+' � '+a.name+' ('+fmtAmt(a.available_balance)+' '+a.currency+')</option>';
+      return '<option value="'+a.account_number+'">'+a.account_number+' ... '+a.name+' ('+fmtAmt(a.available_balance)+' '+a.currency+')</option>';
     }).join('');
     ['credit-debit-acct','credit-credit-acct','send-from-acct'].forEach(function(id){
       var el = document.getElementById(id);
@@ -4170,7 +4170,7 @@ function postCreditEntry() {
   }).then(function(r) {
     showResult('credit-result', r.data, r.ok);
     if (r.ok) {
-      toast('Credit entry posted � ref: ' + (r.data.data&&r.data.data.reference ? r.data.data.reference.slice(0,16)+'...' : reference), 'ok');
+      toast('Credit entry posted ... ref: ' + (r.data.data&&r.data.data.reference ? r.data.data.reference.slice(0,16)+'...' : reference), 'ok');
       loadFiatAccounts();
       loadFundHistory();
     }
@@ -4182,7 +4182,7 @@ function loadRecentCredits() {
   api('GET','/admin/transactions?pageSize=10').then(function(r) {
     var txns = Array.isArray(r.data.data) ? r.data.data : Array.isArray(r.data) ? r.data : [];
     if (!r.ok) {
-      document.getElementById('recent-credits').innerHTML = '<div style="color:var(--danger);font-size:.82rem;padding:8px">Transactions unavailable � '+escapeHtml(apiErrorMessage(r.data, 'please retry'))+'</div>';
+      document.getElementById('recent-credits').innerHTML = '<div style="color:var(--danger);font-size:.82rem;padding:8px">Transactions unavailable ... '+escapeHtml(apiErrorMessage(r.data, 'please retry'))+'</div>';
       document.getElementById('ws-in').textContent = 'Unavailable';
       return;
     }
@@ -4232,7 +4232,7 @@ function loadFundHistory() {
   api('GET','/admin/transactions?pageSize=50').then(function(r) {
     var txns = Array.isArray(r.data.data)?r.data.data:Array.isArray(r.data)?r.data:[];
     if (!r.ok) {
-      document.getElementById('fund-history-tbody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--danger);padding:24px">Transactions unavailable � '+escapeHtml(apiErrorMessage(r.data, 'please retry'))+'</td></tr>';
+      document.getElementById('fund-history-tbody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--danger);padding:24px">Transactions unavailable ... '+escapeHtml(apiErrorMessage(r.data, 'please retry'))+'</td></tr>';
       document.getElementById('fund-history-meta').textContent = 'Balance history could not be loaded';
       return;
     }
@@ -4255,7 +4255,7 @@ function loadFundHistory() {
         '<td><code style="font-size:10px">'+(t.terminal_id||t.terminalId||t.terminal&&t.terminal.tid||t.merchant_id||t.merchantId||'PLATFORM')+'</code></td>'+
         '<td style="text-align:right;font-weight:700;color:'+dirColor+'">'+(dir==='IN'?'+':'-')+fmtAmt(t.amount)+' '+t.currency+'</td>'+
         '<td><code style="font-size:10px">'+t.tx_ref+'</code></td>'+
-        '<td style="font-size:11px">'+t.tx_type+' � '+t.status+'</td>'+
+        '<td style="font-size:11px">'+t.tx_type+' ... '+t.status+'</td>'+
       '</tr>';
     }).filter(Boolean).join('');
 
@@ -4273,7 +4273,7 @@ function loadFundHistory() {
       '<td><code style="font-size:10px">'+t.asset+'</code></td>'+
       '<td style="text-align:right;font-weight:700;color:var(--success)">+'+t.amount+' '+t.asset+'</td>'+
       '<td><code style="font-size:10px">'+t.txHash.slice(0,16)+'...</code></td>'+
-      '<td style="font-size:11px">On-chain � CONFIRMED</td>'+
+      '<td style="font-size:11px">On-chain ... CONFIRMED</td>'+
     '</tr>';
   }).filter(Boolean).join('');
 
@@ -4310,7 +4310,7 @@ function sendFiat() {
   }).then(function(r) {
     showResult('send-fiat-result', r.data, r.ok);
     if (r.ok) {
-      toast('Transfer initiated � ref: '+reference, 'ok');
+      toast('Transfer initiated ... ref: '+reference, 'ok');
       loadFiatAccounts();
     } else {
       toast('Transfer entry failed', 'err');
@@ -4332,7 +4332,7 @@ function loadCryptoPrices() {
       loadCryptoHoldings();
     })
     .catch(function(){
-      // CoinGecko unreachable � prices stay 0, show as unknown
+      // CoinGecko unreachable ... prices stay 0, show as unknown
       loadCryptoHoldings();
     });
 }
@@ -4413,12 +4413,12 @@ function loadCryptoTxns() {
       var bal   = parseFloat(a.available_balance || 0);
       var dir   = bal >= 0 ? 'RECEIVE' : 'SEND';
       return '<tr>' +
-        '<td style="font-size:11px">' + (a.created_at ? new Date(a.created_at).toLocaleString() : '�') + '</td>' +
+        '<td style="font-size:11px">' + (a.created_at ? new Date(a.created_at).toLocaleString() : '...') + '</td>' +
         '<td><strong>' + asset + '</strong></td>' +
         '<td><span class="badge ' + (dir==='RECEIVE'?'badge-green':'badge-red') + '">' + dir + '</span></td>' +
         '<td style="font-weight:700;color:' + (bal>=0?'var(--success)':'var(--danger)') + '">' + (bal>=0?'+':'') + bal.toFixed(6) + ' ' + asset + '</td>' +
         '<td style="font-family:monospace;font-size:10px">' + a.account_number + '</td>' +
-        '<td><code style="font-size:10px">�</code></td>' +
+        '<td><code style="font-size:10px">...</code></td>' +
         '<td><span class="badge badge-green">ACTIVE</span></td>' +
         '</tr>';
     }).join('');
@@ -4430,11 +4430,11 @@ function loadCryptoTxns() {
     document.getElementById('crypto-outgoing').textContent = 'No outgoing transactions recorded';
   }).catch(function() {
     document.getElementById('crypto-txns-tbody').innerHTML =
-      '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Ledger offline � cannot load crypto transactions</td></tr>';
+      '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Ledger offline ... cannot load crypto transactions</td></tr>';
   });
 }
 
-// -- Send crypto � full flow --------------------------------------------------
+// -- Send crypto ... full flow --------------------------------------------------
 var _selectedFee = 'fee-std';
 var _feeRates = { 'fee-slow':{label:'Slow',btc:0.0001,eth:0.002,other:0.5}, 'fee-std':{label:'Standard',btc:0.0002,eth:0.004,other:1.0}, 'fee-fast':{label:'Fast',btc:0.0005,eth:0.008,other:2.0} };
 
@@ -4510,7 +4510,7 @@ function liveCheckAddress() {
     statusEl.style.background   = 'var(--success-bg)';
     statusEl.style.border       = '1px solid var(--success-border)';
     statusEl.style.color        = 'var(--success)';
-    statusEl.innerHTML = '<span style="font-size:14px">&#10003;</span> Valid '+(isBTC?'Bitcoin':'Ethereum / ERC-20')+' address � <code style="font-size:10px">'+addr.slice(0,12)+'...'+addr.slice(-8)+'</code>';
+    statusEl.innerHTML = '<span style="font-size:14px">&#10003;</span> Valid '+(isBTC?'Bitcoin':'Ethereum / ERC-20')+' address ... <code style="font-size:10px">'+addr.slice(0,12)+'...'+addr.slice(-8)+'</code>';
   } else if (addr.length > 6) {
     statusEl.style.background   = 'var(--warn-bg)';
     statusEl.style.border       = '1px solid var(--warn-border)';
@@ -4526,7 +4526,7 @@ function pasteAddress() {
     document.getElementById('crypto-send-addr').value = t.trim();
     liveCheckAddress();
     toast('Pasted from clipboard','ok');
-  }).catch(function(){ toast('Clipboard not available � paste manually','warning'); });
+  }).catch(function(){ toast('Clipboard not available ... paste manually','warning'); });
 }
 
 function reviewCryptoSend() {
@@ -4546,8 +4546,8 @@ function reviewCryptoSend() {
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
     row2('Asset', asset) + row2('Network', network.toUpperCase()) +
     row2('Amount', amount.toFixed(asset==='BTC'?6:asset==='ETH'?4:2)+' '+asset) +
-    row2('� USD Value', fmtUSD(amount*(_prices[asset]||0))) +
-    row2('Network Fee (est.)', feeAmt+' '+asset+' � paid by platform') +
+    row2('... USD Value', fmtUSD(amount*(_prices[asset]||0))) +
+    row2('Network Fee (est.)', feeAmt+' '+asset+' ... paid by platform') +
     row2('Total Sent', amount.toFixed(6)+' '+asset) +
     '</div>' +
     '<div style="margin-top:10px;padding:8px;background:var(--bg);border-radius:4px;font-family:monospace;font-size:11px;word-break:break-all"><strong>To:</strong> '+addr+'</div>' +
@@ -4577,11 +4577,11 @@ function sendCrypto() {
   if (!addr || !amount || !(numericAmount > 0)) { toast('Complete all required fields','err'); return; }
   if (numericAmount > (_holdings[asset]||0)) { toast('Insufficient ' + asset + ' balance','err'); return; }
 
-  // Real broadcast � the crypto-payout-service signs and submits on-chain,
+  // Real broadcast ... the crypto-payout-service signs and submits on-chain,
   // then posts the matching ledger entry. Fail-closed: if the deployment has
   // no TRON credentials it returns 501 and we surface that instead of faking.
   btn.disabled = true;
-  toast('Broadcasting ' + amount + ' ' + asset + ' � signing and submitting on-chain...','info');
+  toast('Broadcasting ' + amount + ' ' + asset + ' ... signing and submitting on-chain...','info');
 
   api('POST','/crypto/withdraw', {
     asset:     asset,
@@ -4610,7 +4610,7 @@ function sendCrypto() {
           ledgerEntryId:  tx.ledgerEntryId,
         }
       }, true);
-      toast(amount + ' ' + asset + ' broadcast � Tx: ' + String(tx.txHash||'').slice(0,16) + '...','ok');
+      toast(amount + ' ' + asset + ' broadcast ... Tx: ' + String(tx.txHash||'').slice(0,16) + '...','ok');
       document.getElementById('send-confirm-box').style.display = 'none';
       loadCryptoHoldings();
       loadCryptoTxns();
@@ -4629,7 +4629,7 @@ function sendCrypto() {
     } else if (code === 'INVALID_ADDRESS') {
       msg = err.message || 'Destination address is not valid for this network.';
     } else if (code === 'LEDGER_POST_FAILED') {
-      msg = err.message || 'Funds were broadcast but the ledger record failed � reconcile immediately.';
+      msg = err.message || 'Funds were broadcast but the ledger record failed ... reconcile immediately.';
     } else {
       msg = err.message || ('Withdrawal failed (' + code + ')');
     }
@@ -4663,7 +4663,7 @@ function generatePaymentRequest() {
     var dark=corner?(edge||inner):((hash^(ri*13+ci)*7919)&1)===0;
     cells+='<div style="width:6px;height:6px;background:'+(dark?'#1e293b':'#fff')+';float:left"></div>';
   }
-  document.getElementById('pr-qr').innerHTML='<div style="display:inline-block;padding:8px;background:#fff;border:1px solid var(--border);border-radius:4px">'+cells+'<div style="clear:both"></div></div><div style="font-size:10px;color:var(--muted);margin-top:6px">'+amount+' '+ccy+(desc?' � '+desc:'')+'</div>';
+  document.getElementById('pr-qr').innerHTML='<div style="display:inline-block;padding:8px;background:#fff;border:1px solid var(--border);border-radius:4px">'+cells+'<div style="clear:both"></div></div><div style="font-size:10px;color:var(--muted);margin-top:6px">'+amount+' '+ccy+(desc?' ... '+desc:'')+'</div>';
   toast('Payment request created', 'ok');
 }
 function copyPrLink() {
@@ -4737,13 +4737,13 @@ function opsIntelligence() {
   <p>Live threat feed, automated blocks, and the platform-wide security event log.</p>
 </div>
 <div class="grid-3" style="gap:12px;margin-bottom:16px">
-  <div class="card"><div class="card-sub">Security events logged</div><div style="font-size:1.7rem;font-weight:700;margin-top:4px" id="int-events">�</div></div>
-  <div class="card"><div class="card-sub">Blocked IPs (live)</div><div style="font-size:1.7rem;font-weight:700;margin-top:4px;color:#e5484d" id="int-blocked-count">�</div></div>
-  <div class="card"><div class="card-sub">Attack events (last 100)</div><div style="font-size:1.7rem;font-weight:700;margin-top:4px;color:#e8a33d" id="int-threats">�</div></div>
+  <div class="card"><div class="card-sub">Security events logged</div><div style="font-size:1.7rem;font-weight:700;margin-top:4px" id="int-events">...</div></div>
+  <div class="card"><div class="card-sub">Blocked IPs (live)</div><div style="font-size:1.7rem;font-weight:700;margin-top:4px;color:#e5484d" id="int-blocked-count">...</div></div>
+  <div class="card"><div class="card-sub">Attack events (last 100)</div><div style="font-size:1.7rem;font-weight:700;margin-top:4px;color:#e8a33d" id="int-threats">...</div></div>
 </div>
 
 <div class="card" style="margin-bottom:16px">
-  <div class="card-title" style="margin-bottom:12px">${svgIcon('shield')} Active Defense � Block a source IP</div>
+  <div class="card-title" style="margin-bottom:12px">${svgIcon('shield')} Active Defense ... Block a source IP</div>
   <div class="form-row">
     <div class="form-group"><label>IP address</label><input id="int-block-ip" class="input-mono" placeholder="203.0.113.42"></div>
     <div class="form-group"><label>Reason</label><input id="int-block-reason" placeholder="manual block"></div>
@@ -4756,13 +4756,13 @@ function opsIntelligence() {
 <div class="card" style="margin-bottom:16px">
   <div class="card-header"><div class="card-title">Currently Blocked IPs</div><button class="btn btn-ghost btn-sm" onclick="loadBlocked()">${svgIcon("refresh")} Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>IP</th><th>Reason</th><th style="width:100px"></th></tr></thead>
-  <tbody id="int-blocked-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table></div>
+  <tbody id="int-blocked-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div>
 </div>
 
 <div class="card">
   <div class="card-header"><div class="card-title">Security Event Log</div><button class="btn btn-ghost btn-sm" onclick="loadIntEvents()">${svgIcon("refresh")} Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Source</th><th>Confidence</th><th>Summary</th></tr></thead>
-  <tbody id="int-events-tbody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table></div>
+  <tbody id="int-events-tbody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div>
 </div>
 <script>
 function intEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -4780,7 +4780,7 @@ function loadBlocked(){
   api('GET','/admin/intelligence/blocked').then(function(r){
     var rows=(r.ok&&r.data.data)||[];
     document.getElementById('int-blocked-count').textContent=rows.length;
-    var html=rows.map(function(b){return '<tr><td><code>'+intEsc(b.ip)+'</code></td><td>'+intEsc(b.reason||'�')+'</td><td><button class="btn btn-ghost btn-sm" onclick="intUnblock(\\''+intEsc(b.ip)+'\\')">Unblock</button></td></tr>';}).join('');
+    var html=rows.map(function(b){return '<tr><td><code>'+intEsc(b.ip)+'</code></td><td>'+intEsc(b.reason||'...')+'</td><td><button class="btn btn-ghost btn-sm" onclick="intUnblock(\\''+intEsc(b.ip)+'\\')">Unblock</button></td></tr>';}).join('');
     document.getElementById('int-blocked-tbody').innerHTML=html||'<tr><td colspan="3" style="text-align:center;color:var(--muted)">No IPs currently blocked</td></tr>';
   });
 }
@@ -4811,9 +4811,9 @@ function adminAlarms() {
   <p>Real-time alarms raised by the watchdog, the Security Shield, and process-level failures. Delivered to your email / Slack / Teams webhook when configured.</p>
 </div>
 <div class="grid-3" style="gap:12px;margin-bottom:16px">
-  <div class="card"><div class="card-sub">Active alarms</div><div style="font-size:1.7rem;font-weight:700;margin-top:4px" id="alm-active">�</div></div>
-  <div class="card"><div class="card-sub">Critical</div><div style="font-size:1.7rem;font-weight:700;margin-top:4px;color:#e5484d" id="alm-critical">�</div></div>
-  <div class="card"><div class="card-sub">Watchdog last ping</div><div style="font-size:1rem;font-weight:700;margin-top:8px" id="alm-ping">�</div><div class="card-sub" id="alm-ping-sub">external monitor dead-man's switch</div></div>
+  <div class="card"><div class="card-sub">Active alarms</div><div style="font-size:1.7rem;font-weight:700;margin-top:4px" id="alm-active">...</div></div>
+  <div class="card"><div class="card-sub">Critical</div><div style="font-size:1.7rem;font-weight:700;margin-top:4px;color:#e5484d" id="alm-critical">...</div></div>
+  <div class="card"><div class="card-sub">Watchdog last ping</div><div style="font-size:1rem;font-weight:700;margin-top:8px" id="alm-ping">...</div><div class="card-sub" id="alm-ping-sub">external monitor dead-man's switch</div></div>
 </div>
 <div class="card" style="margin-bottom:16px">
   <div class="card-header"><div class="card-title">Active Alarms</div>
@@ -4823,12 +4823,12 @@ function adminAlarms() {
     </div>
   </div>
   <div class="table-wrap"><table><thead><tr><th>Severity</th><th>Code</th><th>Message</th><th>Count</th><th>Since</th><th style="width:110px"></th></tr></thead>
-  <tbody id="alm-active-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table></div>
+  <tbody id="alm-active-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div>
 </div>
 <div class="card">
   <div class="card-header"><div class="card-title">Alarm History</div></div>
   <div class="table-wrap"><table><thead><tr><th>Severity</th><th>Code</th><th>Message</th><th>First seen</th><th>Cleared</th><th>Acknowledged by</th></tr></thead>
-  <tbody id="alm-history-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table></div>
+  <tbody id="alm-history-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div>
 </div>
 <script>
 function almEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -4843,8 +4843,8 @@ function loadAlarms(){
     document.getElementById('alm-active').textContent=act.length;
     document.getElementById('alm-critical').textContent=counts.CRITICAL||0;
     var arows=act.map(function(a){return '<tr><td>'+almBadge(a.severity)+'</td><td><code>'+almEsc(a.code)+'</code></td><td>'+almEsc(a.message)+'</td><td>'+almEsc(a.count)+'</td><td>'+new Date(a.firstSeenAt).toLocaleString()+'</td><td><button class="btn btn-ghost btn-sm" onclick="ackAlarm(\\''+almEsc(a.id)+'\\')">Acknowledge</button></td></tr>';}).join('');
-    document.getElementById('alm-active-tbody').innerHTML=arows||'<tr><td colspan="6" style="text-align:center;color:var(--muted)">No active alarms � all systems nominal</td></tr>';
-    var hrows=hist.slice(0,50).map(function(a){return '<tr><td>'+almBadge(a.severity)+'</td><td><code>'+almEsc(a.code)+'</code></td><td>'+almEsc(a.message)+'</td><td>'+new Date(a.firstSeenAt).toLocaleString()+'</td><td>'+(a.clearedAt?new Date(a.clearedAt).toLocaleString():'�')+'</td><td>'+almEsc(a.acknowledgedBy||'�')+'</td></tr>';}).join('');
+    document.getElementById('alm-active-tbody').innerHTML=arows||'<tr><td colspan="6" style="text-align:center;color:var(--muted)">No active alarms ... all systems nominal</td></tr>';
+    var hrows=hist.slice(0,50).map(function(a){return '<tr><td>'+almBadge(a.severity)+'</td><td><code>'+almEsc(a.code)+'</code></td><td>'+almEsc(a.message)+'</td><td>'+new Date(a.firstSeenAt).toLocaleString()+'</td><td>'+(a.clearedAt?new Date(a.clearedAt).toLocaleString():'...')+'</td><td>'+almEsc(a.acknowledgedBy||'...')+'</td></tr>';}).join('');
     document.getElementById('alm-history-tbody').innerHTML=hrows||'<tr><td colspan="6" style="text-align:center;color:var(--muted)">No alarm history</td></tr>';
   });
 }
@@ -4852,7 +4852,7 @@ function loadPing(){
   api('GET','/alarm/ping').then(function(r){
     var d=(r.ok&&r.data.data)||{};
     document.getElementById('alm-ping').textContent=d.lastPingAt?new Date(d.lastPingAt).toLocaleString():'never';
-    if(d.active!==undefined)document.getElementById('alm-ping-sub').textContent='external monitor dead-man\\u2019s switch � '+d.active+' active';
+    if(d.active!==undefined)document.getElementById('alm-ping-sub').textContent='external monitor dead-man\\u2019s switch ... '+d.active+' active';
   });
 }
 function ackAlarm(id){
@@ -5054,8 +5054,8 @@ function adminLedger() {
   return page('Ledger Service', '/admin/svc/ledger', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Ledger</div>
-  <h1>Ledger Service <span id="led-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>Double-entry journal, accounts, and fund holds � port 9010.</p>
+  <h1>Ledger Service <span id="led-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>Double-entry journal, accounts, and fund holds ... port 9010.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="led" data-t="led-accounts">Accounts</div>
@@ -5112,8 +5112,8 @@ function adminIpWhitelist() {
   return page('IP Whitelist Service', '/admin/svc/ipwhitelist', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>IP Whitelist</div>
-  <h1>IP Whitelist Service <span id="ipw-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>IP allow-list management � port 9011.</p>
+  <h1>IP Whitelist Service <span id="ipw-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>IP allow-list management ... port 9011.</p>
 </div>
 <div class="tabs">
   <button class="tab active" type="button" id="ipw-tab-list" data-g="ipw" data-t="ipw-list" aria-controls="ipw-list">Entries</button>
@@ -5164,7 +5164,7 @@ function loadIpList(){
     entries.forEach(function(entry){
       var row=document.createElement('tr');
       var ipCell=document.createElement('td');var code=document.createElement('code');code.textContent=entry.ipAddress;ipCell.appendChild(code);
-      var labelCell=document.createElement('td');labelCell.textContent=entry.label||'�';
+      var labelCell=document.createElement('td');labelCell.textContent=entry.label||'...';
       var expiryCell=document.createElement('td');expiryCell.textContent=entry.expiresAt?new Date(entry.expiresAt).toLocaleString():'Never';
       var actionCell=document.createElement('td');var remove=document.createElement('button');remove.type='button';remove.className='btn btn-danger btn-sm';remove.textContent='Delete';remove.addEventListener('click',function(){delIpEntry(entry.id);});actionCell.appendChild(remove);
       row.append(ipCell,labelCell,expiryCell,actionCell);body.appendChild(row);
@@ -5218,8 +5218,8 @@ function adminAuth() {
   return page('Auth Service', '/admin/svc/auth', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Auth</div>
-  <h1>Auth Service <span id="auth-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>HMAC signature verification and key management � port 9012.</p>
+  <h1>Auth Service <span id="auth-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>HMAC signature verification and key management ... port 9012.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="authsvc" data-t="auth-keys">Keys</div>
@@ -5262,8 +5262,8 @@ function adminTerminal() {
   return page('Terminal Service', '/admin/svc/terminal', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Terminal</div>
-  <h1>Terminal Service <span id="trm-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>POS device management � port 9013.</p>
+  <h1>Terminal Service <span id="trm-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>POS device management ... port 9013.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="trmsvc" data-t="trm-list">Terminals</div>
@@ -5276,12 +5276,12 @@ function adminTerminal() {
 <div id="trm-list" class="tab-pane active" data-g="trmsvc">
   <div class="card"><div class="card-header"><div class="card-title">Terminal Fleet</div><button class="btn btn-ghost btn-sm" onclick="loadTrm()">${svgIcon("refresh")} Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>TID</th><th>Serial</th><th>Model</th><th>Merchant</th><th>Status</th><th>Last Seen</th></tr></thead>
-  <tbody id="trm-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table></div></div>
+  <tbody id="trm-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div></div>
 </div>
 <div id="trm-register" class="tab-pane" data-g="trmsvc">
   <div class="grid-2" style="gap:16px;align-items:start">
     <div class="card"><div class="card-title" style="margin-bottom:16px">Register New Terminal</div>
-    <div class="form-group"><label>Merchant</label><select id="trm-merchant-sel"><option value="">� select merchant �</option></select></div>
+    <div class="form-group"><label>Merchant</label><select id="trm-merchant-sel"><option value="">... select merchant ...</option></select></div>
     <div class="form-row">
       <div class="form-group"><label>Terminal ID (TID) *</label><input id="trm-tid" class="input-mono" placeholder="TID00001" maxlength="8"></div>
       <div class="form-group"><label>Serial Number *</label><input id="trm-serial" class="input-mono" placeholder="SN-2026-001"></div>
@@ -5310,7 +5310,7 @@ function adminTerminal() {
 <div id="trm-merchant" class="tab-pane" data-g="trmsvc">
   <div class="card"><div class="card-header"><div class="card-title">Merchants</div><button class="btn btn-ghost btn-sm" onclick="loadMerchants()">${svgIcon("refresh")} Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>Code</th><th>Business Name</th><th>MCC</th><th>Status</th></tr></thead>
-  <tbody id="trm-merchant-tbody"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table></div></div>
+  <tbody id="trm-merchant-tbody"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div></div>
 </div>
 <div id="trm-groups" class="tab-pane" data-g="trmsvc">
   <div class="card"><div class="card-header"><div class="card-title">Terminal Groups</div><button class="btn btn-ghost btn-sm" onclick="loadTrmGroups()">${svgIcon("refresh")} Refresh</button></div>
@@ -5344,7 +5344,7 @@ function loadTrm(){
   api('GET','/terminals').then(function(r){
     var list=r.data.data||r.data||[];
     var rows=list.map(function(t){
-      return '<tr><td><strong>'+t.tid+'</strong></td><td><code>'+t.serial_number+'</code></td><td>'+(t.model||'�')+'</td><td>'+(t.merchant_code||t.merchant_name||'�')+'</td><td><span class="badge '+(t.status==='ACTIVE'?'badge-green':t.status==='REGISTERED'?'badge-yellow':'badge-gray')+'">'+t.status+'</span></td><td>'+(t.last_seen_at?new Date(t.last_seen_at).toLocaleString():'Never')+'</td></tr>';
+      return '<tr><td><strong>'+t.tid+'</strong></td><td><code>'+t.serial_number+'</code></td><td>'+(t.model||'...')+'</td><td>'+(t.merchant_code||t.merchant_name||'...')+'</td><td><span class="badge '+(t.status==='ACTIVE'?'badge-green':t.status==='REGISTERED'?'badge-yellow':'badge-gray')+'">'+t.status+'</span></td><td>'+(t.last_seen_at?new Date(t.last_seen_at).toLocaleString():'Never')+'</td></tr>';
     }).join('');
     document.getElementById('trm-tbody').innerHTML=rows||'<tr><td colspan="6" style="text-align:center;color:var(--muted)">No terminals registered yet</td></tr>';
   });
@@ -5353,11 +5353,11 @@ function loadMerchants(){
   api('GET','/terminals/merchants').then(function(r){
     var list=r.data.data||r.data||[];
     var rows=list.map(function(m){
-      return '<tr><td><strong>'+m.merchant_code+'</strong></td><td>'+(m.legal_name||'�')+'</td><td><code>'+(m.mcc||'�')+'</code></td><td><span class="badge badge-green">'+(m.status||'ACTIVE')+'</span></td></tr>';
+      return '<tr><td><strong>'+m.merchant_code+'</strong></td><td>'+(m.legal_name||'...')+'</td><td><code>'+(m.mcc||'...')+'</code></td><td><span class="badge badge-green">'+(m.status||'ACTIVE')+'</span></td></tr>';
     }).join('');
-    document.getElementById('trm-merchant-tbody').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted)">No merchants � create one in the Register tab</td></tr>';
+    document.getElementById('trm-merchant-tbody').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted)">No merchants ... create one in the Register tab</td></tr>';
     var sel=document.getElementById('trm-merchant-sel');
-    sel.innerHTML='<option value="">� select merchant �</option>'+list.map(function(m){return '<option value="'+m.id+'">'+m.merchant_code+' � '+(m.legal_name||m.id)+'</option>';}).join('');
+    sel.innerHTML='<option value="">... select merchant ...</option>'+list.map(function(m){return '<option value="'+m.id+'">'+m.merchant_code+' ... '+(m.legal_name||m.id)+'</option>';}).join('');
   });
 }
 function registerTerminal(){
@@ -5421,8 +5421,8 @@ function adminSwitchcore() {
   return page('Switch Core Service', '/admin/svc/switchcore', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Switch Core</div>
-  <h1>Switch Core Service <span id="sc-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>Transaction processing, acquirer management, and settlement queue � port 9019.</p>
+  <h1>Switch Core Service <span id="sc-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>Transaction processing, acquirer management, and settlement queue ... port 9019.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="sc" data-t="sc-tx">Transactions</div>
@@ -5433,7 +5433,7 @@ function adminSwitchcore() {
 <div id="sc-tx" class="tab-pane active" data-g="sc">
   <div class="card"><div class="card-header"><div class="card-title">Transactions</div>
     <div style="display:flex;gap:8px">
-      <input id="sc-txref" class="input-mono" placeholder="PS2026102600�" style="width:200px;padding:5px 10px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-size:.82rem">
+      <input id="sc-txref" class="input-mono" placeholder="PS2026102600..." style="width:200px;padding:5px 10px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-size:.82rem">
       <button class="btn btn-ghost btn-sm" onclick="lookupTx()">Lookup</button>
       <button class="btn btn-ghost btn-sm" onclick="loadTxList()">? List</button>
     </div>
@@ -5466,7 +5466,7 @@ function adminSwitchcore() {
   <div class="grid-2" style="gap:16px;align-items:start">
     <div class="card" style="max-width:440px"><div class="card-title" style="margin-bottom:16px">Create Routing Rule</div>
     <div class="form-group"><label>Rule Name *</label><input id="rr-name" placeholder="Visa USD routing"></div>
-    <div class="form-group"><label>Acquirer</label><select id="rr-acquirer"><option value="">� select acquirer �</option></select></div>
+    <div class="form-group"><label>Acquirer</label><select id="rr-acquirer"><option value="">... select acquirer ...</option></select></div>
     <div class="form-row">
       <div class="form-group"><label>Match Tx Type</label><select id="rr-txtype"><option value="">Any</option><option value="T2T">T2T</option><option value="S2S">S2S</option><option value="ISO8583">ISO8583</option></select></div>
       <div class="form-group"><label>Priority</label><input id="rr-priority" type="number" placeholder="100" value="100"></div>
@@ -5505,7 +5505,7 @@ function loadTxList(){
   api('GET','/transactions?pageSize=30').then(function(r){
     var list=r.data.data||r.data||[];
     var rows=list.map(function(t){
-      return '<tr><td><code style="font-size:.72rem">'+t.tx_ref+'</code></td><td><span class="badge badge-blue">'+t.tx_type+'</span></td><td><strong>'+parseFloat(t.amount).toFixed(2)+'</strong></td><td>'+t.currency+'</td><td><span class="badge '+(t.status==='APPROVED'?'badge-green':t.status==='DECLINED'?'badge-red':t.status==='FAILED'?'badge-red':t.status==='REVERSED'?'badge-yellow':'badge-gray')+'">'+t.status+'</span></td><td style="font-size:.72rem">'+(t.terminal_id||t.merchant_id||'�')+'</td><td><strong>'+(t.response_code||'�')+'</strong></td><td style="font-size:.72rem">'+new Date(t.received_at).toLocaleString()+'</td></tr>';
+      return '<tr><td><code style="font-size:.72rem">'+t.tx_ref+'</code></td><td><span class="badge badge-blue">'+t.tx_type+'</span></td><td><strong>'+parseFloat(t.amount).toFixed(2)+'</strong></td><td>'+t.currency+'</td><td><span class="badge '+(t.status==='APPROVED'?'badge-green':t.status==='DECLINED'?'badge-red':t.status==='FAILED'?'badge-red':t.status==='REVERSED'?'badge-yellow':'badge-gray')+'">'+t.status+'</span></td><td style="font-size:.72rem">'+(t.terminal_id||t.merchant_id||'...')+'</td><td><strong>'+(t.response_code||'...')+'</strong></td><td style="font-size:.72rem">'+new Date(t.received_at).toLocaleString()+'</td></tr>';
     }).join('');
     document.getElementById('sc-tx-tbody').innerHTML=rows||'<tr><td colspan="8" style="text-align:center;color:var(--muted)">No transactions</td></tr>';
   });
@@ -5528,9 +5528,9 @@ function loadAcquirers(){
     var rows=list.map(function(a){
       return '<tr><td><strong>'+a.code+'</strong></td><td>'+a.name+'</td><td><code>'+a.host+':'+a.port+'</code></td><td><span class="badge badge-blue">'+a.protocol+'</span></td></tr>';
     }).join('');
-    document.getElementById('acq-tbody').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted)">No acquirers � register one on the left</td></tr>';
+    document.getElementById('acq-tbody').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted)">No acquirers ... register one on the left</td></tr>';
     var sel=document.getElementById('rr-acquirer');
-    sel.innerHTML='<option value="">� select acquirer �</option>'+list.map(function(a){return '<option value="'+a.id+'">'+a.code+' � '+a.name+'</option>';}).join('');
+    sel.innerHTML='<option value="">... select acquirer ...</option>'+list.map(function(a){return '<option value="'+a.id+'">'+a.code+' ... '+a.name+'</option>';}).join('');
   });
 }
 function createRoutingRule(){
@@ -5547,9 +5547,9 @@ function loadRoutingRules(){
   api('GET','/routing-rules').then(function(r){
     var list=r.data.data||r.data||[];
     var rows=list.map(function(ru){
-      return '<tr><td><strong>'+ru.name+'</strong></td><td>'+(ru.acquirer_code||ru.acquirer_id||'�')+'</td><td>'+(ru.match_tx_type||'Any')+'</td><td>'+(ru.match_currency||'Any')+'</td><td>'+ru.priority+'</td></tr>';
+      return '<tr><td><strong>'+ru.name+'</strong></td><td>'+(ru.acquirer_code||ru.acquirer_id||'...')+'</td><td>'+(ru.match_tx_type||'Any')+'</td><td>'+(ru.match_currency||'Any')+'</td><td>'+ru.priority+'</td></tr>';
     }).join('');
-    document.getElementById('rr-sc-tbody').innerHTML=rows||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">No routing rules � create one on the left</td></tr>';
+    document.getElementById('rr-sc-tbody').innerHTML=rows||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">No routing rules ... create one on the left</td></tr>';
   });
 }
 function loadSettlementQueue(){
@@ -5607,7 +5607,7 @@ function sepaCollectionInfoPage() {
     <!-- Stripe config status -->
     <div class="card">
       <div class="card-title" style="margin-bottom:10px">? Stripe Configuration</div>
-      <div id="stripe-config-status"><div style="color:var(--muted);font-size:.8rem">Loading�</div></div>
+      <div id="stripe-config-status"><div style="color:var(--muted);font-size:.8rem">Loading...</div></div>
       <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="loadStripeConfig()">? Refresh</button>
     </div>
   </div>
@@ -5620,8 +5620,8 @@ function sepaCollectionInfoPage() {
         <div>1. Send the collection URL to your sender</div>
         <div>2. Sender enters name, email, amount, their IBAN</div>
         <div>3. Sender authorises the SEPA mandate on the page</div>
-        <div>4. Stripe processes the debit (1�3 business days)</div>
-        <div>5. Funds arrive at <strong>Banking Circle DE96�</strong></div>
+        <div>4. Stripe processes the debit (1...3 business days)</div>
+        <div>5. Funds arrive at <strong>Banking Circle DE96...</strong></div>
         <div>6. Stripe fires webhook ? your server auto-credits</div>
         <div>7. <strong>VAULT:LOUIS-CALTEN:EUR</strong> balance increases</div>
         <div>8. Disburse from Vault Bank to any destination</div>
@@ -5634,7 +5634,7 @@ function sepaCollectionInfoPage() {
       <div class="table-wrap">
         <table>
           <thead><tr><th>Date</th><th>Sender</th><th>Amount</th><th>Reference</th><th>Status</th></tr></thead>
-          <tbody id="sepa-payments-tbody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody>
+          <tbody id="sepa-payments-tbody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody>
         </table>
       </div>
       <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="loadSepaPayments()">? Refresh</button>
@@ -5651,8 +5651,8 @@ function loadStripeConfig() {
       '<div><strong>Stripe:</strong> <span class="badge badge-' + (d.configured?'green':'red') + '">' + (d.configured?'CONFIGURED':'NOT CONFIGURED') + '</span></div>',
       '<div><strong>Webhook:</strong> <span class="badge badge-' + (d.webhookConfigured?'green':'red') + '">' + (d.webhookConfigured?'CONFIGURED':'MISSING') + '</span></div>',
       '<div><strong>Currency:</strong> ' + (d.currency||'EUR') + '</div>',
-      '<div><strong>Statement Descriptor:</strong> ' + (d.statementDescriptor||'�') + '</div>',
-      '<div><strong>Destination Account:</strong> <code>' + (d.destinationAccount||'�') + '</code></div>',
+      '<div><strong>Statement Descriptor:</strong> ' + (d.statementDescriptor||'...') + '</div>',
+      '<div><strong>Destination Account:</strong> <code>' + (d.destinationAccount||'...') + '</code></div>',
       '<div><strong>Collection URL:</strong> <a href="/stripe/sepa" target="_blank">/stripe/sepa</a></div>',
       '</div>'
     ].join('') : '<div style="color:var(--error);font-size:.8rem">Failed to load Stripe config</div>';
@@ -5672,8 +5672,8 @@ function loadSepaPayments() {
       var statusColor = p.status === 'succeeded' ? 'green' : p.status === 'processing' ? 'blue' : 'grey';
       return '<tr>'
         + '<td style="font-size:.72rem">' + new Date(p.created).toLocaleString() + '</td>'
-        + '<td style="font-size:.78rem">' + (p.senderName||'�') + '</td>'
-        + '<td><strong>�' + parseFloat(p.amount).toLocaleString('en-US',{minimumFractionDigits:2}) + '</strong></td>'
+        + '<td style="font-size:.78rem">' + (p.senderName||'...') + '</td>'
+        + '<td><strong>...' + parseFloat(p.amount).toLocaleString('en-US',{minimumFractionDigits:2}) + '</strong></td>'
         + '<td style="font-size:.72rem"><code>' + (p.reference||p.id) + '</code></td>'
         + '<td><span class="badge badge-' + statusColor + '">' + p.status + '</span></td>'
         + '</tr>';
@@ -5696,7 +5696,7 @@ function vaultServerPage() {
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Vault Server</div>
   <h1>?? Vault Server</h1>
-  <p>Your private secure receiving server. Connect any bank account to the vault � when funds arrive, the vault server auto-credits your ledger. From here you send payouts to multiple banks, private servers, or wallets.</p>
+  <p>Your private secure receiving server. Connect any bank account to the vault ... when funds arrive, the vault server auto-credits your ledger. From here you send payouts to multiple banks, private servers, or wallets.</p>
 </div>
 
 <!-- Server Identity Card -->
@@ -5704,16 +5704,16 @@ function vaultServerPage() {
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
     <div>
       <div style="font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">Vault Server Node</div>
-      <div style="font-size:1.3rem;font-weight:700;color:var(--accent);font-family:monospace;margin:4px 0" id="vsn-node-id">Loading�</div>
-      <div style="font-size:.78rem;color:var(--muted)" id="vsn-description">�</div>
+      <div style="font-size:1.3rem;font-weight:700;color:var(--accent);font-family:monospace;margin:4px 0" id="vsn-node-id">Loading...</div>
+      <div style="font-size:.78rem;color:var(--muted)" id="vsn-description">...</div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,auto);gap:12px 24px;font-size:.78rem">
-      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">Terminal</div><code id="vsn-tid" style="color:var(--accent)">�</code></div>
-      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">MSN</div><code id="vsn-msn" style="color:var(--accent)">�</code></div>
-      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">Version</div><code id="vsn-version" style="color:var(--accent)">�</code></div>
-      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">Receive Endpoint</div><code id="vsn-endpoint" style="color:var(--success)">�</code></div>
-      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">API Key Header</div><code id="vsn-key-header" style="color:var(--success)">�</code></div>
-      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">Server IPs</div><code id="vsn-ips" style="color:var(--success)">�</code></div>
+      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">Terminal</div><code id="vsn-tid" style="color:var(--accent)">...</code></div>
+      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">MSN</div><code id="vsn-msn" style="color:var(--accent)">...</code></div>
+      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">Version</div><code id="vsn-version" style="color:var(--accent)">...</code></div>
+      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">Receive Endpoint</div><code id="vsn-endpoint" style="color:var(--success)">...</code></div>
+      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">API Key Header</div><code id="vsn-key-header" style="color:var(--success)">...</code></div>
+      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase">Server IPs</div><code id="vsn-ips" style="color:var(--success)">...</code></div>
     </div>
   </div>
 </div>
@@ -5736,7 +5736,7 @@ function vaultServerPage() {
 
     <div class="form-group">
       <label>Connector Label *</label>
-      <input id="vsn-c-label" placeholder="e.g. Louis Calten USA � JPMorgan Chase USD">
+      <input id="vsn-c-label" placeholder="e.g. Louis Calten USA ... JPMorgan Chase USD">
     </div>
 
     <div class="form-row">
@@ -5802,14 +5802,14 @@ function vaultServerPage() {
     </div>
 
     <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px">
-      <div class="card-sub" style="margin-bottom:10px">Bank API (optional � for balance polling and auto-credit)</div>
+      <div class="card-sub" style="margin-bottom:10px">Bank API (optional ... for balance polling and auto-credit)</div>
       <div class="form-group">
         <label>Bank API Endpoint URL</label>
         <input id="vsn-c-api-url" class="input-mono" placeholder="https://api.yourbank.com/v1/accounts/balance">
       </div>
       <div class="form-group">
         <label>Bank API Key</label>
-        <input id="vsn-c-api-key" type="password" placeholder="Encrypted before storage � never shown again">
+        <input id="vsn-c-api-key" type="password" placeholder="Encrypted before storage ... never shown again">
       </div>
       <div class="form-group">
         <label>Poll Interval (seconds)</label>
@@ -5826,7 +5826,7 @@ function vaultServerPage() {
   <!-- Active Connectors List -->
   <div class="card">
     <div class="card-title" style="margin-bottom:12px">Active Bank Connectors</div>
-    <div id="vsn-connectors-list"><div style="color:var(--muted);font-size:.8rem;text-align:center;padding:20px">Loading�</div></div>
+    <div id="vsn-connectors-list"><div style="color:var(--muted);font-size:.8rem;text-align:center;padding:20px">Loading...</div></div>
     <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="vsnLoadConnectors()">? Refresh</button>
   </div>
 
@@ -5936,17 +5936,17 @@ function vaultServerPage() {
     <div class="card" style="margin-bottom:12px">
       <div class="card-title" style="margin-bottom:8px">Payout Destinations</div>
       <div style="font-size:.78rem;line-height:2.2">
-        <div>?? <strong>Bank Account</strong> � wire to any bank worldwide</div>
-        <div>?? <strong>Vault Account</strong> � move between Louis Calten accounts</div>
-        <div>? <strong>S2S Server</strong> � push to another private server</div>
-        <div>? <strong>Terminal</strong> � credit platform terminal EP022162</div>
-        <div>? <strong>Wallet</strong> � credit any merchant wallet</div>
+        <div>?? <strong>Bank Account</strong> ... wire to any bank worldwide</div>
+        <div>?? <strong>Vault Account</strong> ... move between Louis Calten accounts</div>
+        <div>? <strong>S2S Server</strong> ... push to another private server</div>
+        <div>? <strong>Terminal</strong> ... credit platform terminal EP022162</div>
+        <div>? <strong>Wallet</strong> ... credit any merchant wallet</div>
       </div>
     </div>
     <div class="card">
       <div class="card-title" style="margin-bottom:8px">Quick Presets</div>
       <button class="btn btn-ghost btn-sm" style="width:100%;text-align:left;margin-bottom:6px" onclick="vsnApplyPayoutPreset('icici')">
-        ?? ICICI � M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES
+        ?? ICICI ... M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES
       </button>
       <button class="btn btn-ghost btn-sm" style="width:100%;text-align:left;margin-bottom:6px" onclick="vsnApplyPayoutPreset('terminal')">
         ? Platform Terminal EP022162
@@ -5971,7 +5971,7 @@ function vaultServerPage() {
     <div>
       <div style="font-size:.78rem;font-weight:700;margin-bottom:8px;color:var(--text)">Required Headers</div>
       <div style="font-size:.75rem;line-height:2;font-family:monospace;padding:12px;background:#060d1a;border-radius:7px;border:1px solid var(--border)">
-        <div><span style="color:var(--muted)">x-vault-api-key:</span> <span style="color:var(--accent)">vsk_live_�</span></div>
+        <div><span style="color:var(--muted)">x-vault-api-key:</span> <span style="color:var(--accent)">vsk_live_...</span></div>
         <div><span style="color:var(--muted)">x-vault-timestamp:</span> <span style="color:var(--success)">1735000000000</span></div>
         <div><span style="color:var(--muted)">x-vault-event-id:</span> <span style="color:var(--success)">BANK-TX-001</span></div>
         <div><span style="color:var(--muted)">x-vault-signature:</span> <span style="color:#fbbf24">HMAC-SHA256(key, ts+body)</span></div>
@@ -6007,7 +6007,7 @@ function vaultServerPage() {
   </div>
 
   <div style="padding:12px 14px;background:#fef9c3;border:1px solid #fde047;border-radius:8px;font-size:.78rem;color:#713f12">
-    <strong>Idempotency:</strong> The vault server uses <code>eventId</code> to deduplicate � sending the same eventId twice returns the original result without double-crediting. Use a unique eventId per transaction (bank reference or trace number works).
+    <strong>Idempotency:</strong> The vault server uses <code>eventId</code> to deduplicate ... sending the same eventId twice returns the original result without double-crediting. Use a unique eventId per transaction (bank reference or trace number works).
   </div>
 </div>
 </div>
@@ -6019,7 +6019,7 @@ function vaultServerPage() {
   <div class="table-wrap">
     <table>
       <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Currency</th><th>Reference</th><th>Sender / Destination</th><th>Status</th></tr></thead>
-      <tbody id="vsn-hist-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody>
+      <tbody id="vsn-hist-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody>
     </table>
   </div>
   <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="vsnLoadHistory()">? Refresh</button>
@@ -6045,14 +6045,14 @@ function vsnLoadIdentity() {
   api('GET', '/admin/vault/identity').then(function(r) {
     if (!r.ok) return;
     var d = r.data.data || r.data;
-    document.getElementById('vsn-node-id').textContent      = d.nodeId || '�';
-    document.getElementById('vsn-description').textContent  = d.description || '�';
-    document.getElementById('vsn-tid').textContent          = d.terminalId || '�';
-    document.getElementById('vsn-msn').textContent          = d.msn || '�';
-    document.getElementById('vsn-version').textContent      = d.version || '�';
-    document.getElementById('vsn-endpoint').textContent     = d.receiveEndpoint || '�';
-    document.getElementById('vsn-key-header').textContent   = d.apiKeyHeader || '�';
-    document.getElementById('vsn-ips').textContent          = (d.serverIps||[]).join(', ') || '�';
+    document.getElementById('vsn-node-id').textContent      = d.nodeId || '...';
+    document.getElementById('vsn-description').textContent  = d.description || '...';
+    document.getElementById('vsn-tid').textContent          = d.terminalId || '...';
+    document.getElementById('vsn-msn').textContent          = d.msn || '...';
+    document.getElementById('vsn-version').textContent      = d.version || '...';
+    document.getElementById('vsn-endpoint').textContent     = d.receiveEndpoint || '...';
+    document.getElementById('vsn-key-header').textContent   = d.apiKeyHeader || '...';
+    document.getElementById('vsn-ips').textContent          = (d.serverIps||[]).join(', ') || '...';
     var base = window.location.protocol + '//' + window.location.host;
     document.getElementById('vsn-spec-url').textContent = base + (d.receiveEndpoint || '/vault/receive');
   });
@@ -6095,7 +6095,7 @@ function vsnLoadConnectors() {
     var connectors = r.data.data || r.data || [];
     if (!Array.isArray(connectors) || !connectors.length) {
       document.getElementById('vsn-connectors-list').innerHTML =
-        '<div style="color:var(--muted);font-size:.8rem;text-align:center;padding:20px">No connectors yet � add your first bank connector above.</div>';
+        '<div style="color:var(--muted);font-size:.8rem;text-align:center;padding:20px">No connectors yet ... add your first bank connector above.</div>';
       return;
     }
     var html = connectors.map(function(c) {
@@ -6105,10 +6105,10 @@ function vsnLoadConnectors() {
         + '<span class="badge badge-' + (c.status==='ACTIVE'?'green':'grey') + '">' + c.status + '</span>'
         + '</div>'
         + '<div style="font-size:.75rem;line-height:2;color:var(--muted)">'
-        + '<span>' + c.bankName + ' � ' + c.accountNumber + ' � ' + c.currency + '</span><br>'
+        + '<span>' + c.bankName + ' ... ' + c.accountNumber + ' ... ' + c.currency + '</span><br>'
         + '<span>Vault: <code>' + c.vaultAccountCode + '</code></span><br>'
         + (c.bankApiEndpoint ? '<span>API: <code>' + c.bankApiEndpoint + '</code></span><br>' : '')
-        + (c.apiKeyId ? '<span>Key ID: <code>' + c.apiKeyId + '</code></span><br>' : '<span style="color:#fbbf24">? No API key � generate one</span><br>')
+        + (c.apiKeyId ? '<span>Key ID: <code>' + c.apiKeyId + '</code></span><br>' : '<span style="color:#fbbf24">? No API key ... generate one</span><br>')
         + '</div>'
         + '<div style="display:flex;gap:7px;margin-top:10px">'
         + '<button class="btn btn-primary btn-sm" onclick="vsnGenerateKey(\'' + c.id + '\',\'' + c.label + '\')">?? Generate Key</button>'
@@ -6129,9 +6129,9 @@ function vsnGenerateKey(connectorId, label) {
       var msg = 'API Key generated for ' + label + '\\n\\n'
         + 'Key ID: ' + d.keyId + '\\n'
         + 'API Key: ' + d.apiKey + '\\n\\n'
-        + 'SAVE THIS NOW � it will not be shown again.';
+        + 'SAVE THIS NOW ... it will not be shown again.';
       alert(msg);
-      toast('API key generated � save it now', 'ok');
+      toast('API key generated ... save it now', 'ok');
       vsnLoadConnectors();
     } else toast('Failed: ' + (r.data.error && r.data.error.message || 'error'), 'err');
   });
@@ -6139,7 +6139,7 @@ function vsnGenerateKey(connectorId, label) {
 
 // -- Poll bank balance ----------------------------
 function vsnPollBalance(connectorId) {
-  toast('Polling bank balance�', 'info');
+  toast('Polling bank balance...', 'info');
   api('POST', '/admin/vault/connectors/' + connectorId + '/poll-balance').then(function(r) {
     var d = r.data.data || r.data;
     if (r.ok) {
@@ -6234,7 +6234,7 @@ function vsnPayout() {
   }).then(function(r) {
     showResult('vsn-p-result', r.data, r.ok);
     if (r.ok) {
-      toast('Vault payout posted � ' + currency + ' ' + parseFloat(amount).toLocaleString(), 'ok');
+      toast('Vault payout posted ... ' + currency + ' ' + parseFloat(amount).toLocaleString(), 'ok');
       vsnLoadHistory();
     } else toast('Failed: ' + (r.data.error && r.data.error.message || 'check fields'), 'err');
   });
@@ -6255,9 +6255,9 @@ function vsnLoadHistory() {
         + '<td style="font-size:.72rem">' + new Date(e.createdAt).toLocaleString() + '</td>'
         + '<td>' + typeLabel + '</td>'
         + '<td><strong>' + amt.toLocaleString('en-US',{minimumFractionDigits:2}) + '</strong></td>'
-        + '<td>' + (meta.currency || '�') + '</td>'
+        + '<td>' + (meta.currency || '...') + '</td>'
         + '<td style="font-size:.72rem"><code>' + e.reference + '</code></td>'
-        + '<td style="font-size:.72rem">' + (meta.senderName || meta.beneficiaryName || meta.destinationCode || '�') + '</td>'
+        + '<td style="font-size:.72rem">' + (meta.senderName || meta.beneficiaryName || meta.destinationCode || '...') + '</td>'
         + '<td><span class="badge badge-' + (e.status==='POSTED'?'green':'blue') + '">' + e.status + '</span></td>'
         + '</tr>';
     }).join('');
@@ -6282,29 +6282,29 @@ function vaultBankPage() {
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Vault Bank</div>
   <h1>?? Vault Bank</h1>
-  <p>Your private server vault � a secured ledger of all real bank accounts across currencies. Funds arriving at any vault account are credited to the platform server. From here you disburse to multiple destinations.</p>
+  <p>Your private server vault ... a secured ledger of all real bank accounts across currencies. Funds arriving at any vault account are credited to the platform server. From here you disburse to multiple destinations.</p>
 </div>
 
 <!-- Total vault balance row -->
 <div class="stat-row" style="margin-bottom:20px">
   <div class="stat" style="border-color:var(--accent-border);background:var(--accent-bg)">
-    <div class="stat-val" id="vb-total-usd" style="color:var(--accent)">�</div>
+    <div class="stat-val" id="vb-total-usd" style="color:var(--accent)">...</div>
     <div class="stat-lbl">Total Vault (USD)</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="vb-total-eur" style="color:#7c3aed">�</div>
+    <div class="stat-val" id="vb-total-eur" style="color:#7c3aed">...</div>
     <div class="stat-lbl">Total Vault (EUR)</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="vb-total-gbp" style="color:#0891b2">�</div>
+    <div class="stat-val" id="vb-total-gbp" style="color:#0891b2">...</div>
     <div class="stat-lbl">Total Vault (GBP)</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="vb-total-sgd" style="color:#059669">�</div>
+    <div class="stat-val" id="vb-total-sgd" style="color:#059669">...</div>
     <div class="stat-lbl">Total Vault (SGD)</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="vb-total-inr" style="color:#d97706">�</div>
+    <div class="stat-val" id="vb-total-inr" style="color:#d97706">...</div>
     <div class="stat-lbl">Total Vault (INR)</div>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
@@ -6324,15 +6324,15 @@ function vaultBankPage() {
 <div id="vb-accounts" class="tab-pane active" data-g="vb">
 <div style="margin-top:16px">
 
-  <!-- LOUIS CALTEN � USA (USD) -->
+  <!-- LOUIS CALTEN ... USA (USD) -->
   <div class="card" style="margin-bottom:12px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0">???? LOUIS CALTEN � USA (USD)</div>
-        <div class="card-sub" style="margin:2px 0 0">JPMorgan Chase Bank � Primary USD Vault</div>
+        <div class="card-title" style="margin:0">???? LOUIS CALTEN ... USA (USD)</div>
+        <div class="card-sub" style="margin:2px 0 0">JPMorgan Chase Bank ... Primary USD Vault</div>
       </div>
       <div style="text-align:right">
-        <div class="stat-val" id="vb-bal-usa" style="font-size:1.4rem;color:var(--accent)">�</div>
+        <div class="stat-val" id="vb-bal-usa" style="font-size:1.4rem;color:var(--accent)">...</div>
         <div style="font-size:.7rem;color:var(--muted)">VAULT:LOUIS-CALTEN:USD</div>
       </div>
     </div>
@@ -6351,15 +6351,15 @@ function vaultBankPage() {
     </div>
   </div>
 
-  <!-- LOUIS CALTEN � UK (GBP) -->
+  <!-- LOUIS CALTEN ... UK (GBP) -->
   <div class="card" style="margin-bottom:12px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0">???? LOUIS CALTEN � UK (GBP)</div>
-        <div class="card-sub" style="margin:2px 0 0">Barclays / NatWest � GBP Vault</div>
+        <div class="card-title" style="margin:0">???? LOUIS CALTEN ... UK (GBP)</div>
+        <div class="card-sub" style="margin:2px 0 0">Barclays / NatWest ... GBP Vault</div>
       </div>
       <div style="text-align:right">
-        <div class="stat-val" id="vb-bal-uk" style="font-size:1.4rem;color:#0891b2">�</div>
+        <div class="stat-val" id="vb-bal-uk" style="font-size:1.4rem;color:#0891b2">...</div>
         <div style="font-size:.7rem;color:var(--muted)">VAULT:LOUIS-CALTEN:GBP</div>
       </div>
     </div>
@@ -6378,15 +6378,15 @@ function vaultBankPage() {
     </div>
   </div>
 
-  <!-- LOUIS CALTEN � GERMANY (EUR) -->
+  <!-- LOUIS CALTEN ... GERMANY (EUR) -->
   <div class="card" style="margin-bottom:12px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0">???? LOUIS CALTEN � GERMANY (EUR)</div>
-        <div class="card-sub" style="margin:2px 0 0">Deutsche Bank / Commerzbank � EUR Vault</div>
+        <div class="card-title" style="margin:0">???? LOUIS CALTEN ... GERMANY (EUR)</div>
+        <div class="card-sub" style="margin:2px 0 0">Deutsche Bank / Commerzbank ... EUR Vault</div>
       </div>
       <div style="text-align:right">
-        <div class="stat-val" id="vb-bal-eur" style="font-size:1.4rem;color:#7c3aed">�</div>
+        <div class="stat-val" id="vb-bal-eur" style="font-size:1.4rem;color:#7c3aed">...</div>
         <div style="font-size:.7rem;color:var(--muted)">VAULT:LOUIS-CALTEN:EUR</div>
       </div>
     </div>
@@ -6405,15 +6405,15 @@ function vaultBankPage() {
     </div>
   </div>
 
-  <!-- LOUIS CALTEN � SINGAPORE (SGD) -->
+  <!-- LOUIS CALTEN ... SINGAPORE (SGD) -->
   <div class="card" style="margin-bottom:12px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0">???? LOUIS CALTEN � SINGAPORE (SGD)</div>
-        <div class="card-sub" style="margin:2px 0 0">DBS / OCBC � SGD Vault</div>
+        <div class="card-title" style="margin:0">???? LOUIS CALTEN ... SINGAPORE (SGD)</div>
+        <div class="card-sub" style="margin:2px 0 0">DBS / OCBC ... SGD Vault</div>
       </div>
       <div style="text-align:right">
-        <div class="stat-val" id="vb-bal-sgd" style="font-size:1.4rem;color:#059669">�</div>
+        <div class="stat-val" id="vb-bal-sgd" style="font-size:1.4rem;color:#059669">...</div>
         <div style="font-size:.7rem;color:var(--muted)">VAULT:LOUIS-CALTEN:SGD</div>
       </div>
     </div>
@@ -6432,15 +6432,15 @@ function vaultBankPage() {
     </div>
   </div>
 
-  <!-- LOUIS CALTEN � INDIA (INR) -->
+  <!-- LOUIS CALTEN ... INDIA (INR) -->
   <div class="card" style="margin-bottom:12px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0">???? LOUIS CALTEN � INDIA (INR)</div>
-        <div class="card-sub" style="margin:2px 0 0">ICICI / HDFC � INR Vault</div>
+        <div class="card-title" style="margin:0">???? LOUIS CALTEN ... INDIA (INR)</div>
+        <div class="card-sub" style="margin:2px 0 0">ICICI / HDFC ... INR Vault</div>
       </div>
       <div style="text-align:right">
-        <div class="stat-val" id="vb-bal-inr" style="font-size:1.4rem;color:#d97706">�</div>
+        <div class="stat-val" id="vb-bal-inr" style="font-size:1.4rem;color:#d97706">...</div>
         <div style="font-size:.7rem;color:var(--muted)">VAULT:LOUIS-CALTEN:INR</div>
       </div>
     </div>
@@ -6463,11 +6463,11 @@ function vaultBankPage() {
   <div class="card" style="margin-bottom:12px;border-color:var(--accent-border);background:var(--accent-bg)">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0;color:var(--accent)">? PLATFORM TERMINAL � EP022162</div>
-        <div class="card-sub" style="margin:2px 0 0">M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES � Primary Receiving Terminal</div>
+        <div class="card-title" style="margin:0;color:var(--accent)">? PLATFORM TERMINAL ... EP022162</div>
+        <div class="card-sub" style="margin:2px 0 0">M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES ... Primary Receiving Terminal</div>
       </div>
       <div style="text-align:right">
-        <div class="stat-val" id="vb-bal-terminal" style="font-size:1.4rem;color:var(--accent)">�</div>
+        <div class="stat-val" id="vb-bal-terminal" style="font-size:1.4rem;color:var(--accent)">...</div>
         <div style="font-size:.7rem;color:var(--muted)">TERMINAL-EP022162-USD</div>
       </div>
     </div>
@@ -6489,18 +6489,18 @@ function vaultBankPage() {
   <div class="card" style="margin-bottom:12px;border-color:var(--accent-border);background:var(--accent-bg)">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0;color:var(--accent)">?? WISE VIRTUAL BANK � USD</div>
+        <div class="card-title" style="margin:0;color:var(--accent)">?? WISE VIRTUAL BANK ... USD</div>
         <div class="card-sub" style="margin:2px 0 0">Wise Virtual Account (Real-time Balance)</div>
       </div>
       <div style="text-align:right">
-        <div class="stat-val" id="vb-bal-wise" style="font-size:1.4rem;color:var(--accent)">�</div>
+        <div class="stat-val" id="vb-bal-wise" style="font-size:1.4rem;color:var(--accent)">...</div>
         <div style="font-size:.7rem;color:var(--muted)">SYSTEM-FUNDING-USD (Wise API)</div>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:.78rem">
       <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Currency</div><div style="margin-top:3px;font-weight:600">USD</div></div>
       <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Source</div><div style="margin-top:3px;font-weight:600">Wise API (Real-time)</div></div>
-      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Last Sync</div><div style="margin-top:3px" id="vb-wise-sync">�</div></div>
+      <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Last Sync</div><div style="margin-top:3px" id="vb-wise-sync">...</div></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
       <button class="btn btn-primary btn-sm" onclick="vbRefresh()">? Refresh Balance</button>
@@ -6521,11 +6521,11 @@ function vaultBankPage() {
       <div class="form-group">
         <label>Vault Account *</label>
         <select id="vb-c-account">
-          <option value="VAULT:LOUIS-CALTEN:USD">???? LOUIS CALTEN � USA (USD)</option>
-          <option value="VAULT:LOUIS-CALTEN:GBP">???? LOUIS CALTEN � UK (GBP)</option>
-          <option value="VAULT:LOUIS-CALTEN:EUR">???? LOUIS CALTEN � GERMANY (EUR)</option>
-          <option value="VAULT:LOUIS-CALTEN:SGD">???? LOUIS CALTEN � SINGAPORE (SGD)</option>
-          <option value="VAULT:LOUIS-CALTEN:INR">???? LOUIS CALTEN � INDIA (INR)</option>
+          <option value="VAULT:LOUIS-CALTEN:USD">???? LOUIS CALTEN ... USA (USD)</option>
+          <option value="VAULT:LOUIS-CALTEN:GBP">???? LOUIS CALTEN ... UK (GBP)</option>
+          <option value="VAULT:LOUIS-CALTEN:EUR">???? LOUIS CALTEN ... GERMANY (EUR)</option>
+          <option value="VAULT:LOUIS-CALTEN:SGD">???? LOUIS CALTEN ... SINGAPORE (SGD)</option>
+          <option value="VAULT:LOUIS-CALTEN:INR">???? LOUIS CALTEN ... INDIA (INR)</option>
           <option value="TERMINAL-EP022162-USD">? PLATFORM TERMINAL EP022162 (USD)</option>
         </select>
       </div>
@@ -6642,7 +6642,7 @@ function vaultBankPage() {
         <option value="VAULT:LOUIS-CALTEN:INR">???? LOUIS CALTEN INDIA (INR)</option>
         <option value="PLATFORM:RESERVE:USD">Platform Reserve (USD)</option>
         <option value="BANK:OUTGOING:USD">External Bank (USD)</option>
-        <option value="CUSTOM">Custom account code�</option>
+        <option value="CUSTOM">Custom account code...</option>
       </select>
     </div>
 
@@ -6682,9 +6682,9 @@ function vaultBankPage() {
   <div class="card">
     <div class="card-title" style="margin-bottom:8px">Movement Flow</div>
     <div style="font-size:.8rem;line-height:2.2">
-      <div>? <strong>Credit</strong> � funds arrive from external sender</div>
-      <div>? <strong>Move</strong> � funds move between vault accounts</div>
-      <div>? <strong>Disburse</strong> � funds leave to external destination</div>
+      <div>? <strong>Credit</strong> ... funds arrive from external sender</div>
+      <div>? <strong>Move</strong> ... funds move between vault accounts</div>
+      <div>? <strong>Disburse</strong> ... funds leave to external destination</div>
     </div>
     <div style="margin-top:14px;padding:12px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:8px;font-size:.78rem">
       <strong style="color:var(--accent)">Vault ledger codes:</strong>
@@ -6708,7 +6708,7 @@ function vaultBankPage() {
   <div class="table-wrap">
     <table>
       <thead><tr><th>Date</th><th>Type</th><th>Account</th><th>Amount</th><th>Reference</th><th>Sender / Note</th><th>Status</th></tr></thead>
-      <tbody id="vb-hist-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody>
+      <tbody id="vb-hist-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody>
     </table>
   </div>
   <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="vbLoadHistory()">? Refresh</button>
@@ -6762,11 +6762,11 @@ function vbRefresh() {
         document.getElementById('vb-bal-wise').textContent = 'USD ' + parseFloat(balance.amount).toLocaleString('en-US', { minimumFractionDigits: 2 });
       } else {
         console.warn('No balance data in response:', balance);
-        document.getElementById('vb-bal-wise').textContent = '�';
+        document.getElementById('vb-bal-wise').textContent = '...';
       }
     }).catch(function(err) {
       console.error('Wise balance fetch failed:', err);
-      document.getElementById('vb-bal-wise').textContent = '�';
+      document.getElementById('vb-bal-wise').textContent = '...';
     });
     
     // Update sync timestamp
@@ -6838,7 +6838,7 @@ function vbCredit() {
     { source: fundingCode, transferType: type, senderName: sender,
       senderBank: senderBank, valueDate: date, authorizedBy: auth,
       notes: notes, creditedAt: new Date().toISOString() },
-    type + ' vault credit from ' + sender + ' � ' + ref,
+    type + ' vault credit from ' + sender + ' ... ' + ref,
     fundingCode
   ).then(function(r) {
     showResult('vb-c-result', r.data, r.ok);
@@ -6872,7 +6872,7 @@ function vbMove() {
 
   postLedgerEntry(ref, 'VAULT_MOVE', amount, currency, dest,
     { vaultMoveFrom: from, notes: notes, movedAt: new Date().toISOString() },
-    'Vault move: ' + from + ' ? ' + dest + ' � ' + ref,
+    'Vault move: ' + from + ' ? ' + dest + ' ... ' + ref,
     from
   ).then(function(r) {
     showResult('vb-m-result', r.data, r.ok);
@@ -6902,10 +6902,10 @@ function vbLoadHistory() {
       return '<tr>'
         + '<td style="font-size:.72rem">' + new Date(e.createdAt).toLocaleString() + '</td>'
         + '<td>' + typeLabel + '</td>'
-        + '<td><code style="font-size:.7rem">' + (creditLine && creditLine.account && creditLine.account.code || '�') + '</code></td>'
-        + '<td><strong>' + (creditLine ? parseFloat(creditLine.credit).toLocaleString('en-US',{minimumFractionDigits:2}) : '�') + '</strong></td>'
+        + '<td><code style="font-size:.7rem">' + (creditLine && creditLine.account && creditLine.account.code || '...') + '</code></td>'
+        + '<td><strong>' + (creditLine ? parseFloat(creditLine.credit).toLocaleString('en-US',{minimumFractionDigits:2}) : '...') + '</strong></td>'
         + '<td style="font-size:.72rem"><code>' + e.reference + '</code></td>'
-        + '<td style="font-size:.72rem">' + (meta.senderName || meta.notes || '�') + '</td>'
+        + '<td style="font-size:.72rem">' + (meta.senderName || meta.notes || '...') + '</td>'
         + '<td><span class="badge badge-' + (e.status==='POSTED'?'green':'blue') + '">' + e.status + '</span></td>'
         + '</tr>';
     }).join('');
@@ -6933,21 +6933,21 @@ function disbursePage() {
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Disburse Funds</div>
   <h1>Disburse Funds</h1>
-  <p>Move funds collected on the platform terminal to any destination � your bank account, merchant wallets, or other terminals. Every disbursement posts an immutable double-entry ledger record.</p>
+  <p>Move funds collected on the platform terminal to any destination ... your bank account, merchant wallets, or other terminals. Every disbursement posts an immutable double-entry ledger record.</p>
 </div>
 
 <!-- Terminal balance -->
 <div class="stat-row" style="margin-bottom:20px">
   <div class="stat" style="border-color:var(--accent-border);background:var(--accent-bg)">
-    <div class="stat-val" id="dsb-bal-terminal" style="color:var(--accent)">�</div>
+    <div class="stat-val" id="dsb-bal-terminal" style="color:var(--accent)">...</div>
     <div class="stat-lbl">EP022162 Available (USD)</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="dsb-bal-reserve" style="color:var(--success)">�</div>
+    <div class="stat-val" id="dsb-bal-reserve" style="color:var(--success)">...</div>
     <div class="stat-lbl">Platform Reserve (USD)</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="dsb-total-disbursed" style="color:#7c3aed">�</div>
+    <div class="stat-val" id="dsb-total-disbursed" style="color:#7c3aed">...</div>
     <div class="stat-lbl">Total Disbursed (USD)</div>
   </div>
   <div style="display:flex;align-items:center">
@@ -6974,8 +6974,8 @@ function disbursePage() {
       <div class="form-group">
         <label>Source Account *</label>
         <select id="dsb-b-source">
-          <option value="MERCHANT-MERCHANT-001-USD">MERCHANT-MERCHANT-001-USD � Merchant Account</option>
-          <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD � Main Reserve</option>
+          <option value="MERCHANT-MERCHANT-001-USD">MERCHANT-MERCHANT-001-USD ... Merchant Account</option>
+          <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD ... Main Reserve</option>
         </select>
       </div>
       <div class="form-group">
@@ -6998,8 +6998,8 @@ function disbursePage() {
       <div class="form-group">
         <label>Destination Bank</label>
         <select id="dsb-b-dest-preset" onchange="dsbApplyBankPreset(this.value)">
-          <option value="">� select preset or fill manually �</option>
-          <option value="icici">ICICI � M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</option>
+          <option value="">... select preset or fill manually ...</option>
+          <option value="icici">ICICI ... M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</option>
           <option value="custom">Custom bank account</option>
         </select>
       </div>
@@ -7040,7 +7040,7 @@ function disbursePage() {
 
     <div class="form-group">
       <label>Reference / Purpose *</label>
-      <input id="dsb-b-ref" placeholder="e.g. Settlement to ICICI � Nov 2026">
+      <input id="dsb-b-ref" placeholder="e.g. Settlement to ICICI ... Nov 2026">
     </div>
 
     <div class="form-group">
@@ -7073,7 +7073,7 @@ function disbursePage() {
     <div class="card" style="margin-bottom:12px">
       <div class="card-title" style="margin-bottom:8px">Quick Destinations</div>
       <button class="btn btn-ghost btn-sm" style="width:100%;text-align:left;margin-bottom:6px" onclick="dsbApplyBankPreset('icici')">
-        ?? ICICI � M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES (029905003783)
+        ?? ICICI ... M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES (029905003783)
       </button>
     </div>
 
@@ -7115,8 +7115,8 @@ function disbursePage() {
       <div class="form-group">
         <label>Source Account *</label>
         <select id="dsb-w-source">
-          <option value="MERCHANT-MERCHANT-001-USD">MERCHANT-MERCHANT-001-USD � Merchant Account</option>
-          <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD � Main Reserve</option>
+          <option value="MERCHANT-MERCHANT-001-USD">MERCHANT-MERCHANT-001-USD ... Merchant Account</option>
+          <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD ... Main Reserve</option>
         </select>
       </div>
       <div class="form-group">
@@ -7143,7 +7143,7 @@ function disbursePage() {
       </div>
     </div>
 
-    <div class="form-group"><label>Notes</label><input id="dsb-w-notes" placeholder="Merchant credit, settlement advance�"></div>
+    <div class="form-group"><label>Notes</label><input id="dsb-w-notes" placeholder="Merchant credit, settlement advance..."></div>
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="dsbToWallet()">
       ? Disburse to Wallet
     </button>
@@ -7153,7 +7153,7 @@ function disbursePage() {
     <div class="card-title" style="margin-bottom:8px">Active Merchant Wallets</div>
     <div class="table-wrap">
       <table><thead><tr><th>Address</th><th>Balance</th><th>Currency</th><th></th></tr></thead>
-      <tbody id="dsb-wallets-tbody"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table>
+      <tbody id="dsb-wallets-tbody"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table>
     </div>
     <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="dsbLoadWallets()">? Refresh</button>
   </div>
@@ -7196,8 +7196,8 @@ function disbursePage() {
     <div class="form-group">
       <label>Source Account *</label>
       <select id="dsb-m-source">
-        <option value="MERCHANT-MERCHANT-001-USD">MERCHANT-MERCHANT-001-USD � Merchant Account</option>
-        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD � Main Reserve</option>
+        <option value="MERCHANT-MERCHANT-001-USD">MERCHANT-MERCHANT-001-USD ... Merchant Account</option>
+        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD ... Main Reserve</option>
       </select>
     </div>
     <div class="form-group">
@@ -7235,7 +7235,7 @@ function disbursePage() {
   <div class="table-wrap">
     <table>
       <thead><tr><th>Date</th><th>From</th><th>To</th><th>Amount</th><th>Reference</th><th>Status</th></tr></thead>
-      <tbody id="dsb-hist-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody>
+      <tbody id="dsb-hist-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody>
     </table>
   </div>
   <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="dsbLoadHistory()">? Refresh</button>
@@ -7275,9 +7275,9 @@ function dsbRefreshBalances() {
     var terminal = accounts.find(function(a) { return a.account_number === 'MERCHANT-MERCHANT-001-USD'; });
     var reserve  = accounts.find(function(a) { return a.account_number === 'PLATFORM:RESERVE:USD'; });
     document.getElementById('dsb-bal-terminal').textContent =
-      terminal ? 'USD ' + parseFloat(terminal.available_balance || terminal.balance).toLocaleString('en-US', {minimumFractionDigits:2}) : '�';
+      terminal ? 'USD ' + parseFloat(terminal.available_balance || terminal.balance).toLocaleString('en-US', {minimumFractionDigits:2}) : '...';
     document.getElementById('dsb-bal-reserve').textContent =
-      reserve  ? 'USD ' + parseFloat(reserve.available_balance  || reserve.balance).toLocaleString('en-US',  {minimumFractionDigits:2}) : '�';
+      reserve  ? 'USD ' + parseFloat(reserve.available_balance  || reserve.balance).toLocaleString('en-US',  {minimumFractionDigits:2}) : '...';
   }).catch(function(err) {
     console.error('dsbRefreshBalances error:', err);
     document.getElementById('dsb-bal-terminal').textContent = 'Error';
@@ -7293,7 +7293,7 @@ function dsbRefreshBalances() {
       'USD ' + total.toLocaleString('en-US', {minimumFractionDigits:2});
   }).catch(function(err) {
     console.error('dsbRefreshBalances total error:', err);
-    document.getElementById('dsb-total-disbursed').textContent = '�';
+    document.getElementById('dsb-total-disbursed').textContent = '...';
   });
 }
 
@@ -7324,7 +7324,7 @@ function dsbToBank() {
     { source: source, transferType: method, beneficiaryName: acctName,
       beneficiaryAccount: acctNum, swiftCode: swift, bankName: bankName,
       authorizedBy: auth, notes: notes, disbursedAt: new Date().toISOString() },
-    method + ' disbursement to ' + acctName + ' � ' + ref,
+    method + ' disbursement to ' + acctName + ' ... ' + ref,
     source
   ).then(function(r) {
     showResult('dsb-b-result', r.data, r.ok);
@@ -7351,7 +7351,7 @@ function dsbToWallet() {
 
   postLedgerEntry(ref, 'DISBURSE', amount, currency, wallet,
     { source: source, disbursedAt: new Date().toISOString(), notes: notes },
-    'Wallet disbursement to ' + wallet + ' � ' + ref,
+    'Wallet disbursement to ' + wallet + ' ... ' + ref,
     source
   ).then(function(r) {
     showResult('dsb-w-result', r.data, r.ok);
@@ -7479,9 +7479,9 @@ function dsbLoadHistory() {
       var creditLine = (e.lines||[]).find(function(l) { return parseFloat(l.credit) > 0; });
       return '<tr>'
         + '<td style="font-size:.72rem">' + new Date(e.createdAt).toLocaleString() + '</td>'
-        + '<td><code style="font-size:.7rem">' + (debitLine && debitLine.account && debitLine.account.code || '�') + '</code></td>'
-        + '<td><code style="font-size:.7rem">' + (creditLine && creditLine.account && creditLine.account.code || '�') + '</code></td>'
-        + '<td><strong>' + (debitLine ? parseFloat(debitLine.debit).toLocaleString('en-US',{minimumFractionDigits:2}) : '�') + '</strong></td>'
+        + '<td><code style="font-size:.7rem">' + (debitLine && debitLine.account && debitLine.account.code || '...') + '</code></td>'
+        + '<td><code style="font-size:.7rem">' + (creditLine && creditLine.account && creditLine.account.code || '...') + '</code></td>'
+        + '<td><strong>' + (debitLine ? parseFloat(debitLine.debit).toLocaleString('en-US',{minimumFractionDigits:2}) : '...') + '</strong></td>'
         + '<td style="font-size:.72rem"><code>' + e.reference + '</code></td>'
         + '<td><span class="badge badge-' + (e.status==='POSTED'?'green':'blue') + '">' + e.status + '</span></td>'
         + '</tr>';
@@ -7580,8 +7580,8 @@ function receiveFundsPage() {
       Direct host-to-host connection with a bank's ISO 8583 switch. Used for real-time interbank transfers and clearinghouse settlements.
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Source Bank Host</label><select id="rc-bs-host"><option value="">� select registered host �</option></select></div>
-      <div class="form-group"><label>MTI</label><select id="rc-bs-mti"><option value="0200">0200 � Financial Request</option><option value="0800">0800 � Network Management</option></select></div>
+      <div class="form-group"><label>Source Bank Host</label><select id="rc-bs-host"><option value="">... select registered host ...</option></select></div>
+      <div class="form-group"><label>MTI</label><select id="rc-bs-mti"><option value="0200">0200 ... Financial Request</option><option value="0800">0800 ... Network Management</option></select></div>
     </div>
     <div class="form-row">
       <div class="form-group"><label>Amount *</label><input id="rc-bs-amount" type="number" placeholder="50000.00" step="0.01"></div>
@@ -7594,12 +7594,12 @@ function receiveFundsPage() {
     <div class="form-group"><label>Reference / Bank Tx ID</label><input id="rc-bs-ref" placeholder="BANK-TX-2026-001"></div>
     <div class="form-group"><label>Destination Account</label>
       <select id="rc-bs-dest">
-        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD � Main Reserve</option>
-        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD � Incoming Pool</option>
-        <option value="PLATFORM:OPS:USD">PLATFORM:OPS:USD � Operations Float</option>
+        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD ... Main Reserve</option>
+        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD ... Incoming Pool</option>
+        <option value="PLATFORM:OPS:USD">PLATFORM:OPS:USD ... Operations Float</option>
       </select>
     </div>
-    <div class="form-group"><label>Notes</label><input id="rc-bs-notes" placeholder="Clearing house settlement, interbank transfer�"></div>
+    <div class="form-group"><label>Notes</label><input id="rc-bs-notes" placeholder="Clearing house settlement, interbank transfer..."></div>
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="receiveBankServer()">
       ${svgIcon("bank")} Receive from Bank Server
     </button>
@@ -7609,7 +7609,7 @@ function receiveFundsPage() {
     <div class="card-title">Registered ISO 8583 Hosts</div>
     <div class="card-sub" style="margin-bottom:12px">Hosts configured in the ISO 8583 gateway service.</div>
     <div class="table-wrap"><table><thead><tr><th>Host Name</th><th>Type</th><th>Status</th></tr></thead>
-    <tbody id="rc-bs-hosts-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table></div>
+    <tbody id="rc-bs-hosts-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div>
     <div style="margin-top:12px"><a href="/admin/svc/iso8583" class="btn btn-ghost btn-sm">? Manage ISO 8583 Hosts</a></div>
   </div>
 </div>
@@ -7622,9 +7622,9 @@ function receiveFundsPage() {
     <div class="card-title" style="margin-bottom:4px">Receive from Bank Account</div>
     <div class="card-sub" style="margin-bottom:16px">Record an incoming ACH, wire transfer, or SWIFT payment from an external bank account to your platform.</div>
 
-    <!-- Pending receipt notice � shown when fields are pre-filled -->
+    <!-- Pending receipt notice ... shown when fields are pre-filled -->
     <div id="rc-ba-pending-notice" style="margin-bottom:16px;padding:12px 14px;background:#fefce8;border:1px solid #fde047;border-radius:8px;font-size:.8rem;color:#713f12;display:none">
-      <strong>? Awaiting confirmation</strong> � These details are pre-filled and ready. Submit this form only after the funds appear on your ICICI bank statement (account 029905003783).
+      <strong>? Awaiting confirmation</strong> ... These details are pre-filled and ready. Submit this form only after the funds appear on your ICICI bank statement (account 029905003783).
     </div>
 
     <div class="form-row">
@@ -7677,14 +7677,14 @@ function receiveFundsPage() {
       <div class="form-group">
         <label>Sender Country</label>
         <select id="rc-ba-sender-country">
-          <option value="US">US � United States</option>
-          <option value="GB">GB � United Kingdom</option>
-          <option value="AE">AE � UAE</option>
-          <option value="EU">EU � Europe</option>
-          <option value="NG">NG � Nigeria</option>
-          <option value="KE">KE � Kenya</option>
-          <option value="IN">IN � India</option>
-          <option value="SG">SG � Singapore</option>
+          <option value="US">US ... United States</option>
+          <option value="GB">GB ... United Kingdom</option>
+          <option value="AE">AE ... UAE</option>
+          <option value="EU">EU ... Europe</option>
+          <option value="NG">NG ... Nigeria</option>
+          <option value="KE">KE ... Kenya</option>
+          <option value="IN">IN ... India</option>
+          <option value="SG">SG ... Singapore</option>
         </select>
       </div>
     </div>
@@ -7703,10 +7703,10 @@ function receiveFundsPage() {
     <div class="form-group">
       <label>Destination Account</label>
       <select id="rc-ba-dest">
-        <option value="TERMINAL-EP022162-USD">TERMINAL-EP022162-USD � Platform Terminal (EP022162)</option>
-        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD � Main Reserve</option>
-        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD � Incoming Pool</option>
-        <option value="MERCHANT:ESCROW:USD">MERCHANT:ESCROW:USD � Merchant Escrow</option>
+        <option value="TERMINAL-EP022162-USD">TERMINAL-EP022162-USD ... Platform Terminal (EP022162)</option>
+        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD ... Main Reserve</option>
+        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD ... Incoming Pool</option>
+        <option value="MERCHANT:ESCROW:USD">MERCHANT:ESCROW:USD ... Merchant Escrow</option>
       </select>
     </div>
 
@@ -7720,7 +7720,7 @@ function receiveFundsPage() {
       <input id="rc-ba-notes" placeholder="Additional context, ticket number, purpose">
     </div>
 
-    <!-- Confirm checkbox � must tick before submitting -->
+    <!-- Confirm checkbox ... must tick before submitting -->
     <div style="margin:14px 0;padding:12px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;display:flex;align-items:flex-start;gap:10px">
       <input type="checkbox" id="rc-ba-confirmed" style="margin-top:2px;flex-shrink:0">
       <label for="rc-ba-confirmed" style="font-size:.8rem;color:var(--success-dark,#166534);cursor:pointer;line-height:1.5">
@@ -7738,8 +7738,8 @@ function receiveFundsPage() {
     <!-- Pending receipts panel -->
     <div class="card" style="margin-bottom:12px">
       <div class="card-title" style="margin-bottom:4px">? Pending Receipts</div>
-      <div class="card-sub" style="margin-bottom:12px">Counterparties who have confirmed they are sending. Click to pre-fill the form � submit only after verifying on your bank statement.</div>
-      <div id="rc-ba-pending-list">Loading�</div>
+      <div class="card-sub" style="margin-bottom:12px">Counterparties who have confirmed they are sending. Click to pre-fill the form ... submit only after verifying on your bank statement.</div>
+      <div id="rc-ba-pending-list">Loading...</div>
     </div>
 
     <!-- Receiving bank details card -->
@@ -7772,10 +7772,10 @@ function receiveFundsPage() {
       <div style="margin-top:12px;padding:10px 12px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;font-size:.78rem">
         <strong style="color:var(--success)">Every receipt creates:</strong>
         <div style="margin-top:4px;line-height:1.8">
-          � Double-entry ledger record (immutable)<br>
-          � Credit on <code>TERMINAL-EP022162-USD</code><br>
-          � Audit log with sender + reference<br>
-          � Downloadable confirmation
+          ... Double-entry ledger record (immutable)<br>
+          ... Credit on <code>TERMINAL-EP022162-USD</code><br>
+          ... Audit log with sender + reference<br>
+          ... Downloadable confirmation
         </div>
       </div>
     </div>
@@ -7790,7 +7790,7 @@ function receiveFundsPage() {
   <div class="card">
     <div class="card-title" style="margin-bottom:16px">Receive from Private Wallet</div>
     <div class="alert alert-info" style="margin-bottom:16px">
-      Accept funds from an external wallet � crypto wallet, mobile money, or another platform account. Crypto receipts are credited to a dedicated per-coin crypto wallet (CRYPTO:&lt;coin&gt;); all other sources credit your platform reserve.
+      Accept funds from an external wallet ... crypto wallet, mobile money, or another platform account. Crypto receipts are credited to a dedicated per-coin crypto wallet (CRYPTO:&lt;coin&gt;); all other sources credit your platform reserve.
     </div>
     <div class="form-row">
       <div class="form-group"><label>Wallet Type</label><select id="rc-wl-type" onchange="toggleWlFields()">
@@ -7807,7 +7807,7 @@ function receiveFundsPage() {
         <div class="form-group"><label>Coin</label><select id="rc-wl-coin"><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BNB">BNB</option><option value="SOL">SOL</option></select></div>
         <div class="form-group"><label>Network</label><select id="rc-wl-network"><option value="mainnet">Mainnet</option><option value="TRC20">TRC-20</option><option value="ERC20">ERC-20</option><option value="BEP20">BEP-20</option></select></div>
       </div>
-      <div class="form-group"><label>Sender Wallet Address</label><input id="rc-wl-addr" class="input-mono" placeholder="0x� or bc1� or T�"></div>
+      <div class="form-group"><label>Sender Wallet Address</label><input id="rc-wl-addr" class="input-mono" placeholder="0x... or bc1... or T..."></div>
     </div>
     <div id="rc-wl-mobile-fields" style="display:none">
       <div class="form-row">
@@ -7819,15 +7819,15 @@ function receiveFundsPage() {
       <div class="form-group"><label>Source Account ID</label><input id="rc-wl-src-acct" class="input-mono" placeholder="WALLET:USER:louis-001"></div>
     </div>
     <div class="form-group"><label>Sender Name / ID</label><input id="rc-wl-sender" placeholder="Name or ID of sender"></div>
-    <div class="form-group"><label>Transaction Hash / Reference *</label><input id="rc-wl-txhash" placeholder="On-chain tx hash, M-Pesa ref, platform ref�"></div>
+    <div class="form-group"><label>Transaction Hash / Reference *</label><input id="rc-wl-txhash" placeholder="On-chain tx hash, M-Pesa ref, platform ref..."></div>
     <div class="form-group"><label>Destination Account</label>
       <select id="rc-wl-dest">
-        <option value="CRYPTO:AUTO">CRYPTO:&lt;coin&gt; � Crypto Wallet (per coin)</option>
-        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD � Main Reserve</option>
-        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD � Incoming Pool</option>
+        <option value="CRYPTO:AUTO">CRYPTO:&lt;coin&gt; ... Crypto Wallet (per coin)</option>
+        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD ... Main Reserve</option>
+        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD ... Incoming Pool</option>
       </select>
     </div>
-    <div class="form-group"><label>Notes</label><input id="rc-wl-notes" placeholder="Additional context�"></div>
+    <div class="form-group"><label>Notes</label><input id="rc-wl-notes" placeholder="Additional context..."></div>
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="receiveWallet()">
       ${svgIcon("wallet")} Receive Wallet Transfer
     </button>
@@ -7836,13 +7836,13 @@ function receiveFundsPage() {
   <div class="card">
     <div class="card-title">Supported Sources</div>
     <div style="font-size:.82rem;line-height:2.2">
-      <div>? <strong>Crypto</strong> � BTC, ETH, USDT, USDC, BNB, SOL</div>
-      <div>${svgIcon("send")} <strong>Mobile Money</strong> � M-Pesa, Airtel, MTN, Orange</div>
-      <div>${svgIcon("grid")} <strong>Platform</strong> � Other PrimeStack accounts</div>
-      <div>${svgIcon("wallet")} <strong>Cash</strong> � Physical cash deposits</div>
+      <div>? <strong>Crypto</strong> ... BTC, ETH, USDT, USDC, BNB, SOL</div>
+      <div>${svgIcon("send")} <strong>Mobile Money</strong> ... M-Pesa, Airtel, MTN, Orange</div>
+      <div>${svgIcon("grid")} <strong>Platform</strong> ... Other PrimeStack accounts</div>
+      <div>${svgIcon("wallet")} <strong>Cash</strong> ... Physical cash deposits</div>
     </div>
     <div style="margin-top:12px;padding:12px;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:8px;font-size:.78rem;color:#92400e">
-      <strong>?</strong> For crypto receipts, verify the on-chain transaction hash before crediting. The platform does NOT auto-confirm blockchain transactions � manual verification is required.
+      <strong>?</strong> For crypto receipts, verify the on-chain transaction hash before crediting. The platform does NOT auto-confirm blockchain transactions ... manual verification is required.
     </div>
   </div>
 </div>
@@ -7853,7 +7853,7 @@ function receiveFundsPage() {
 <div class="card">
   <div class="card-header"><div class="card-title">Received Funds History</div><button class="btn btn-ghost btn-sm" onclick="loadReceiveHistory()">${svgIcon("refresh")} Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>Time</th><th>Source</th><th>Type</th><th>Amount</th><th>From</th><th>Reference</th><th>Account</th></tr></thead>
-  <tbody id="rcv-hist-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody></table></div>
+  <tbody id="rcv-hist-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div>
 </div>
 </div>
 <script>
@@ -7893,16 +7893,16 @@ function receiveCard(){
     destinationAccount:'PLATFORM:RESERVE:'+currency,
     amount:amount,currency:currency,
     cardBin:bin||undefined,terminalId:tid||undefined,
-    description:'Card payment via '+network+' � '+ref
+    description:'Card payment via '+network+' ... '+ref
   }).then(function(r){
     var approved=r.ok&&(r.data.data&&r.data.data.approved||r.data.success);
     showResult('rc-card-result',r.data,approved);
     if(approved){
-      toast(network+' payment APPROVED ? Auth: '+(r.data.data.authCode||'�'),'ok');
+      toast(network+' payment APPROVED ? Auth: '+(r.data.data.authCode||'...'),'ok');
       // Also post a ledger entry
       postLedgerEntry(ref,'CARD_NETWORK',amount,currency,'PLATFORM:RESERVE:'+currency,
         {source:'card_network',network:network,cardBin:bin,terminalId:tid,txRef:r.data.data.txRef,cardholderName:document.getElementById('rc-card-name').value||undefined},
-        'Card payment received via '+network+' � '+ref
+        'Card payment received via '+network+' ... '+ref
       ).then(function(lr){
         if(lr.ok)toast('Ledger entry posted for '+ref,'ok');
       });
@@ -7920,7 +7920,7 @@ function loadBankHosts(){
     }).join('');
     document.getElementById('rc-bs-hosts-tbody').innerHTML=rows||'<tr><td colspan="3" style="text-align:center;color:var(--muted)">No hosts registered</td></tr>';
     var sel=document.getElementById('rc-bs-host');
-    sel.innerHTML='<option value="">� select host �</option>'+list.map(function(h){return '<option value="'+h.id+'">'+h.host_name+'</option>';}).join('');
+    sel.innerHTML='<option value="">... select host ...</option>'+list.map(function(h){return '<option value="'+h.id+'">'+h.host_name+'</option>';}).join('');
   });
 }
 
@@ -7937,7 +7937,7 @@ function receiveBankServer(){
   if(!bankName){toast('Source bank name is required','err');return;}
   postLedgerEntry(ref,'BANK_SERVER',amount,currency,dest,
     {source:'bank_server_iso8583',bankName:bankName,sourceAccount:acct,mti:mti,notes:notes,receivedAt:new Date().toISOString()},
-    'Bank server receipt from '+bankName+' � '+ref
+    'Bank server receipt from '+bankName+' ... '+ref
   ).then(function(r){
     showResult('rc-bs-result',r.data,r.ok);
     if(r.ok){
@@ -7982,7 +7982,7 @@ function prefillBankReceipt(opts){
   // Scroll into view
   var form = document.getElementById('rcv-bank-acct');
   if(form) form.scrollIntoView({ behavior:'smooth', block:'start' });
-  toast('Form pre-filled � verify funds on your bank statement before submitting','info');
+  toast('Form pre-filled ... verify funds on your bank statement before submitting','info');
 }
 
 function setVal(id, val){
@@ -7997,7 +7997,7 @@ function setVal(id, val){
 // Add entries here as counterparties confirm their intent to send.
 var PENDING_RECEIPTS = [
   {
-    label:         'kenia lopez � ACH $5,000 USD � BofA',
+    label:         'kenia lopez ... ACH $5,000 USD ... BofA',
     type:          'ACH',
     currency:      'USD',
     amount:        '5000.00',
@@ -8009,7 +8009,7 @@ var PENDING_RECEIPTS = [
     date:          '2026-11-27',
     dest:          'TERMINAL-EP022162-USD',
     auth:          'PRIMESTACK TECHNOLOGIES',
-    notes:         'For Health Department � awaiting bank confirmation',
+    notes:         'For Health Department ... awaiting bank confirmation',
   },
 ];
 
@@ -8045,7 +8045,7 @@ function receiveBankAccount(){
   if(!ref){toast('Bank reference is required','err');return;}
   postLedgerEntry(ref,'BANK_ACCOUNT',amount,currency,dest,
     {source:'bank_account',transferType:type,senderName:sender,senderBank:senderBank,senderAccount:senderAcct,senderCountry:senderCountry,valueDate:date,authorizedBy:auth,notes:notes,receivedAt:new Date().toISOString()},
-    type+' received from '+sender+(senderBank?' at '+senderBank:'')+' � '+ref
+    type+' received from '+sender+(senderBank?' at '+senderBank:'')+' ... '+ref
   ).then(function(r){
     showResult('rc-ba-result',r.data,r.ok);
     if(r.ok){
@@ -8072,21 +8072,21 @@ function receiveWallet(){
   if(!amount){toast('Amount is required','err');return;}
   if(!txHash){toast('Transaction hash / reference is required','err');return;}
   var meta={source:'wallet_'+type,txHash:txHash,senderName:sender||undefined,notes:notes,receivedAt:new Date().toISOString()};
-  var desc='Wallet receipt ('+type+') � '+txHash;
+  var desc='Wallet receipt ('+type+') ... '+txHash;
   if(type==='crypto'){
     meta.coin=document.getElementById('rc-wl-coin').value;
     meta.network=document.getElementById('rc-wl-network').value;
     meta.walletAddress=document.getElementById('rc-wl-addr').value.trim()||undefined;
-    desc='Crypto receipt '+meta.coin+' via '+meta.network+' � '+txHash;
+    desc='Crypto receipt '+meta.coin+' via '+meta.network+' ... '+txHash;
     // Credit the dedicated per-coin crypto wallet (e.g. CRYPTO:USDT), not the fiat reserve
     if(dest==='CRYPTO:AUTO'){ dest='CRYPTO:'+meta.coin; }
   } else if(type==='mobile_money'){
     meta.phone=document.getElementById('rc-wl-phone').value.trim()||undefined;
     meta.provider=document.getElementById('rc-wl-provider').value;
-    desc='Mobile money receipt via '+meta.provider+' � '+txHash;
+    desc='Mobile money receipt via '+meta.provider+' ... '+txHash;
   } else if(type==='platform'){
     meta.sourceAccount=document.getElementById('rc-wl-src-acct').value.trim()||undefined;
-    desc='Platform transfer from '+meta.sourceAccount+' � '+txHash;
+    desc='Platform transfer from '+meta.sourceAccount+' ... '+txHash;
   }
   postLedgerEntry(txHash,'WALLET',amount,currency,dest,meta,desc).then(function(r){
     showResult('rc-wl-result',r.data,r.ok);
@@ -8099,7 +8099,7 @@ function receiveWallet(){
 }
 
 function loadReceiveHistory(){
-  // Query ledger entries directly � covers SUPE, BANK_FEED, WISE_WEBHOOK,
+  // Query ledger entries directly ... covers SUPE, BANK_FEED, WISE_WEBHOOK,
   // VAULT_RECEIVE, STRIPE_SEPA, INBOUND, BANK_ACCOUNT, VAULT_CREDIT
   api('GET','/ledger/entries?pageSize=30').then(function(r){
     var allEntries = r.data.data || r.data || [];
@@ -8119,13 +8119,13 @@ function loadReceiveHistory(){
     var rows = receipts.map(function(e){
       var meta = e.metadata || {};
       var creditLine = (e.lines||[]).find(function(l){ return parseFloat(l.credit||0) > 0; });
-      var amt = creditLine ? parseFloat(creditLine.credit).toLocaleString('en-US',{minimumFractionDigits:2}) : '�';
-      var acct = creditLine && creditLine.account ? creditLine.account.code : (meta.destination || '�');
-      var sender = meta.senderName || meta.sender || meta.debtorName || meta.senderBank || '�';
-      var ref = e.reference || '�';
+      var amt = creditLine ? parseFloat(creditLine.credit).toLocaleString('en-US',{minimumFractionDigits:2}) : '...';
+      var acct = creditLine && creditLine.account ? creditLine.account.code : (meta.destination || '...');
+      var sender = meta.senderName || meta.sender || meta.debtorName || meta.senderBank || '...';
+      var ref = e.reference || '...';
       var currency = meta.currency || (creditLine && creditLine.currency) || 'USD';
       var date = new Date(e.createdAt || Date.now()).toLocaleString();
-      var source = e.source || '�';
+      var source = e.source || '...';
       var statusColor = e.status === 'POSTED' ? 'green' : 'blue';
       return '<tr>'
         + '<td style="font-size:.72rem">'+date+'</td>'
@@ -8150,11 +8150,11 @@ function loadReceiveHistory(){
       var rows = receipts.map(function(e){
         var d = typeof e.after==='string' ? JSON.parse(e.after||'{}') : e.after||{};
         return '<tr><td style="font-size:.72rem">'+new Date(e.createdAt||Date.now()).toLocaleString()+'</td>'
-          +'<td><span class="badge badge-blue">'+(e.action||'�')+'</span></td>'
-          +'<td>�</td>'
+          +'<td><span class="badge badge-blue">'+(e.action||'...')+'</span></td>'
+          +'<td>...</td>'
           +'<td><strong>'+(d.currency||'USD')+' '+parseFloat(d.amount||0).toLocaleString('en-US',{minimumFractionDigits:2})+'</strong></td>'
-          +'<td style="font-size:.72rem">'+(d.senderName||'�')+'</td>'
-          +'<td><code style="font-size:.68rem">'+(d.journalEntryRef||e.entityId||'�').slice(0,32)+'</code></td>'
+          +'<td style="font-size:.72rem">'+(d.senderName||'...')+'</td>'
+          +'<td><code style="font-size:.68rem">'+(d.journalEntryRef||e.entityId||'...').slice(0,32)+'</code></td>'
           +'<td><span class="badge badge-green">POSTED</span></td></tr>';
       }).join('');
       document.getElementById('rcv-hist-tbody').innerHTML = rows ||
@@ -8177,8 +8177,8 @@ function adminTransfer() {
   return page('Transfer Service', '/admin/svc/transfer', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Transfer</div>
-  <h1>Transfer Service <span id="xfr-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>Transfer processing � port 9014.</p>
+  <h1>Transfer Service <span id="xfr-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>Transfer processing ... port 9014.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="xfrsvc" data-t="xfr-send">Send</div>
@@ -8228,8 +8228,8 @@ function adminRisk() {
   return page('Risk Service', '/admin/svc/risk', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Risk</div>
-  <h1>Risk Service <span id="rsk-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>Fraud detection, AML, and risk scoring � port 9015.</p>
+  <h1>Risk Service <span id="rsk-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>Fraud detection, AML, and risk scoring ... port 9015.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="rsksvc" data-t="rsk-eval">Evaluate</div>
@@ -8292,8 +8292,8 @@ function adminAudit() {
   return page('Audit Service', '/admin/svc/audit', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Audit</div>
-  <h1>Audit Service <span id="aud-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>System events and security alerts � port 9016.</p>
+  <h1>Audit Service <span id="aud-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>System events and security alerts ... port 9016.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="audsvc" data-t="aud-events">Events</div>
@@ -8330,8 +8330,8 @@ function adminSettlement() {
   return page('Settlement Service', '/admin/svc/settlement', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Settlement</div>
-  <h1>Settlement Service <span id="stl-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>Batch settlement, reconciliation, and treasury � port 9017.</p>
+  <h1>Settlement Service <span id="stl-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>Batch settlement, reconciliation, and treasury ... port 9017.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="stlsvc" data-t="stl-eod">EOD &amp; Net</div>
@@ -8383,8 +8383,8 @@ function adminNotification() {
   return page('Notification Service', '/admin/svc/notification', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Notification</div>
-  <h1>Notification Service <span id="notif-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>Send notifications, manage webhooks � port 9018.</p>
+  <h1>Notification Service <span id="notif-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>Send notifications, manage webhooks ... port 9018.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="notifsvc" data-t="notif-send">Send</div>
@@ -8403,7 +8403,7 @@ function adminNotification() {
     <div class="card"><div class="card-title" style="margin-bottom:16px">Register Webhook</div>
     <div class="form-group"><label>URL</label><input id="wh-url" class="input-mono" placeholder="https://your.endpoint.com/hook"></div>
     <div class="form-group"><label>Events</label><input id="wh-events" placeholder="payment.success,payment.failed"></div>
-    <div class="form-group"><label>Secret</label><input id="wh-secret" type="password" placeholder="��������"></div>
+    <div class="form-group"><label>Secret</label><input id="wh-secret" type="password" placeholder="........................"></div>
     <button class="btn btn-primary" onclick="regWebhook()">Register</button><div id="wh-result" class="result"></div></div>
     <div class="card"><div class="card-header"><div class="card-title">Webhooks</div><button class="btn btn-ghost btn-sm" onclick="loadWebhooks()">?</button></div>
     <div id="wh-list-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
@@ -8429,8 +8429,8 @@ function adminSecurity() {
   return page('Security Service', '/admin/svc/security', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Security</div>
-  <h1>Security Service <span id="sec-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>HMAC keys, API keys, users, roles, and certificates � port 9020.</p>
+  <h1>Security Service <span id="sec-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>HMAC keys, API keys, users, roles, and certificates ... port 9020.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="secsvc" data-t="sec-hmac">HMAC Keys</div>
@@ -8484,8 +8484,8 @@ function adminRouting() {
   return page('Routing Service', '/admin/svc/routing', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Routing</div>
-  <h1>Routing Service <span id="rt-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>Route configuration, connections, rules, and traffic monitoring � port 9021.</p>
+  <h1>Routing Service <span id="rt-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>Route configuration, connections, rules, and traffic monitoring ... port 9021.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="rtsvc" data-t="rt-routes">Routes</div>
@@ -8536,8 +8536,8 @@ function adminIso8583() {
   return page('ISO 8583 Service', '/admin/svc/iso8583', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>ISO 8583</div>
-  <h1>ISO 8583 Service <span id="iso-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>Parse, build, simulate, and monitor ISO 8583 financial messages � port 9022.</p>
+  <h1>ISO 8583 Service <span id="iso-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>Parse, build, simulate, and monitor ISO 8583 financial messages ... port 9022.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="isosvc" data-t="isosvc-sim">Simulate</div>
@@ -8599,8 +8599,8 @@ function adminGateway() {
   return page('API Gateway', '/admin/svc/gateway', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/platform/monitoring">Monitoring</a><span>/</span>Gateway</div>
-  <h1>API Gateway <span id="gw-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> �</span></h1>
-  <p>Reverse proxy routing table � every route resolves to the single upstream API at ${API_ORIGIN.replace(/^https?:\/\//, '')}.</p>
+  <h1>API Gateway <span id="gw-badge" class="badge badge-gray" style="vertical-align:middle;margin-left:8px"><span class="dot"></span> ...</span></h1>
+  <p>Reverse proxy routing table ... every route resolves to the single upstream API at ${API_ORIGIN.replace(/^https?:\/\//, '')}.</p>
 </div>
 <div class="card" style="margin-bottom:20px">
   <div class="card-title" style="margin-bottom:16px">Proxy Route Table</div>
@@ -8632,7 +8632,7 @@ function adminGateway() {
   </div>
 </div>
 <div class="notice notice-info">
-  The console listens on port <strong>${PORT}</strong> and proxies every <code>/api/*</code> call to the single upstream API at <strong>${apiAddr}</strong>, signing each request with the console HMAC key and replaying the operator session. Payment rails calls go to <strong>${originAddress(RAILS_ORIGIN)}</strong>. The per-service ports listed in the health panel are display-only � no process listens on them in this deployment.
+  The console listens on port <strong>${PORT}</strong> and proxies every <code>/api/*</code> call to the single upstream API at <strong>${apiAddr}</strong>, signing each request with the console HMAC key and replaying the operator session. Payment rails calls go to <strong>${originAddress(RAILS_ORIGIN)}</strong>. The per-service ports listed in the health panel are display-only ... no process listens on them in this deployment.
 </div>
 <script>
 document.addEventListener('DOMContentLoaded', function(){refreshHealthBadge('gw-badge',9024);});
@@ -8656,7 +8656,7 @@ function adminCrypto() {
     <table>
       <thead><tr><th>Asset</th><th>Networks</th><th>Ledger Account</th></tr></thead>
       <tbody>
-        <tr><td><strong>USDT</strong> � Tether USD</td><td><code>TRC20</code></td><td><code>CRYPTO:USDT</code> ? <code>CRYPTO:PAYOUT:USDT</code></td></tr>
+        <tr><td><strong>USDT</strong> ... Tether USD</td><td><code>TRC20</code></td><td><code>CRYPTO:USDT</code> ? <code>CRYPTO:PAYOUT:USDT</code></td></tr>
       </tbody>
     </table>
   </div>
@@ -8884,7 +8884,7 @@ function base64UrlToBuffer(value) {
   return Buffer.from(padded + '='.repeat((4 - (padded.length % 4)) % 4), 'base64');
 }
 
-// Minimal HS256 verification � the session only ever holds a token we issued.
+// Minimal HS256 verification ... the session only ever holds a token we issued.
 function verifySessionToken(token) {
   if (!token || typeof token !== 'string') return null;
   const parts = token.split('.');
@@ -9464,7 +9464,7 @@ function s2sEnginePage() {
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>S2S Engine</div>
   <h1>S2S Engine</h1>
-  <p>Server-to-Server Payments � Receive live funds, manage connections, withdraw to bank accounts.</p>
+  <p>Server-to-Server Payments ... Receive live funds, manage connections, withdraw to bank accounts.</p>
 </div>
 <div class="tabs">
   <div class="tab active" data-g="s2e" data-t="s2e-conns">Connections</div>
@@ -9582,7 +9582,7 @@ function s2sEnginePage() {
 </div>
 <script>
 // Calls go through the console's /api proxy, which signs each request with the
-// operator's console HMAC key � the browser never holds an API secret.
+// operator's console HMAC key ... the browser never holds an API secret.
 const _S2E={BASE:'/api'};
 async function _s2eGet(p){const r=await fetch(_S2E.BASE+p,{headers:{'Accept':'application/json'},signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error(r.status);return r.json();}
 async function _s2ePost(p,d){const b=JSON.stringify(d),r=await fetch(_S2E.BASE+p,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:b,signal:AbortSignal.timeout(8000)});return{ok:r.ok,data:await r.json()};}
@@ -9637,26 +9637,26 @@ function wiseVirtualBankPage() {
   </div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:.78rem">
     <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Source</div><div style="margin-top:3px;font-weight:600">Wise API (Real-time)</div></div>
-    <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Last Updated</div><div style="margin-top:3px" id="wise-balance-time">�</div></div>
+    <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Last Updated</div><div style="margin-top:3px" id="wise-balance-time">...</div></div>
     <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Refresh</div><button class="btn btn-primary btn-xs" style="margin-top:3px" onclick="wiseLoadBalance()">? Refresh</button></div>
   </div>
 </div>
 
 <div class="stat-row" style="margin-bottom:20px">
   <div class="stat" id="wise-stat-config">
-    <div class="stat-val" style="font-size:1.1rem">�</div>
+    <div class="stat-val" style="font-size:1.1rem">...</div>
     <div class="stat-lbl">Configuration</div>
   </div>
   <div class="stat" id="wise-stat-env">
-    <div class="stat-val" style="font-size:1.1rem">�</div>
+    <div class="stat-val" style="font-size:1.1rem">...</div>
     <div class="stat-lbl">Environment</div>
   </div>
   <div class="stat" id="wise-stat-sub">
-    <div class="stat-val" style="font-size:1.1rem">�</div>
+    <div class="stat-val" style="font-size:1.1rem">...</div>
     <div class="stat-lbl">Webhook Subscription</div>
   </div>
   <div class="stat" id="wise-stat-accounts">
-    <div class="stat-val" style="font-size:1.1rem">�</div>
+    <div class="stat-val" style="font-size:1.1rem">...</div>
     <div class="stat-lbl">Virtual Accounts</div>
   </div>
 </div>
@@ -9674,14 +9674,14 @@ function wiseVirtualBankPage() {
       <div><div class="card-title">Wise Configuration</div><div class="card-sub">Live status of the Wise integration on this server</div></div>
       <button class="btn btn-ghost btn-sm" onclick="wiseLoadConfig()">? Refresh</button>
     </div>
-    <div id="wise-config-body" class="card-body"><div style="color:var(--muted)">Loading�</div></div>
+    <div id="wise-config-body" class="card-body"><div style="color:var(--muted)">Loading...</div></div>
   </div>
   <div class="card" style="margin-top:16px">
     <div class="card-header">
       <div><div class="card-title">Webhook Subscription</div><div class="card-sub">Wise delivers <code>balances#update</code> events to <code>/wise/webhook</code></div></div>
       <button class="btn btn-primary btn-sm" onclick="wiseRegisterSubscription()">Register Subscription</button>
     </div>
-    <div id="wise-sub-body" class="card-body"><div style="color:var(--muted)">Loading�</div></div>
+    <div id="wise-sub-body" class="card-body"><div style="color:var(--muted)">Loading...</div></div>
   </div>
 </div>
 
@@ -9733,14 +9733,14 @@ function wiseLoadConfig(){
     cfg.innerHTML='<table class="kv"><tr><th>Provider</th><td>WISE</td></tr>'+
       '<tr><th>Enabled</th><td>'+(d.enabled?'<span class="badge badge-green">enabled</span>':'<span class="badge badge-gray">disabled</span>')+'</td></tr>'+
       '<tr><th>Provisioning</th><td>'+(d.provisioningEnabled?'<span class="badge badge-green">on</span>':'<span class="badge badge-gray">off</span>')+'</td></tr>'+
-      '<tr><th>Environment</th><td><code>'+(d.environment||'�')+'</code></td></tr>'+
+      '<tr><th>Environment</th><td><code>'+(d.environment||'...')+'</code></td></tr>'+
       '<tr><th>API Key</th><td>'+(d.apiKeyConfigured?'<span class="badge badge-green">configured</span>':'<span class="badge badge-gray">missing</span>')+'</td></tr>'+
       '<tr><th>Profile ID</th><td>'+(d.profileIdConfigured?'<span class="badge badge-green">configured</span>':'<span class="badge badge-gray">missing</span>')+'</td></tr>'+
       '<tr><th>Webhook Public Key</th><td>'+(d.webhookPublicKeyConfigured?'<span class="badge badge-green">set</span>':'<span class="badge badge-blue">auto (Wise published key)</span>')+'</td></tr>'+
       '<tr><th>Webhook URL</th><td><code>'+(d.webhookUrl||d.webhookUrlConfigured||'not set')+'</code></td></tr>'+
       '<tr><th>Fully Configured</th><td>'+(d.configured?'<span class="badge badge-green">yes</span>':'<span class="badge badge-red">no</span>')+'</td></tr></table>';
     var s1=document.querySelector('#wise-stat-config .stat-val'); if(s1)s1.textContent=d.configured?'READY':'NOT READY';
-    var s2=document.querySelector('#wise-stat-env .stat-val'); if(s2)s2.textContent=d.environment||'�';
+    var s2=document.querySelector('#wise-stat-env .stat-val'); if(s2)s2.textContent=d.environment||'...';
   }).catch(function(e){document.getElementById('wise-config-body').innerHTML='<div style="color:var(--danger)">'+e.message+'</div>';});
   fetch('/api/admin/wise/webhook-subscriptions').then(wiseJson).then(function(r){
     var subs=(r.data&&r.data.data&&r.data.data.subscriptions)||(r.data&&r.data.subscriptions)||[];
@@ -9748,7 +9748,7 @@ function wiseLoadConfig(){
     if(!subs.length){body.innerHTML='<div style="color:var(--muted)">No subscriptions registered. Click <b>Register Subscription</b> to start receiving <code>balances#update</code> events.</div>';}
     else{
       body.innerHTML='<div class="table-wrap"><table><thead><tr><th>ID</th><th>Trigger</th><th>URL</th><th>Delivery Version</th></tr></thead><tbody>'+
-        subs.map(function(s){return '<tr><td><code>'+(s.id||'�')+'</code></td><td><code>'+(s.trigger_on||s.triggerOn||'�')+'</code></td><td><code>'+(s.url||'�')+'</code></td><td>'+(s.delivery_version||s.deliveryVersion||'�')+'</td></tr>';}).join('')+
+        subs.map(function(s){return '<tr><td><code>'+(s.id||'...')+'</code></td><td><code>'+(s.trigger_on||s.triggerOn||'...')+'</code></td><td><code>'+(s.url||'...')+'</code></td><td>'+(s.delivery_version||s.deliveryVersion||'...')+'</td></tr>';}).join('')+
         '</tbody></table></div>';
     }
     var s3=document.querySelector('#wise-stat-sub .stat-val'); if(s3)s3.textContent=subs.length?(subs.length+' registered'):'none';
@@ -9756,7 +9756,7 @@ function wiseLoadConfig(){
 }
 function wiseRegisterSubscription(){
   var btn=document.querySelector('[onclick="wiseRegisterSubscription()"]');
-  if(btn){btn.disabled=true;btn.textContent='Registering�';}
+  if(btn){btn.disabled=true;btn.textContent='Registering...';}
   fetch('/api/admin/wise/webhook-subscriptions',{method:'POST'}).then(wiseJson).then(function(r){
     if(!r.ok){wiseToast('Failed: '+(r.data&&r.data.error||'HTTP '+r.status),'err');return;}
     wiseToast(r.data&&r.data.created?'Subscription registered':'Subscription already exists','ok');
@@ -9769,7 +9769,7 @@ function wiseProvision(){
   var cur=document.getElementById('wise-cur').value;
   if(!wallet){wiseToast('Wallet address is required','err');return;}
   var btn=document.querySelector('[onclick="wiseProvision()"]');
-  if(btn){btn.disabled=true;btn.textContent='Provisioning�';}
+  if(btn){btn.disabled=true;btn.textContent='Provisioning...';}
   fetch('/api/admin/wallets/'+encodeURIComponent(wallet)+'/virtual-accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({currency:cur})}).then(wiseJson).then(function(r){
     var res=document.getElementById('wise-prov-result');
     res.className='result show '+(r.ok?'ok':'err');
@@ -9782,12 +9782,12 @@ function wiseProvision(){
 function wiseLoadList(){
   var wallet=document.getElementById('wise-wallet').value.trim();
   var body=document.getElementById('wise-list-body');
-  if(!wallet){body.innerHTML='<div style="color:var(--muted)">Enter a wallet address to list its virtual accounts.</div>';var s4=document.querySelector('#wise-stat-accounts .stat-val');if(s4)s4.textContent='�';return;}
+  if(!wallet){body.innerHTML='<div style="color:var(--muted)">Enter a wallet address to list its virtual accounts.</div>';var s4=document.querySelector('#wise-stat-accounts .stat-val');if(s4)s4.textContent='...';return;}
   fetch('/api/admin/wallets/'+encodeURIComponent(wallet)+'/virtual-accounts').then(wiseJson).then(function(r){
     var list=(r.data&&r.data.data)||r.data||[];
     if(!Array.isArray(list)||!list.length){body.innerHTML='<div style="color:var(--muted)">No virtual accounts for this wallet yet.</div>';var s4=document.querySelector('#wise-stat-accounts .stat-val');if(s4)s4.textContent='0';return;}
     body.innerHTML='<div class="table-wrap"><table><thead><tr><th>Currency</th><th>Account Number</th><th>Routing / Sort</th><th>IBAN</th><th>SWIFT/BIC</th><th>Holder</th></tr></thead><tbody>'+
-      list.map(function(a){var d=a.details||{};return '<tr><td><strong>'+(a.currency||'')+'</strong></td><td><code>'+(d.accountNumber||'�')+'</code></td><td><code>'+(d.routingNumber||d.sortCode||'�')+'</code></td><td><code>'+(d.iban||'�')+'</code></td><td><code>'+(d.swiftCode||'�')+'</code></td><td>'+(d.accountHolder||'�')+'</td></tr>';}).join('')+
+      list.map(function(a){var d=a.details||{};return '<tr><td><strong>'+(a.currency||'')+'</strong></td><td><code>'+(d.accountNumber||'...')+'</code></td><td><code>'+(d.routingNumber||d.sortCode||'...')+'</code></td><td><code>'+(d.iban||'...')+'</code></td><td><code>'+(d.swiftCode||'...')+'</code></td><td>'+(d.accountHolder||'...')+'</td></tr>';}).join('')+
       '</tbody></table></div>';
     var s4=document.querySelector('#wise-stat-accounts .stat-val');if(s4)s4.textContent=list.length;
   }).catch(function(e){body.innerHTML='<div style="color:var(--danger)">'+e.message+'</div>';});
@@ -9838,12 +9838,12 @@ function wiseLoadBalance() {
       document.getElementById('wise-balance-time').textContent = now.toLocaleString() + ' UTC';
       wiseToast('Balance updated: USD ' + balance.amount, 'ok');
     } else {
-      document.getElementById('wise-balance-display').textContent = '�';
+      document.getElementById('wise-balance-display').textContent = '...';
       wiseToast('No balance data', 'warn');
     }
   }).catch(function(e) {
     console.error('Wise balance fetch failed:', e);
-    document.getElementById('wise-balance-display').textContent = '�';
+    document.getElementById('wise-balance-display').textContent = '...';
     wiseToast('Failed: ' + e.message, 'err');
   }).finally(function() {
     if(btn) { btn.disabled = false; btn.textContent = '? Refresh'; }
@@ -9936,23 +9936,23 @@ function serverFundsPage() {
 <!-- Live balances -->
 <div class="stat-row" style="margin-bottom:20px">
   <div class="stat" style="border-color:var(--accent-border);background:var(--accent-bg)">
-    <div class="stat-val" id="sf-bal-reserve" style="color:var(--accent)">�</div>
+    <div class="stat-val" id="sf-bal-reserve" style="color:var(--accent)">...</div>
     <div class="stat-lbl">Platform Reserve</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="sf-bal-incoming" style="color:var(--success)">�</div>
+    <div class="stat-val" id="sf-bal-incoming" style="color:var(--success)">...</div>
     <div class="stat-lbl">Incoming Pool</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="sf-bal-global" style="color:#7c3aed">�</div>
+    <div class="stat-val" id="sf-bal-global" style="color:#7c3aed">...</div>
     <div class="stat-lbl">Global Server</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="sf-bal-visa" style="color:#1d4ed8">�</div>
+    <div class="stat-val" id="sf-bal-visa" style="color:#1d4ed8">...</div>
     <div class="stat-lbl">Visa Clearing</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="sf-bal-m1" style="color:#0891b2">�</div>
+    <div class="stat-val" id="sf-bal-m1" style="color:#0891b2">...</div>
     <div class="stat-lbl">M1 Server</div>
   </div>
   <div style="display:flex;align-items:center">
@@ -9971,7 +9971,7 @@ function serverFundsPage() {
 </div>
 
 <!-- +----------------------------------------------------------+
-     �  TAB 1 � GLOBAL SERVER                                  �
+     ...  TAB 1 ... GLOBAL SERVER                                  ...
      +----------------------------------------------------------+ -->
 <div id="sf-global" class="tab-pane active" data-g="sf">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
@@ -9983,12 +9983,12 @@ function serverFundsPage() {
       <div class="form-group"><label>Amount *</label><input id="gs-amount" type="number" placeholder="500000.00" step="0.01"></div>
       <div class="form-group"><label>Currency *</label>
         <select id="gs-currency">
-          <option value="USD">USD � US Dollar</option>
-          <option value="EUR">EUR � Euro</option>
-          <option value="GBP">GBP � British Pound</option>
-          <option value="AED">AED � UAE Dirham</option>
-          <option value="NGN">NGN � Nigerian Naira</option>
-          <option value="KES">KES � Kenyan Shilling</option>
+          <option value="USD">USD ... US Dollar</option>
+          <option value="EUR">EUR ... Euro</option>
+          <option value="GBP">GBP ... British Pound</option>
+          <option value="AED">AED ... UAE Dirham</option>
+          <option value="NGN">NGN ... Nigerian Naira</option>
+          <option value="KES">KES ... Kenyan Shilling</option>
         </select>
       </div>
     </div>
@@ -10000,16 +10000,16 @@ function serverFundsPage() {
 
     <div class="form-row">
       <div class="form-group"><label>Server ID / Node ID *</label><input id="gs-node" class="input-mono" placeholder="GSN-001"></div>
-      <div class="form-group"><label>Auth Token / API Key *</label><input id="gs-token" type="password" placeholder="gsk_live_�"></div>
+      <div class="form-group"><label>Auth Token / API Key *</label><input id="gs-token" type="password" placeholder="gsk_live_..."></div>
     </div>
 
     <div class="form-row">
       <div class="form-group"><label>Source Account (Global)</label><input id="gs-src-acct" class="input-mono" placeholder="GLOBAL:RESERVE:USD"></div>
       <div class="form-group"><label>Destination (Platform)</label>
         <select id="gs-dest">
-          <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD � Main Reserve</option>
-          <option value="BANK:INCOMING:USD">BANK:INCOMING:USD � Incoming Pool</option>
-          <option value="PLATFORM:OPS:USD">PLATFORM:OPS:USD � Ops Float</option>
+          <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD ... Main Reserve</option>
+          <option value="BANK:INCOMING:USD">BANK:INCOMING:USD ... Incoming Pool</option>
+          <option value="PLATFORM:OPS:USD">PLATFORM:OPS:USD ... Ops Float</option>
         </select>
       </div>
     </div>
@@ -10020,7 +10020,7 @@ function serverFundsPage() {
     </div>
 
     <div class="form-group"><label>Authorized By *</label><input id="gs-auth" placeholder="Name of authorizing officer"></div>
-    <div class="form-group"><label>Memo / Notes</label><input id="gs-notes" placeholder="Monthly settlement top-up, clearing funds�"></div>
+    <div class="form-group"><label>Memo / Notes</label><input id="gs-notes" placeholder="Monthly settlement top-up, clearing funds..."></div>
 
     <div id="gs-preview" style="display:none;margin:12px 0;padding:12px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;font-size:.78rem">
       <strong style="color:var(--success)">Ledger Preview</strong>
@@ -10063,7 +10063,7 @@ function serverFundsPage() {
 </div>
 
 <!-- +----------------------------------------------------------+
-     �  TAB 2 � VISA SERVER FUNDS                              �
+     ...  TAB 2 ... VISA SERVER FUNDS                              ...
      +----------------------------------------------------------+ -->
 <div id="sf-visa" class="tab-pane" data-g="sf">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
@@ -10112,7 +10112,7 @@ function serverFundsPage() {
 
     <div class="form-row">
       <div class="form-group"><label>Visa Merchant ID (VMID) *</label><input id="vs-vmid" class="input-mono" placeholder="123456789012"></div>
-      <div class="form-group"><label>VSS Auth Token *</label><input id="vs-token" type="password" placeholder="vss_live_�"></div>
+      <div class="form-group"><label>VSS Auth Token *</label><input id="vs-token" type="password" placeholder="vss_live_..."></div>
     </div>
 
     <div class="form-row">
@@ -10122,14 +10122,14 @@ function serverFundsPage() {
 
     <div class="form-group"><label>Destination Account</label>
       <select id="vs-dest">
-        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD � Main Reserve</option>
-        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD � Incoming Pool</option>
-        <option value="VISA:CLEARING:USD">VISA:CLEARING:USD � Visa Clearing Pool</option>
+        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD ... Main Reserve</option>
+        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD ... Incoming Pool</option>
+        <option value="VISA:CLEARING:USD">VISA:CLEARING:USD ... Visa Clearing Pool</option>
       </select>
     </div>
 
     <div class="form-group"><label>Authorized By *</label><input id="vs-auth" placeholder="Settlement officer name"></div>
-    <div class="form-group"><label>Notes</label><input id="vs-notes" placeholder="Daily Visa clearing settlement�"></div>
+    <div class="form-group"><label>Notes</label><input id="vs-notes" placeholder="Daily Visa clearing settlement..."></div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px;background:#1d4ed8" onclick="sfVisaLoad()">
       ?? Load Visa Settlement Funds
@@ -10139,11 +10139,11 @@ function serverFundsPage() {
   <div class="card">
     <div class="card-title">Visa Network Settlement Info</div>
     <div style="font-size:.82rem;line-height:2.2;margin-bottom:16px">
-      <div>?? <strong>VSS File</strong> � Visa Settlement Service batch file</div>
-      <div>?? <strong>VMID</strong> � Your 12-digit Visa Merchant ID</div>
-      <div>?? <strong>Auth</strong> � Visa API OAuth2 + mTLS certificate</div>
-      <div>? <strong>T+0</strong> � Funds available same business day</div>
-      <div>?? <strong>Via</strong> � Fed Settlement Bank ? Platform</div>
+      <div>?? <strong>VSS File</strong> ... Visa Settlement Service batch file</div>
+      <div>?? <strong>VMID</strong> ... Your 12-digit Visa Merchant ID</div>
+      <div>?? <strong>Auth</strong> ... Visa API OAuth2 + mTLS certificate</div>
+      <div>? <strong>T+0</strong> ... Funds available same business day</div>
+      <div>?? <strong>Via</strong> ... Fed Settlement Bank ? Platform</div>
     </div>
     <div style="padding:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-size:.78rem;color:#1e40af">
       <strong>Visa Settlement Flow:</strong><br>
@@ -10163,13 +10163,13 @@ function serverFundsPage() {
 </div>
 
 <!-- +----------------------------------------------------------+
-     �  TAB 3 � M1 SERVER                                      �
+     ...  TAB 3 ... M1 SERVER                                      ...
      +----------------------------------------------------------+ -->
 <div id="sf-m1" class="tab-pane" data-g="sf">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
     <div class="card-title" style="margin-bottom:4px">?? M1 Server Fund Receipt</div>
-    <div class="card-sub" style="margin-bottom:16px">Record funds received from an external private banking M1 server into the platform ledger. The external M1 server initiates the transfer � your treasury officer verifies receipt and records it here.</div>
+    <div class="card-sub" style="margin-bottom:16px">Record funds received from an external private banking M1 server into the platform ledger. The external M1 server initiates the transfer ... your treasury officer verifies receipt and records it here.</div>
 
     <div style="padding:10px 14px;background:#fef9c3;border:1px solid #fde047;border-radius:8px;font-size:.78rem;color:#713f12;margin-bottom:16px">
       ?? <strong>Important:</strong> These funds come FROM an external private banking server (not PrimeStack). Only record after the external M1 server confirms the transfer and your treasury team independently verifies it.
@@ -10195,8 +10195,8 @@ function serverFundsPage() {
     </div>
 
     <div class="form-row">
-      <div class="form-group"><label>M1 API Key (provided by sender) *</label><input id="m1s-key" type="password" placeholder="m1k_live_�"></div>
-      <div class="form-group"><label>M1 Secret Token (provided by sender) *</label><input id="m1s-secret" type="password" placeholder="m1s_�"></div>
+      <div class="form-group"><label>M1 API Key (provided by sender) *</label><input id="m1s-key" type="password" placeholder="m1k_live_..."></div>
+      <div class="form-group"><label>M1 Secret Token (provided by sender) *</label><input id="m1s-secret" type="password" placeholder="m1s_..."></div>
     </div>
 
     <div class="form-row">
@@ -10220,14 +10220,14 @@ function serverFundsPage() {
 
     <div class="form-group"><label>Destination Account (Platform)</label>
       <select id="m1s-dest">
-        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD � Main Reserve</option>
-        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD � Incoming Pool</option>
-        <option value="M1:CLEARING:USD">M1:CLEARING:USD � M1 Clearing Account</option>
+        <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD ... Main Reserve</option>
+        <option value="BANK:INCOMING:USD">BANK:INCOMING:USD ... Incoming Pool</option>
+        <option value="M1:CLEARING:USD">M1:CLEARING:USD ... M1 Clearing Account</option>
       </select>
     </div>
 
     <div class="form-group"><label>Authorized By (Treasury Officer) *</label><input id="m1s-auth" placeholder="Full name of authorizing treasury officer"></div>
-    <div class="form-group"><label>Verification Notes *</label><input id="m1s-notes" placeholder="Verified via: bank statement / SWIFT confirmation / banker call�"></div>
+    <div class="form-group"><label>Verification Notes *</label><input id="m1s-notes" placeholder="Verified via: bank statement / SWIFT confirmation / banker call..."></div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px;background:#0891b2" onclick="sfM1Load()">
       ?? Record M1 Fund Receipt
@@ -10244,13 +10244,13 @@ function serverFundsPage() {
       <div>2. They send you the M1 Reference Number, Institution Code, API Key, and Secret Token out-of-band (email / secure channel)</div>
       <div>3. The funds arrive via <strong>ISO 20022 over mTLS</strong> from their server to your platform reserve</div>
       <div>4. Your treasury officer independently verifies the receipt (bank statement / SWIFT confirmation)</div>
-      <div>5. Enter all details here and click Record � this posts the immutable ledger entry</div>
+      <div>5. Enter all details here and click Record ... this posts the immutable ledger entry</div>
       <div>6. Funds are credited to <code>PLATFORM:RESERVE:USD</code> and available immediately</div>
     </div>
 
     <div style="padding:12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;font-size:.78rem;color:#0c4a6e;margin-bottom:12px">
       <strong>M1 External Server Details:</strong><br>
-      ?? Auth: API Key + Secret Token (HMAC-SHA512) � provided by sender<br>
+      ?? Auth: API Key + Secret Token (HMAC-SHA512) ... provided by sender<br>
       ?? Protocol: ISO 20022 over mTLS<br>
       ? Settlement: Real-time gross settlement (RTGS)<br>
       ?? Min Transfer: $10,000 USD equivalent<br>
@@ -10259,7 +10259,7 @@ function serverFundsPage() {
 
     <div style="padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:.78rem;color:#7f1d1d;margin-bottom:12px">
       <strong>?? This is NOT PrimeStack's M1 server</strong><br>
-      The funds originate from an external private banking server operated by the sender's institution. PrimeStack records the receipt � it does not hold the sender's server credentials.
+      The funds originate from an external private banking server operated by the sender's institution. PrimeStack records the receipt ... it does not hold the sender's server credentials.
     </div>
 
     <div style="padding:12px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;font-size:.78rem">
@@ -10283,13 +10283,13 @@ function serverFundsPage() {
 </div>
 
 <!-- +----------------------------------------------------------+
-     �  TAB 4 � M1 FUNDS                                       �
+     ...  TAB 4 ... M1 FUNDS                                       ...
      +----------------------------------------------------------+ -->
 <div id="sf-m1funds" class="tab-pane" data-g="sf">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">?? M1 Funds � Direct Transfer</div>
-    <div class="card-sub" style="margin-bottom:16px">Direct M1 wallet-to-platform transfer. Use when a banker or institution sends funds directly from their M1 wallet to the platform. No server auth required � provide the M1 transaction confirmation.</div>
+    <div class="card-title" style="margin-bottom:4px">?? M1 Funds ... Direct Transfer</div>
+    <div class="card-sub" style="margin-bottom:16px">Direct M1 wallet-to-platform transfer. Use when a banker or institution sends funds directly from their M1 wallet to the platform. No server auth required ... provide the M1 transaction confirmation.</div>
 
     <div class="form-row">
       <div class="form-group"><label>Amount *</label><input id="m1f-amount" type="number" placeholder="75000.00" step="0.01"></div>
@@ -10307,7 +10307,7 @@ function serverFundsPage() {
 
     <div class="form-row">
       <div class="form-group"><label>M1 Transaction Confirmation # *</label><input id="m1f-conf" class="input-mono" placeholder="M1CONF-20261026-XXXXXXXXXX"></div>
-      <div class="form-group"><label>M1 Transaction Hash</label><input id="m1f-hash" class="input-mono" placeholder="0x� (if on-chain)"></div>
+      <div class="form-group"><label>M1 Transaction Hash</label><input id="m1f-hash" class="input-mono" placeholder="0x... (if on-chain)"></div>
     </div>
 
     <div class="form-row">
@@ -10327,16 +10327,16 @@ function serverFundsPage() {
       </div>
       <div class="form-group"><label>Destination Account</label>
         <select id="m1f-dest">
-          <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD � Main Reserve</option>
-          <option value="BANK:INCOMING:USD">BANK:INCOMING:USD � Incoming Pool</option>
-          <option value="M1:CLEARING:USD">M1:CLEARING:USD � M1 Clearing</option>
+          <option value="PLATFORM:RESERVE:USD">PLATFORM:RESERVE:USD ... Main Reserve</option>
+          <option value="BANK:INCOMING:USD">BANK:INCOMING:USD ... Incoming Pool</option>
+          <option value="M1:CLEARING:USD">M1:CLEARING:USD ... M1 Clearing</option>
         </select>
       </div>
     </div>
 
-    <div class="form-group"><label>Purpose of Transfer *</label><input id="m1f-purpose" placeholder="Platform funding, settlement advance, liquidity�"></div>
+    <div class="form-group"><label>Purpose of Transfer *</label><input id="m1f-purpose" placeholder="Platform funding, settlement advance, liquidity..."></div>
     <div class="form-group"><label>Authorized By *</label><input id="m1f-auth" placeholder="Your name / admin ID"></div>
-    <div class="form-group"><label>Notes</label><input id="m1f-notes" placeholder="Additional context, ticket number�"></div>
+    <div class="form-group"><label>Notes</label><input id="m1f-notes" placeholder="Additional context, ticket number..."></div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px;background:#0891b2" onclick="sfM1Funds()">
       ?? Receive M1 Funds
@@ -10344,17 +10344,17 @@ function serverFundsPage() {
     <div id="m1f-result" class="result"></div>
   </div>
   <div class="card">
-    <div class="card-title">M1 Funds � What to Collect</div>
+    <div class="card-title">M1 Funds ... What to Collect</div>
     <div style="font-size:.82rem;line-height:2.4;margin-bottom:16px">
-      <div>?? <strong>M1 Wallet ID</strong> � starts with <code>M1W-</code></div>
-      <div>?? <strong>Confirmation #</strong> � M1 sends via email/SMS</div>
-      <div>#?? <strong>Tx Hash</strong> � for on-chain M1 transfers</div>
-      <div>?? <strong>Account Holder</strong> � full legal name on M1</div>
-      <div>?? <strong>Date + Time</strong> � when M1 confirms the send</div>
+      <div>?? <strong>M1 Wallet ID</strong> ... starts with <code>M1W-</code></div>
+      <div>?? <strong>Confirmation #</strong> ... M1 sends via email/SMS</div>
+      <div>#?? <strong>Tx Hash</strong> ... for on-chain M1 transfers</div>
+      <div>?? <strong>Account Holder</strong> ... full legal name on M1</div>
+      <div>?? <strong>Date + Time</strong> ... when M1 confirms the send</div>
     </div>
     <div style="padding:12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;font-size:.78rem;color:#0c4a6e;margin-bottom:12px">
       <strong>? Verification Required</strong><br>
-      Before crediting, verify the M1 confirmation number matches the actual M1 transaction. Platform does NOT auto-pull � this is a manual confirmation step.
+      Before crediting, verify the M1 confirmation number matches the actual M1 transaction. Platform does NOT auto-pull ... this is a manual confirmation step.
     </div>
     <div style="padding:12px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;font-size:.78rem">
       <strong style="color:var(--success)">Ledger Entry Created:</strong><br>
@@ -10366,7 +10366,7 @@ function serverFundsPage() {
 </div>
 
 <!-- +----------------------------------------------------------+
-     �  TAB 5 � GLOBAL SERVER BALANCE                          �
+     ...  TAB 5 ... GLOBAL SERVER BALANCE                          ...
      +----------------------------------------------------------+ -->
 <div id="sf-globalbal" class="tab-pane" data-g="sf">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
@@ -10384,7 +10384,7 @@ function serverFundsPage() {
       </div>
       <div class="form-group"><label>Currency</label>
         <select id="gb-currency">
-          <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="AED">AED</option><option value="ALL">ALL � All Currencies</option>
+          <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="AED">AED</option><option value="ALL">ALL ... All Currencies</option>
         </select>
       </div>
     </div>
@@ -10406,7 +10406,7 @@ function serverFundsPage() {
       <div class="table-wrap">
         <table>
           <thead><tr><th>Account</th><th>Balance</th><th>Currency</th></tr></thead>
-          <tbody id="gb-platform-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted)">Loading�</td></tr></tbody>
+          <tbody id="gb-platform-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody>
         </table>
       </div>
       <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="sfLoadPlatformBalances()">? Refresh</button>
@@ -10425,7 +10425,7 @@ function serverFundsPage() {
 </div>
 
 <!-- +----------------------------------------------------------+
-     �  TAB 6 � HISTORY                                         �
+     ...  TAB 6 ... HISTORY                                         ...
      +----------------------------------------------------------+ -->
 <div id="sf-history" class="tab-pane" data-g="sf">
 <div class="card" style="margin-top:16px">
@@ -10470,7 +10470,7 @@ function sfRefreshAll() {
       }
     }).catch(function() {
       var el = document.getElementById(a.id);
-      if (el) el.textContent = '�';
+      if (el) el.textContent = '...';
     });
   });
 }
@@ -10484,7 +10484,7 @@ function sfLoadPlatformBalances() {
   var rows = '';
   var pending = accounts.length;
   var tbody = document.getElementById('gb-platform-tbody');
-  tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted)">Loading�</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted)">Loading...</td></tr>';
   var results = {};
   accounts.forEach(function(acct) {
     api('GET','/wallets/'+acct+'/balance').then(function(r) {
@@ -10560,7 +10560,7 @@ function sfGlobalLoad() {
   if (parseFloat(amount) <= 0) { sfToast('Amount must be greater than 0','err'); return; }
 
   var btn = document.querySelector('[onclick="sfGlobalLoad()"]');
-  if (btn) { btn.disabled=true; btn.textContent='Loading�'; }
+  if (btn) { btn.disabled=true; btn.textContent='Loading...'; }
 
   var meta = {
     source:'global_server', serverHost:host, serverPort:document.getElementById('gs-port').value,
@@ -10570,7 +10570,7 @@ function sfGlobalLoad() {
   };
 
   sfPostEntry(ref, src, dest, amount, currency,
-    'Global Server load � Node:'+node+' Ref:'+ref, meta
+    'Global Server load ... Node:'+node+' Ref:'+ref, meta
   ).then(function(r) {
     var el = document.getElementById('gs-result');
     el.className = 'result show '+(r.ok?'ok':'err');
@@ -10616,7 +10616,7 @@ function sfVisaLoad() {
   ])) return;
 
   var btn = document.querySelector('[onclick="sfVisaLoad()"]');
-  if (btn) { btn.disabled=true; btn.textContent='Processing�'; }
+  if (btn) { btn.disabled=true; btn.textContent='Processing...'; }
 
   var meta = {
     source:'visa_server', settlementType:type, cycle:cycle, binRange:bin,
@@ -10626,7 +10626,7 @@ function sfVisaLoad() {
   };
 
   sfPostEntry(ref, 'VISA:NETWORK:SETTLEMENT', dest, amount, currency,
-    'Visa '+type+' settlement � VMID:'+vmid+' '+cycle+' Ref:'+ref, meta
+    'Visa '+type+' settlement ... VMID:'+vmid+' '+cycle+' Ref:'+ref, meta
   ).then(function(r) {
     var el = document.getElementById('vs-result');
     el.className = 'result show '+(r.ok?'ok':'err');
@@ -10668,7 +10668,7 @@ function sfM1Load() {
   ])) return;
 
   var btn = document.querySelector('[onclick="sfM1Load()"]');
-  if (btn) { btn.disabled=true; btn.textContent='Connecting to M1�'; }
+  if (btn) { btn.disabled=true; btn.textContent='Connecting to M1...'; }
 
   var meta = {
     source:'m1_server', serverHost:host, institutionCode:inst, transferType:type,
@@ -10678,7 +10678,7 @@ function sfM1Load() {
   };
 
   sfPostEntry(ref, src, dest, amount, currency,
-    'M1 '+type+' � Inst:'+inst+' Ref:'+ref, meta
+    'M1 '+type+' ... Inst:'+inst+' Ref:'+ref, meta
   ).then(function(r) {
     var el = document.getElementById('m1s-result');
     el.className = 'result show '+(r.ok?'ok':'err');
@@ -10721,7 +10721,7 @@ function sfM1Funds() {
 
   var ref = conf;
   var btn = document.querySelector('[onclick="sfM1Funds()"]');
-  if (btn) { btn.disabled=true; btn.textContent='Recording�'; }
+  if (btn) { btn.disabled=true; btn.textContent='Recording...'; }
 
   var meta = {
     source:'m1_direct', m1WalletId:wallet, accountHolder:name,
@@ -10760,7 +10760,7 @@ function sfCheckBalance() {
   var acct     = document.getElementById('gb-acct').value.trim();
   var el       = document.getElementById('gb-result');
   el.className = 'result show';
-  el.textContent = 'Querying '+server+' balance�';
+  el.textContent = 'Querying '+server+' balance...';
 
   // Map server to internal ledger accounts
   var accounts = [];
@@ -10826,17 +10826,17 @@ function sfLoadHistory() {
       return '<tr>'
         +'<td style="font-size:.72rem">'+new Date(e.created_at||Date.now()).toLocaleString()+'</td>'
         +'<td>'+source+'</td>'
-        +'<td><span class="badge badge-blue">'+(meta.transferType||meta.settlementType||meta.fundType||meta.source||'�')+'</span></td>'
+        +'<td><span class="badge badge-blue">'+(meta.transferType||meta.settlementType||meta.fundType||meta.source||'...')+'</span></td>'
         +'<td><strong>'+(meta.currency||'USD')+' '+parseFloat(meta.amount||0).toLocaleString('en-US',{minimumFractionDigits:2})+'</strong></td>'
-        +'<td><code style="font-size:.68rem">'+(meta.reference||e.entity_id||'�')+'</code></td>'
-        +'<td style="font-size:.7rem"><code>'+(meta.destination||meta.dest||'�')+'</code></td>'
-        +'<td style="font-size:.72rem">'+(e.performed_by||meta.authorizedBy||'�')+'</td>'
+        +'<td><code style="font-size:.68rem">'+(meta.reference||e.entity_id||'...')+'</code></td>'
+        +'<td style="font-size:.7rem"><code>'+(meta.destination||meta.dest||'...')+'</code></td>'
+        +'<td style="font-size:.72rem">'+(e.performed_by||meta.authorizedBy||'...')+'</td>'
         +'<td><span class="badge badge-green">POSTED</span></td>'
         +'</tr>';
     }).join('');
 
     document.getElementById('sfh-tbody').innerHTML = rows ||
-      '<tr><td colspan="8" style="text-align:center;color:var(--muted)">No server fund loads yet � use the tabs above to load funds</td></tr>';
+      '<tr><td colspan="8" style="text-align:center;color:var(--muted)">No server fund loads yet ... use the tabs above to load funds</td></tr>';
   });
 }
 <\/script>
@@ -10881,7 +10881,7 @@ function t2tEnginePage() {
     </div>
     <div class="card">
       <div class="card-title" style="margin-bottom:12px">IP Whitelist</div>
-      <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Only whitelisted IPs can send you transfers � a non-whitelisted IP is rejected with 403. Optionally add the sender&rsquo;s callback URL so pinging this IP also pushes a signed notice to their system; the notice is informational and a sender that is whitelisted can transfer whether or not the notice is delivered. The allowlist matches the caller IP that reaches the API, so the server must trust its reverse proxy (TRUSTED_PROXIES) for the real sender IP to be used behind a proxy.</p>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">Only whitelisted IPs can send you transfers ... a non-whitelisted IP is rejected with 403. Optionally add the sender&rsquo;s callback URL so pinging this IP also pushes a signed notice to their system; the notice is informational and a sender that is whitelisted can transfer whether or not the notice is delivered. The allowlist matches the caller IP that reaches the API, so the server must trust its reverse proxy (TRUSTED_PROXIES) for the real sender IP to be used behind a proxy.</p>
       <div style="display:flex;gap:8px;margin-bottom:8px">
         <input id="t2e-ip-in" class="input-mono" placeholder="e.g. 216.24.57.16" style="flex:1">
         <button class="btn btn-success btn-sm" onclick="t2eAdd()">+ Add IP</button>
@@ -10908,7 +10908,7 @@ function t2tEnginePage() {
 <div id="t2e-ping" class="tab-pane" data-g="t2e">
   <div class="card" style="max-width:520px">
     <div class="card-title" style="margin-bottom:12px">Test a Sender IP</div>
-    <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Choose an IP already in your whitelist, then click Ping IP. This tests TCP 443, then 80, from the API server; opening this tab alone does not send a probe. A reachable ping only reports status and does not authorize transfers � the whitelist entry itself is what lets a sender transfer.</p>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Choose an IP already in your whitelist, then click Ping IP. This tests TCP 443, then 80, from the API server; opening this tab alone does not send a probe. A reachable ping only reports status and does not authorize transfers ... the whitelist entry itself is what lets a sender transfer.</p>
     <div class="form-group">
       <label>Whitelisted Sender IP</label>
       <input id="t2e-ping-in" class="input-mono" placeholder="e.g. 212.159.69.89">
@@ -11008,7 +11008,7 @@ window.t2eWlLoad=async function(){
     address.textContent=entry.ip;
     const note=document.createElement('span');
     note.style.cssText='color:var(--muted);font-size:.72rem;word-break:break-all';
-    note.textContent=[entry.note||'',entry.callbackUrl?('callback: '+entry.callbackUrl):''].filter(Boolean).join(' � ');
+    note.textContent=[entry.note||'',entry.callbackUrl?('callback: '+entry.callbackUrl):''].filter(Boolean).join(' ... ');
     const remove=document.createElement('button');
     remove.type='button';
     remove.className='btn btn-danger btn-sm';
@@ -11023,14 +11023,14 @@ window.t2eWlLoad=async function(){
   });
 };
 window.t2eRm=async function(ip){const r=await go('POST','/t2t/whitelist',{ip,action:'remove'});if(r.ok){toast('Removed','ok');t2eWlLoad();}};
-async function _doPing(inputId,outId){const ip=document.getElementById(inputId).value.trim();const el=document.getElementById(outId);if(!ip){el.textContent='Enter a whitelisted sender IP first.';return;}el.innerHTML='<div style="color:var(--muted);font-size:.8rem;padding:8px 0">Pinging '+escapeHtml(ip)+'�</div>';const r=await go('POST','/t2t/whitelist/ping',{ip});if(r.ok)_renderIpPing(el,r.d.data);else el.innerHTML=err(r.d);}window.t2ePingSetup=async function(){await _doPing('t2e-ping-in-setup','t2e-ping-out-setup');};window.t2ePing=async function(){await _doPing('t2e-ping-in','t2e-ping-out');};
-function _renderIpPing(el,d){if(!d||!d.results){el.innerHTML=err(d||{});return;}const rows=d.results;const s=d.summary||{};const head='<div style="font-size:.78rem;color:var(--muted);margin-bottom:8px">'+s.total+' sender(s) probed on port(s) '+(s.ports||[]).join('/')+' � '+s.reachable+' reachable, '+s.unreachable+' unreachable'+(s.avgLatencyMs!=null?' � avg '+(s.avgLatencyMs)+' ms':'')+(s.callbacksConfigured!=null?' � '+s.notified+' notice(s) delivered to '+s.callbacksConfigured+' callback(s)':'')+'</div>';const body=rows.map(function(x){var ok=x.reachable;var badge=ok?'<span class="badge badge-green">REACHABLE</span>':'<span class="badge badge-red">UNREACHABLE</span>';var detail=ok?('port '+x.port+' � '+x.latencyMs+' ms'):(x.error||'unreachable');var notice=x.notified?'<span class="badge badge-green">DELIVERED'+(x.notifyStatus!=null?' '+x.notifyStatus:'')+'</span>':'<span class="badge badge-red">'+(x.notifyError==='NO_CALLBACK_URL'?'NO CALLBACK':'NOT DELIVERED')+'</span>';var noticeDetail=x.callbackUrl?escapeHtml(x.callbackUrl)+(x.notifyError&&x.notifyError!=='NO_CALLBACK_URL'?' � '+escapeHtml(x.notifyError):''):'No callback URL on this entry';return '<tr><td style="padding:7px 8px;font-family:monospace">'+escapeHtml(x.ip)+'</td><td style="padding:7px 8px">'+badge+'</td><td style="padding:7px 8px;font-size:.74rem;color:var(--muted)">'+escapeHtml(detail)+'</td><td style="padding:7px 8px;font-size:.72rem">'+notice+'<div style="color:var(--muted);font-size:.68rem;word-break:break-all">'+noticeDetail+'</div></td><td style="padding:7px 8px;font-size:.72rem;color:var(--muted)">'+escapeHtml(x.note||'')+'</td></tr>';}).join('');el.innerHTML=head+'<div class="card" style="padding:0;overflow:hidden"><table style="width:100%;border-collapse:collapse;font-size:.8rem"><thead><tr style="background:var(--surf2)"><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">IP</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Status</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Detail</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Sender notice</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Note</th></tr></thead><tbody>'+body+'</tbody></table></div>';}
-window.t2ePingIp=async function(){const ip=document.getElementById('t2e-ip-ping-in').value.trim();if(!ip){toast('Enter a sender IP','err');return;}const el=document.getElementById('t2e-ip-ping-out');el.innerHTML='<div style="color:var(--muted);font-size:.8rem;padding:8px 0">Pinging '+ip+'�</div>';const r=await go('POST','/t2t/whitelist/ping',{ip});if(r.ok)_renderIpPing(el,r.d.data);else el.innerHTML=err(r.d);};
-window.t2ePingSenders=async function(){const el=document.getElementById('t2e-ip-ping-out');el.innerHTML='<div style="color:var(--muted);font-size:.8rem;padding:8px 0">Pinging all whitelisted senders�</div>';const r=await go('POST','/t2t/whitelist/ping',{});if(r.ok)_renderIpPing(el,r.d.data);else el.innerHTML=err(r.d);};
-window.t2eTx=async function(){const src=document.getElementById('t2e-src').value.trim(),dst=document.getElementById('t2e-dst').value.trim(),amt=document.getElementById('t2e-amt').value.trim(),cur=document.getElementById('t2e-cur').value,desc=document.getElementById('t2e-desc').value.trim();if(!src||!amt){toast('Source terminal and amount required','err');return;}const r=await go('POST','/t2t/transfer',{sourceId:src,destId:dst,amount:amt,currency:cur,description:desc||undefined});const el=document.getElementById('t2e-tx-out');if(r.ok&&r.d.data){const d=r.d.data;el.innerHTML='<div style="margin-top:12px;padding:16px;background:var(--success-bg,rgba(24,116,58,.1));border:1px solid var(--success);border-radius:8px"><strong style="font-size:.95rem">? '+d.reference+' � COMPLETED</strong><br><br><table style="font-size:.82rem;border-collapse:collapse"><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Amount</td><td><strong>'+d.amount+' '+d.currency+'</strong></td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">From</td><td>'+d.sourceId+'</td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">To</td><td>'+d.destId+'</td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Your balance</td><td><strong>'+d.destBalance+' '+d.currency+'</strong></td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Journal</td><td style="font-family:monospace;font-size:.72rem">'+d.journalEntryRef+'</td></tr></table></div>';toast('Transfer completed','ok');}else{el.innerHTML='<div style="margin-top:8px;padding:12px;background:rgba(181,9,9,.08);border:1px solid var(--danger);border-radius:8px;font-size:.82rem">'+JSON.stringify(r.d.error||r.d)+'</div>';}};
-window.t2eHistLoad=async function(){const tid=document.getElementById('t2e-hist-in').value.trim();const count=document.getElementById('t2e-hist-n'),body=document.getElementById('t2e-hist-body');count.textContent='Loading�';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">Loading transfers�</td></tr>';const r=await go('GET','/t2t/transfers'+(tid?'?tid='+encodeURIComponent(tid):''),null);if(!r.ok){count.textContent='Unable to load transfers';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--danger)"></td></tr>';body.querySelector('td').textContent=apiErrorMessage(r.d,'Request failed');return;}const rows=r.d&&Array.isArray(r.d.data)?r.d.data:null;if(!rows){count.textContent='Unable to load transfers';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--danger)">The server returned an unexpected response.</td></tr>';return;}count.textContent=rows.length+' transfers';body.innerHTML=rows.length?rows.map(t=>'<tr><td style="padding:8px;font-family:monospace;font-size:.7rem">'+escapeHtml(t.reference)+'</td><td style="padding:8px">'+escapeHtml(t.sourceId)+'</td><td style="padding:8px">'+escapeHtml(t.destId)+'</td><td style="padding:8px;font-weight:600">'+escapeHtml(t.amount)+' '+escapeHtml(t.currency)+'</td><td style="padding:8px"><span class="badge badge-green">'+escapeHtml(t.status)+'</span></td><td style="padding:8px;font-size:.72rem;color:var(--muted)">'+(t.completedAt?new Date(t.completedAt).toLocaleString():'-')+'</td></tr>').join(''):'<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">No transfers yet</td></tr>';};
-window.t2eBalCheck=async function(){const tid=document.getElementById('t2e-bal-in').value.trim();const el=document.getElementById('t2e-bal-out');if(!tid){el.textContent='Enter a terminal ID. Open this tab to load your terminals.';return;}el.textContent='Loading balance�';const r=await go('GET','/t2t/balance/'+encodeURIComponent(tid),null);if(r.ok&&r.d&&r.d.data){const d=r.d.data;el.innerHTML='<div style="padding:16px;background:var(--surf2);border:1px solid var(--border);border-radius:8px;display:inline-block"><div style="font-size:.78rem;color:var(--muted)">'+escapeHtml(d.terminalId)+'</div><div style="font-size:2rem;font-weight:700;letter-spacing:-.04em">'+escapeHtml(d.balance)+' '+escapeHtml(d.currency)+'</div></div>';}else{el.textContent=apiErrorMessage(r.d,'Unable to load balance.');}};
-window.t2eTerminals=async function(){const el=document.getElementById('t2e-term-list');el.textContent='Loading terminals�';const r=await go('GET','/t2t/terminals',null);if(!r.ok){el.textContent=apiErrorMessage(r.d,'Unable to load terminals.');return;}const rows=r.d&&Array.isArray(r.d.data)?r.d.data:null;if(!rows){el.textContent='The server returned an unexpected terminals response.';return;}el.innerHTML=rows.length?'<div class="card" style="padding:0;overflow:hidden;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:.82rem"><thead><tr style="background:var(--surf2)"><th style="padding:8px;text-align:left;border-bottom:1px solid var(--border)">Terminal ID</th><th style="padding:8px;text-align:left;border-bottom:1px solid var(--border)">Model</th><th style="padding:8px;text-align:left;border-bottom:1px solid var(--border)">Location</th></tr></thead><tbody>'+rows.map(t=>'<tr><td style="padding:8px;font-family:monospace">'+escapeHtml(t.tid)+'</td><td style="padding:8px">'+escapeHtml(t.model||'External')+'</td><td style="padding:8px">'+escapeHtml(t.location||'-')+'</td></tr>').join('')+'</tbody></table></div>':'<div style="color:var(--muted);padding:12px">No terminals are registered for this account.</div>';const input=document.getElementById('t2e-bal-in');if(rows.length&&!input.value)input.value=rows[0].tid;if(input.value)await t2eBalCheck();};
+async function _doPing(inputId,outId){const ip=document.getElementById(inputId).value.trim();const el=document.getElementById(outId);if(!ip){el.textContent='Enter a whitelisted sender IP first.';return;}el.innerHTML='<div style="color:var(--muted);font-size:.8rem;padding:8px 0">Pinging '+escapeHtml(ip)+'...</div>';const r=await go('POST','/t2t/whitelist/ping',{ip});if(r.ok)_renderIpPing(el,r.d.data);else el.innerHTML=err(r.d);}window.t2ePingSetup=async function(){await _doPing('t2e-ping-in-setup','t2e-ping-out-setup');};window.t2ePing=async function(){await _doPing('t2e-ping-in','t2e-ping-out');};
+function _renderIpPing(el,d){if(!d||!d.results){el.innerHTML=err(d||{});return;}const rows=d.results;const s=d.summary||{};const head='<div style="font-size:.78rem;color:var(--muted);margin-bottom:8px">'+s.total+' sender(s) probed on port(s) '+(s.ports||[]).join('/')+' ... '+s.reachable+' reachable, '+s.unreachable+' unreachable'+(s.avgLatencyMs!=null?' ... avg '+(s.avgLatencyMs)+' ms':'')+(s.callbacksConfigured!=null?' ... '+s.notified+' notice(s) delivered to '+s.callbacksConfigured+' callback(s)':'')+'</div>';const body=rows.map(function(x){var ok=x.reachable;var badge=ok?'<span class="badge badge-green">REACHABLE</span>':'<span class="badge badge-red">UNREACHABLE</span>';var detail=ok?('port '+x.port+' ... '+x.latencyMs+' ms'):(x.error||'unreachable');var notice=x.notified?'<span class="badge badge-green">DELIVERED'+(x.notifyStatus!=null?' '+x.notifyStatus:'')+'</span>':'<span class="badge badge-red">'+(x.notifyError==='NO_CALLBACK_URL'?'NO CALLBACK':'NOT DELIVERED')+'</span>';var noticeDetail=x.callbackUrl?escapeHtml(x.callbackUrl)+(x.notifyError&&x.notifyError!=='NO_CALLBACK_URL'?' ... '+escapeHtml(x.notifyError):''):'No callback URL on this entry';return '<tr><td style="padding:7px 8px;font-family:monospace">'+escapeHtml(x.ip)+'</td><td style="padding:7px 8px">'+badge+'</td><td style="padding:7px 8px;font-size:.74rem;color:var(--muted)">'+escapeHtml(detail)+'</td><td style="padding:7px 8px;font-size:.72rem">'+notice+'<div style="color:var(--muted);font-size:.68rem;word-break:break-all">'+noticeDetail+'</div></td><td style="padding:7px 8px;font-size:.72rem;color:var(--muted)">'+escapeHtml(x.note||'')+'</td></tr>';}).join('');el.innerHTML=head+'<div class="card" style="padding:0;overflow:hidden"><table style="width:100%;border-collapse:collapse;font-size:.8rem"><thead><tr style="background:var(--surf2)"><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">IP</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Status</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Detail</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Sender notice</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Note</th></tr></thead><tbody>'+body+'</tbody></table></div>';}
+window.t2ePingIp=async function(){const ip=document.getElementById('t2e-ip-ping-in').value.trim();if(!ip){toast('Enter a sender IP','err');return;}const el=document.getElementById('t2e-ip-ping-out');el.innerHTML='<div style="color:var(--muted);font-size:.8rem;padding:8px 0">Pinging '+ip+'...</div>';const r=await go('POST','/t2t/whitelist/ping',{ip});if(r.ok)_renderIpPing(el,r.d.data);else el.innerHTML=err(r.d);};
+window.t2ePingSenders=async function(){const el=document.getElementById('t2e-ip-ping-out');el.innerHTML='<div style="color:var(--muted);font-size:.8rem;padding:8px 0">Pinging all whitelisted senders...</div>';const r=await go('POST','/t2t/whitelist/ping',{});if(r.ok)_renderIpPing(el,r.d.data);else el.innerHTML=err(r.d);};
+window.t2eTx=async function(){const src=document.getElementById('t2e-src').value.trim(),dst=document.getElementById('t2e-dst').value.trim(),amt=document.getElementById('t2e-amt').value.trim(),cur=document.getElementById('t2e-cur').value,desc=document.getElementById('t2e-desc').value.trim();if(!src||!amt){toast('Source terminal and amount required','err');return;}const r=await go('POST','/t2t/transfer',{sourceId:src,destId:dst,amount:amt,currency:cur,description:desc||undefined});const el=document.getElementById('t2e-tx-out');if(r.ok&&r.d.data){const d=r.d.data;el.innerHTML='<div style="margin-top:12px;padding:16px;background:var(--success-bg,rgba(24,116,58,.1));border:1px solid var(--success);border-radius:8px"><strong style="font-size:.95rem">? '+d.reference+' ... COMPLETED</strong><br><br><table style="font-size:.82rem;border-collapse:collapse"><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Amount</td><td><strong>'+d.amount+' '+d.currency+'</strong></td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">From</td><td>'+d.sourceId+'</td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">To</td><td>'+d.destId+'</td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Your balance</td><td><strong>'+d.destBalance+' '+d.currency+'</strong></td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Journal</td><td style="font-family:monospace;font-size:.72rem">'+d.journalEntryRef+'</td></tr></table></div>';toast('Transfer completed','ok');}else{el.innerHTML='<div style="margin-top:8px;padding:12px;background:rgba(181,9,9,.08);border:1px solid var(--danger);border-radius:8px;font-size:.82rem">'+JSON.stringify(r.d.error||r.d)+'</div>';}};
+window.t2eHistLoad=async function(){const tid=document.getElementById('t2e-hist-in').value.trim();const count=document.getElementById('t2e-hist-n'),body=document.getElementById('t2e-hist-body');count.textContent='Loading...';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">Loading transfers...</td></tr>';const r=await go('GET','/t2t/transfers'+(tid?'?tid='+encodeURIComponent(tid):''),null);if(!r.ok){count.textContent='Unable to load transfers';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--danger)"></td></tr>';body.querySelector('td').textContent=apiErrorMessage(r.d,'Request failed');return;}const rows=r.d&&Array.isArray(r.d.data)?r.d.data:null;if(!rows){count.textContent='Unable to load transfers';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--danger)">The server returned an unexpected response.</td></tr>';return;}count.textContent=rows.length+' transfers';body.innerHTML=rows.length?rows.map(t=>'<tr><td style="padding:8px;font-family:monospace;font-size:.7rem">'+escapeHtml(t.reference)+'</td><td style="padding:8px">'+escapeHtml(t.sourceId)+'</td><td style="padding:8px">'+escapeHtml(t.destId)+'</td><td style="padding:8px;font-weight:600">'+escapeHtml(t.amount)+' '+escapeHtml(t.currency)+'</td><td style="padding:8px"><span class="badge badge-green">'+escapeHtml(t.status)+'</span></td><td style="padding:8px;font-size:.72rem;color:var(--muted)">'+(t.completedAt?new Date(t.completedAt).toLocaleString():'-')+'</td></tr>').join(''):'<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">No transfers yet</td></tr>';};
+window.t2eBalCheck=async function(){const tid=document.getElementById('t2e-bal-in').value.trim();const el=document.getElementById('t2e-bal-out');if(!tid){el.textContent='Enter a terminal ID. Open this tab to load your terminals.';return;}el.textContent='Loading balance...';const r=await go('GET','/t2t/balance/'+encodeURIComponent(tid),null);if(r.ok&&r.d&&r.d.data){const d=r.d.data;el.innerHTML='<div style="padding:16px;background:var(--surf2);border:1px solid var(--border);border-radius:8px;display:inline-block"><div style="font-size:.78rem;color:var(--muted)">'+escapeHtml(d.terminalId)+'</div><div style="font-size:2rem;font-weight:700;letter-spacing:-.04em">'+escapeHtml(d.balance)+' '+escapeHtml(d.currency)+'</div></div>';}else{el.textContent=apiErrorMessage(r.d,'Unable to load balance.');}};
+window.t2eTerminals=async function(){const el=document.getElementById('t2e-term-list');el.textContent='Loading terminals...';const r=await go('GET','/t2t/terminals',null);if(!r.ok){el.textContent=apiErrorMessage(r.d,'Unable to load terminals.');return;}const rows=r.d&&Array.isArray(r.d.data)?r.d.data:null;if(!rows){el.textContent='The server returned an unexpected terminals response.';return;}el.innerHTML=rows.length?'<div class="card" style="padding:0;overflow:hidden;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:.82rem"><thead><tr style="background:var(--surf2)"><th style="padding:8px;text-align:left;border-bottom:1px solid var(--border)">Terminal ID</th><th style="padding:8px;text-align:left;border-bottom:1px solid var(--border)">Model</th><th style="padding:8px;text-align:left;border-bottom:1px solid var(--border)">Location</th></tr></thead><tbody>'+rows.map(t=>'<tr><td style="padding:8px;font-family:monospace">'+escapeHtml(t.tid)+'</td><td style="padding:8px">'+escapeHtml(t.model||'External')+'</td><td style="padding:8px">'+escapeHtml(t.location||'-')+'</td></tr>').join('')+'</tbody></table></div>':'<div style="color:var(--muted);padding:12px">No terminals are registered for this account.</div>';const input=document.getElementById('t2e-bal-in');if(rows.length&&!input.value)input.value=rows[0].tid;if(input.value)await t2eBalCheck();};
 document.addEventListener('DOMContentLoaded',function(){const url=document.getElementById('t2e-server-url');if(url)url.textContent=window.location.origin;initTabs('t2e',function(target){if(target==='t2e-hist')t2eHistLoad();if(target==='t2e-bal')t2eTerminals();if(target==='t2e-ping')document.getElementById('t2e-ping-in').focus();if(target==='t2e-send')document.getElementById('t2e-src').focus();});t2eWlLoad();});
 })();
 <\/script>
@@ -11043,7 +11043,7 @@ document.addEventListener('DOMContentLoaded',function(){const url=document.getEl
 // Parses SWIFT MT103, ISO 20022 XML, JSON fund payloads and auto-credits ledger
 // -----------------------------------------------------------------------------
 function supePage() {
-  return page('SUPE � Secure Upload Processing Engine', '/merchant/supe', `
+  return page('SUPE ... Secure Upload Processing Engine', '/merchant/supe', `
 <style>
 .supe-drop{border:2px dashed var(--border);border-radius:12px;padding:48px 24px;text-align:center;cursor:pointer;transition:.2s;background:var(--surf2)}
 .supe-drop:hover,.supe-drop.drag{border-color:var(--accent);background:var(--accent-bg)}
@@ -11091,14 +11091,14 @@ function supePage() {
           <input type="file" id="supeFile" accept=".txt,.fin,.mt103,.xml,.json,.pdf" onchange="supeHandleFile(this.files[0])">
           <div class="supe-drop-icon" id="supeDropIcon">??</div>
           <div class="supe-drop-text" id="supeDropText">Drop file here or click to browse</div>
-          <div class="supe-drop-sub" id="supeDropSub">SWIFT MT103 � ISO 20022 XML � JSON � PDF � max 5MB</div>
+          <div class="supe-drop-sub" id="supeDropSub">SWIFT MT103 ... ISO 20022 XML ... JSON ... PDF ... max 5MB</div>
         </div>
 
         <div id="supeResult"></div>
 
         <div id="supeParseResult" style="display:none">
           <div class="supe-parsed">
-            <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px">Extracted Fields � review before submitting</div>
+            <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px">Extracted Fields ... review before submitting</div>
             <table id="supeFieldsTable"></table>
           </div>
 
@@ -11108,7 +11108,7 @@ function supePage() {
           </div>
 
           <div class="alert alert-warn" style="margin-top:8px;font-size:.78rem">
-            ? Verify the amount and reference match the sender's transfer. Submitting records this payment as <strong>PENDING</strong> � your wallet is credited only after the funding rail (Wise) confirms the funds have arrived.
+            ? Verify the amount and reference match the sender's transfer. Submitting records this payment as <strong>PENDING</strong> ... your wallet is credited only after the funding rail (Wise) confirms the funds have arrived.
           </div>
 
           <button class="btn btn-success supe-credit-btn" style="width:100%;margin-top:12px;justify-content:center" id="supeCreditBtn" onclick="supeCredit()">
@@ -11123,10 +11123,10 @@ function supePage() {
       <div class="card" style="margin-bottom:14px">
         <div class="card-header"><div class="card-title">?? Supported File Types</div></div>
         <table style="font-size:.8rem;width:100%;border-collapse:collapse">
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;font-weight:600">SWIFT MT103</td><td style="padding:7px 0;color:var(--muted)">.txt � .fin � .mt103</td><td style="padding:7px 0"><span class="badge badge-green">Auto-parse</span></td></tr>
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;font-weight:600">ISO 20022 XML</td><td style="padding:7px 0;color:var(--muted)">pain.001 � pacs.008 � camt.054</td><td style="padding:7px 0"><span class="badge badge-green">Auto-parse</span></td></tr>
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;font-weight:600">JSON Payload</td><td style="padding:7px 0;color:var(--muted)">.json � PrimeStack format</td><td style="padding:7px 0"><span class="badge badge-green">Auto-parse</span></td></tr>
-          <tr><td style="padding:7px 0;font-weight:600">PDF Statement</td><td style="padding:7px 0;color:var(--muted)">.pdf � text extraction</td><td style="padding:7px 0"><span class="badge badge-blue">Manual review</span></td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;font-weight:600">SWIFT MT103</td><td style="padding:7px 0;color:var(--muted)">.txt ... .fin ... .mt103</td><td style="padding:7px 0"><span class="badge badge-green">Auto-parse</span></td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;font-weight:600">ISO 20022 XML</td><td style="padding:7px 0;color:var(--muted)">pain.001 ... pacs.008 ... camt.054</td><td style="padding:7px 0"><span class="badge badge-green">Auto-parse</span></td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;font-weight:600">JSON Payload</td><td style="padding:7px 0;color:var(--muted)">.json ... PrimeStack format</td><td style="padding:7px 0"><span class="badge badge-green">Auto-parse</span></td></tr>
+          <tr><td style="padding:7px 0;font-weight:600">PDF Statement</td><td style="padding:7px 0;color:var(--muted)">.pdf ... text extraction</td><td style="padding:7px 0"><span class="badge badge-blue">Manual review</span></td></tr>
         </table>
       </div>
 
@@ -11195,7 +11195,7 @@ function supePage() {
     document.getElementById('supeDropText').textContent =
       name || 'Drop file here or click to browse';
     document.getElementById('supeDropSub').textContent =
-      detail || 'SWIFT MT103 � ISO 20022 XML � JSON � PDF � max 5MB';
+      detail || 'SWIFT MT103 ... ISO 20022 XML ... JSON ... PDF ... max 5MB';
   }
   function supeResetForm() {
     var input = document.getElementById('supeFile');
@@ -11229,8 +11229,8 @@ function supePage() {
         'MB, which exceeds the 5MB limit.', [{ label: 'OK', cls: 'btn-primary' }]);
       return;
     }
-    supeSetDropState('busy', name, 'Reading file�');
-    supeStatus('info', '? Reading ' + escapeHtml(name) + '�');
+    supeSetDropState('busy', name, 'Reading file...');
+    supeStatus('info', '? Reading ' + escapeHtml(name) + '...');
     var reader = new FileReader();
     reader.onerror = function() {
       supeSetDropState('idle');
@@ -11321,7 +11321,7 @@ function supePage() {
       };
     }
 
-    // PDF / unknown � manual
+    // PDF / unknown ... manual
     return {
       format: 'PDF / Unknown',
       amount: '',
@@ -11330,7 +11330,7 @@ function supePage() {
       sender: '',
       senderAccount: '',
       date: new Date().toISOString().split('T')[0],
-      description: 'Manual upload � please fill fields',
+      description: 'Manual upload ... please fill fields',
       requiresManual: true,
       raw: content.substring(0, 200)
     };
@@ -11356,7 +11356,7 @@ function supePage() {
     var el = document.getElementById('supeParseResult');
     var tbl = document.getElementById('supeFieldsTable');
     supeSetDropState('file', p.fileName || 'Selected file',
-      p.format ? (p.format + ' � ' + Math.max(1, Math.round((p.fileSize || 0) / 1024)) + ' KB') : 'File selected');
+      p.format ? (p.format + ' ... ' + Math.max(1, Math.round((p.fileSize || 0) / 1024)) + ' KB') : 'File selected');
 
     if (p.error) {
       el.style.display = 'none';
@@ -11384,11 +11384,11 @@ function supePage() {
 
     var complete = p.amount && !isNaN(parseFloat(p.amount)) && p.reference;
     if (!complete) {
-      supeStatus('warn', '? ' + escapeHtml(p.fileName || 'File') + ' parsed, but the amount and/or reference are missing � fill them in below, then credit.');
-      toast('File parsed � review the fields', 'warning');
+      supeStatus('warn', '? ' + escapeHtml(p.fileName || 'File') + ' parsed, but the amount and/or reference are missing ... fill them in below, then credit.');
+      toast('File parsed ... review the fields', 'warning');
     } else if (p.requiresManual) {
       supeStatus('warn', '? File parsed. Verify the extracted fields below before crediting.');
-      toast('File parsed � verify before crediting', 'warning');
+      toast('File parsed ... verify before crediting', 'warning');
     } else {
       supeStatus('ok', '? ' + escapeHtml(p.fileName || 'File') + ' parsed successfully. Review the fields, then submit for verification.');
       toast('File parsed successfully', 'ok');
@@ -11428,8 +11428,8 @@ function supePage() {
     }
 
     var btn = document.getElementById('supeCreditBtn');
-    if (btn) { btn.disabled = true; btn.textContent = 'Processing�'; }
-    supeStatus('info', '? Submitting ' + amount + ' ' + currency + '�');
+    if (btn) { btn.disabled = true; btn.textContent = 'Processing...'; }
+    supeStatus('info', '? Submitting ' + amount + ' ' + currency + '...');
 
     try {
       var r = await api('POST', '/supe/process', {
@@ -11450,8 +11450,8 @@ function supePage() {
         var ref = escapeHtml(d.reference || reference);
         if (d.status === 'PENDING') {
           supeStatus('ok', '?? ' + escapeHtml(d.amount) + ' ' + escapeHtml(d.currency) +
-            ' recorded as PENDING � awaiting rail confirmation for reference <code>' + ref + '</code>');
-          toast('XML submitted � pending rail confirmation', 'ok');
+            ' recorded as PENDING ... awaiting rail confirmation for reference <code>' + ref + '</code>');
+          toast('XML submitted ... pending rail confirmation', 'ok');
           supePopup('info', 'Submitted for verification',
             'Recorded <b>' + escapeHtml(d.amount) + ' ' + escapeHtml(d.currency) + '</b> as <b>PENDING</b> from <b>' +
             escapeHtml(d.fileName || _parsed.fileName || 'uploaded file') + '</b>.<br><br>' +
@@ -11463,8 +11463,8 @@ function supePage() {
         } else {
           var journal = escapeHtml(d.journalEntryRef || '');
           supeStatus('ok', '? Credited ' + escapeHtml(d.amount) + ' ' + escapeHtml(d.currency) +
-            ' � journal <code>' + journal + '</code>');
-          toast('File uploaded � funds credited', 'ok');
+            ' ... journal <code>' + journal + '</code>');
+          toast('File uploaded ... funds credited', 'ok');
           supePopup('ok', 'File uploaded successfully',
             'Credited <b>' + escapeHtml(d.amount) + ' ' + escapeHtml(d.currency) + '</b> from <b>' +
             escapeHtml(d.fileName || _parsed.fileName || 'uploaded file') + '</b>.<br><br>' +
@@ -11516,12 +11516,12 @@ function supePage() {
         '</tr></thead><tbody>' +
         uploads.map(function(u){
           var statusCls = u.status==='CREDITED' ? 'badge-green' : (u.status==='FAILED'||u.status==='REJECTED') ? 'badge-red' : 'badge-yellow';
-          var fname = u.fileName || '�';
+          var fname = u.fileName || '...';
           var receipt = (u.status==='CREDITED' && u.journalRef)
             ? '<a href="/api/supe/uploads/' + encodeURIComponent(u.journalRef) + '/pdf" target="_blank" title="Download receipt">PDF ?</a>'
-            : '<span style="color:var(--muted)">�</span>';
+            : '<span style="color:var(--muted)">...</span>';
           return '<tr>' +
-            '<td style="padding:6px 8px;font-weight:600" title="' + escapeHtml(fname) + '">' + escapeHtml(fname.length > 28 ? fname.substring(0, 25) + '�' : fname) + '</td>' +
+            '<td style="padding:6px 8px;font-weight:600" title="' + escapeHtml(fname) + '">' + escapeHtml(fname.length > 28 ? fname.substring(0, 25) + '...' : fname) + '</td>' +
             '<td style="padding:6px 8px;font-family:monospace">' + escapeHtml((u.reference||'').substring(0,20)) + '</td>' +
             '<td style="padding:6px 8px;font-weight:600">' + escapeHtml(u.amount) + ' ' + escapeHtml(u.currency) + '</td>' +
             '<td style="padding:6px 8px">' + escapeHtml(u.format||'') + '</td>' +
@@ -11559,13 +11559,13 @@ function t2tLoadStats() {
     document.getElementById('t2t-stat-approved').textContent = approved;
     document.getElementById('t2t-stat-declined').textContent = declined;
     document.getElementById('t2t-stat-volume').textContent = '$'+volume.toLocaleString('en-US',{minimumFractionDigits:2});
-    document.getElementById('t2t-stat-ms').textContent = msCount>0 ? Math.round(totalMs/msCount)+'ms' : '�';
+    document.getElementById('t2t-stat-ms').textContent = msCount>0 ? Math.round(totalMs/msCount)+'ms' : '...';
   });
   api('GET','/settlement-queue?status=PENDING').then(function(r) {
     var list=Array.isArray(r.data.data)?r.data.data:Array.isArray(r.data)?r.data:[];
-    document.getElementById('t2t-stat-pending').textContent = Array.isArray(list)?list.length:'�';
+    document.getElementById('t2t-stat-pending').textContent = Array.isArray(list)?list.length:'...';
     if(!r.ok)toast('Could not load settlement queue statistics','err');
-    else if(r.data.meta && r.data.meta.degraded){document.getElementById('t2t-stat-pending').textContent='�';}
+    else if(r.data.meta && r.data.meta.degraded){document.getElementById('t2t-stat-pending').textContent='...';}
   });
 }
 
@@ -11660,7 +11660,7 @@ function t2tSend() {
   if(Object.keys(meta).length>0)body.metadata=meta;
 
   var btn=document.getElementById('t2t-submit-btn');
-  btn.disabled=true;btn.textContent='Processing�';
+  btn.disabled=true;btn.textContent='Processing...';
 
   api('POST','/transactions',body).then(function(r) {
     var d=r.data.data||r.data;
@@ -11673,13 +11673,13 @@ function t2tSend() {
     document.getElementById('t2t-result-icon').textContent=approved?'?':'?';
     document.getElementById('t2t-result-status').textContent=approved?'APPROVED':'DECLINED';
     document.getElementById('t2t-result-status').style.color=approved?'var(--success)':'var(--danger)';
-    document.getElementById('t2t-result-rc').textContent='RC: '+(d.responseCode||'�')+' � '+(d.responseMessage||'');
-    document.getElementById('t2t-r-txref').textContent=d.txRef||'�';
-    document.getElementById('t2t-r-auth').textContent=d.authCode||'�';
-    document.getElementById('t2t-r-stan').textContent=d.stan||'�';
-    document.getElementById('t2t-r-rrn').textContent=d.rrn||'�';
-    document.getElementById('t2t-r-ms').textContent=(d.processingTimeMs||'�')+'ms';
-    document.getElementById('t2t-r-msg').textContent=d.responseMessage||'�';
+    document.getElementById('t2t-result-rc').textContent='RC: '+(d.responseCode||'...')+' ... '+(d.responseMessage||'');
+    document.getElementById('t2t-r-txref').textContent=d.txRef||'...';
+    document.getElementById('t2t-r-auth').textContent=d.authCode||'...';
+    document.getElementById('t2t-r-stan').textContent=d.stan||'...';
+    document.getElementById('t2t-r-rrn').textContent=d.rrn||'...';
+    document.getElementById('t2t-r-ms').textContent=(d.processingTimeMs||'...')+'ms';
+    document.getElementById('t2t-r-msg').textContent=d.responseMessage||'...';
     document.getElementById('t2t-result-summary').style.display='block';
 
     var el=document.getElementById('t2t-result');
@@ -11687,12 +11687,12 @@ function t2tSend() {
     el.textContent=JSON.stringify(d,null,2);
 
     if(approved){
-      toast('? APPROVED � Auth: '+d.authCode+' | RRN: '+d.rrn,'ok');
+      toast('? APPROVED ... Auth: '+d.authCode+' | RRN: '+d.rrn,'ok');
       // Clear ref so next tx gets auto-generated
       document.getElementById('t-ref').value='';
       t2tLoadStats();
     } else {
-      toast('? DECLINED � RC '+d.responseCode+': '+d.responseMessage,'err');
+      toast('? DECLINED ... RC '+d.responseCode+': '+d.responseMessage,'err');
     }
     t2tLoadHistory();
     btn.disabled=false;btn.textContent='? Process Transaction';
@@ -11724,12 +11724,12 @@ function t2tBulkSend() {
       document.getElementById('bulk-status').textContent='Complete: '+approved+' approved, '+declined+' declined';
       var sum=document.getElementById('bulk-summary');
       sum.style.display='block';
-      sum.innerHTML='<strong>Batch Complete</strong> � '+approved+' approved / '+declined+' declined | Total volume: '+currency+' '+totalVol.toLocaleString('en-US',{minimumFractionDigits:2});
+      sum.innerHTML='<strong>Batch Complete</strong> ... '+approved+' approved / '+declined+' declined | Total volume: '+currency+' '+totalVol.toLocaleString('en-US',{minimumFractionDigits:2});
       t2tLoadStats();return;
     }
     var bar=document.getElementById('bulk-progress-bar');
     bar.style.width=Math.round((idx/lines.length)*100)+'%';
-    document.getElementById('bulk-status').textContent='Processing '+(idx+1)+'/'+lines.length+'�';
+    document.getElementById('bulk-status').textContent='Processing '+(idx+1)+'/'+lines.length+'...';
 
     var parts=lines[idx].split('|');
     if(parts.length<3){
@@ -11751,12 +11751,12 @@ function t2tBulkSend() {
       if(ok){approved++;totalVol+=parseFloat(amt);}else declined++;
       var tbody=document.getElementById('bulk-tbody');
       tbody.innerHTML+='<tr style="background:'+(ok?'var(--success-bg)':'var(--danger-bg)')+'"><td>'+(idx+1)+'</td>'
-        +'<td><code style="font-size:.68rem">'+(rd.txRef||'�')+'</code></td>'
+        +'<td><code style="font-size:.68rem">'+(rd.txRef||'...')+'</code></td>'
         +'<td>'+currency+' '+parseFloat(amt).toLocaleString('en-US',{minimumFractionDigits:2})+'</td>'
         +'<td><span class="badge '+(ok?'badge-green':'badge-red')+'">'+t2tEscapeHtml(rd.status||(ok?'APPROVED':'DECLINED'))+'</span></td>'
-        +'<td><strong>'+(rd.responseCode||'�')+'</strong></td>'
-        +'<td><code>'+(rd.authCode||'�')+'</code></td>'
-        +'<td>'+(rd.processingTimeMs||'�')+'ms</td></tr>';
+        +'<td><strong>'+(rd.responseCode||'...')+'</strong></td>'
+        +'<td><code>'+(rd.authCode||'...')+'</code></td>'
+        +'<td>'+(rd.processingTimeMs||'...')+'ms</td></tr>';
       idx++;
       if(!ok&&stopOnFail){document.getElementById('bulk-status').textContent='Stopped after failure at row '+(idx);return;}
       setTimeout(next,delay);
@@ -11826,11 +11826,11 @@ function t2tStreamTick(){
         +'<td>'+t.currency+'</td>'
         +'<td style="font-size:.68rem;max-width:100px;overflow:hidden;text-overflow:ellipsis">'+t.source_account+'</td>'
         +'<td style="font-size:.68rem;max-width:100px;overflow:hidden;text-overflow:ellipsis">'+t.destination_account+'</td>'
-        +'<td><code style="font-size:.7rem">'+(t.terminal_id||'�')+'</code></td>'
-        +'<td><span style="color:'+(t.risk_score>70?'var(--danger)':t.risk_score>40?'var(--warn)':'var(--success)')+'">'+(t.risk_score!==null&&t.risk_score!==undefined?t.risk_score:'�')+'</span></td>'
+        +'<td><code style="font-size:.7rem">'+(t.terminal_id||'...')+'</code></td>'
+        +'<td><span style="color:'+(t.risk_score>70?'var(--danger)':t.risk_score>40?'var(--warn)':'var(--success)')+'">'+(t.risk_score!==null&&t.risk_score!==undefined?t.risk_score:'...')+'</span></td>'
         +'<td><span class="badge '+(ok?'badge-green':rev?'badge-yellow':'badge-red')+'">'+t.status+'</span></td>'
-        +'<td><strong>'+(t.response_code||'�')+'</strong></td>'
-        +'<td><code style="font-size:.7rem">'+(t.auth_code||'�')+'</code></td>'
+        +'<td><strong>'+(t.response_code||'...')+'</strong></td>'
+        +'<td><code style="font-size:.7rem">'+(t.auth_code||'...')+'</code></td>'
         +'<td style="font-size:.7rem">'+new Date(t.received_at).toLocaleTimeString()+'</td>'
         +'</tr>';
     }).join('');
@@ -11868,12 +11868,12 @@ function t2tLoadHistory(){
           +'<td>'+t2tEscapeHtml(t.currency)+'</td>'
           +'<td style="font-size:.68rem;max-width:90px;overflow:hidden;text-overflow:ellipsis">'+t2tEscapeHtml(t.source_account)+'</td>'
           +'<td style="font-size:.68rem;max-width:90px;overflow:hidden;text-overflow:ellipsis">'+t2tEscapeHtml(t.destination_account)+'</td>'
-          +'<td><code style="font-size:.7rem">'+t2tEscapeHtml(t.terminal_id||'�')+'</code></td>'
-          +'<td><span style="color:'+(t.risk_score>70?'var(--danger)':t.risk_score>40?'var(--warn)':'var(--success)')+'">'+(t.risk_score!==null&&t.risk_score!==undefined?t.risk_score:'�')+'</span></td>'
-          +'<td><strong>'+t2tEscapeHtml(t.response_code||'�')+'</strong></td>'
-          +'<td><code style="font-size:.7rem">'+t2tEscapeHtml(t.auth_code||'�')+'</code></td>'
+          +'<td><code style="font-size:.7rem">'+t2tEscapeHtml(t.terminal_id||'...')+'</code></td>'
+          +'<td><span style="color:'+(t.risk_score>70?'var(--danger)':t.risk_score>40?'var(--warn)':'var(--success)')+'">'+(t.risk_score!==null&&t.risk_score!==undefined?t.risk_score:'...')+'</span></td>'
+          +'<td><strong>'+t2tEscapeHtml(t.response_code||'...')+'</strong></td>'
+          +'<td><code style="font-size:.7rem">'+t2tEscapeHtml(t.auth_code||'...')+'</code></td>'
           +'<td><span class="badge '+(t.status==='APPROVED'?'badge-green':t.status==='REVERSED'?'badge-yellow':t.status==='DECLINED'?'badge-red':'badge-gray')+'">'+t2tEscapeHtml(t.status)+'</span></td>'
-          +'<td style="font-size:.7rem">'+(t.processing_time_ms||'�')+'ms</td>'
+          +'<td style="font-size:.7rem">'+(t.processing_time_ms||'...')+'ms</td>'
           +'<td style="font-size:.68rem">'+new Date(t.received_at).toLocaleString()+'</td>'
           +'</tr>';
       }).join('');
@@ -11882,7 +11882,7 @@ function t2tLoadHistory(){
     var renderRecent=function(tbody,list){
       if(!tbody)return;
       if(!list.length){tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">No transactions found</td></tr>';return;}
-      tbody.innerHTML=list.map(function(t){var ref=t.tx_ref||t.txRef||'';return '<tr><td><button class="btn btn-ghost btn-sm" data-lookup-ref="'+t2tEscapeHtml(ref)+'">'+t2tEscapeHtml(ref)+'</button></td><td>'+t2tEscapeHtml(t.tx_type)+'</td><td>'+t2tEscapeHtml(t.amount)+'</td><td>'+t2tEscapeHtml(t.terminal_id||'�')+'</td><td>'+t2tEscapeHtml(t.status)+'</td><td>'+t2tEscapeHtml(t.response_code||'�')+'</td><td>'+t2tEscapeHtml(t.processing_time_ms||'�')+'</td><td>'+t2tEscapeHtml(t.received_at?new Date(t.received_at).toLocaleString():'�')+'</td></tr>';}).join('');
+      tbody.innerHTML=list.map(function(t){var ref=t.tx_ref||t.txRef||'';return '<tr><td><button class="btn btn-ghost btn-sm" data-lookup-ref="'+t2tEscapeHtml(ref)+'">'+t2tEscapeHtml(ref)+'</button></td><td>'+t2tEscapeHtml(t.tx_type)+'</td><td>'+t2tEscapeHtml(t.amount)+'</td><td>'+t2tEscapeHtml(t.terminal_id||'...')+'</td><td>'+t2tEscapeHtml(t.status)+'</td><td>'+t2tEscapeHtml(t.response_code||'...')+'</td><td>'+t2tEscapeHtml(t.processing_time_ms||'...')+'</td><td>'+t2tEscapeHtml(t.received_at?new Date(t.received_at).toLocaleString():'...')+'</td></tr>';}).join('');
       tbody.querySelectorAll('[data-lookup-ref]').forEach(function(button){button.addEventListener('click',function(){document.getElementById('lu-ref').value=button.dataset.lookupRef;t2tLookup();});});
     };
     renderFull(document.getElementById('hist-tbody'),fullList);
@@ -11906,14 +11906,14 @@ function t2tLoadAcquirers(){
     var rows=list.map(function(a){return '<tr><td><strong>'+t2tEscapeHtml(a.code)+'</strong></td><td>'+t2tEscapeHtml(a.name)+'</td><td><code>'+t2tEscapeHtml(a.host)+':'+t2tEscapeHtml(a.port)+'</code></td><td><span class="badge badge-blue">'+t2tEscapeHtml(a.protocol)+'</span></td></tr>';}).join('');
     document.getElementById('acq2-tbody').innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted)">No acquirers</td></tr>';
     var sel=document.getElementById('rr2-acquirer');
-    sel.innerHTML='<option value="">� select acquirer �</option>'+list.map(function(a){return '<option value="'+t2tEscapeHtml(a.id)+'">'+t2tEscapeHtml(a.code)+' � '+t2tEscapeHtml(a.name)+'</option>';}).join('');
+    sel.innerHTML='<option value="">... select acquirer ...</option>'+list.map(function(a){return '<option value="'+t2tEscapeHtml(a.id)+'">'+t2tEscapeHtml(a.code)+' ... '+t2tEscapeHtml(a.name)+'</option>';}).join('');
   });
 }
 function t2tLoadRules(){
   api('GET','/routing-rules').then(function(r){
     var list=Array.isArray(r.data.data)?r.data.data:Array.isArray(r.data)?r.data:[];
     if(!r.ok){document.getElementById('rr2-tbody').innerHTML='<tr><td colspan="5">Unable to load routing rules</td></tr>';toast('Could not load routing rules','err');return;}
-    var rows=list.map(function(ru){return '<tr><td><strong>'+t2tEscapeHtml(ru.rule_name||ru.name)+'</strong></td><td>'+t2tEscapeHtml(ru.acquirer_code||ru.acquirer_id||'�')+'</td><td>'+t2tEscapeHtml(ru.match_tx_type||'Any')+'</td><td>'+t2tEscapeHtml(ru.match_currency||'Any')+'</td><td>'+t2tEscapeHtml(ru.priority)+'</td></tr>';}).join('');
+    var rows=list.map(function(ru){return '<tr><td><strong>'+t2tEscapeHtml(ru.rule_name||ru.name)+'</strong></td><td>'+t2tEscapeHtml(ru.acquirer_code||ru.acquirer_id||'...')+'</td><td>'+t2tEscapeHtml(ru.match_tx_type||'Any')+'</td><td>'+t2tEscapeHtml(ru.match_currency||'Any')+'</td><td>'+t2tEscapeHtml(ru.priority)+'</td></tr>';}).join('');
     document.getElementById('rr2-tbody').innerHTML=rows||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">No routing rules</td></tr>';
   });
 }
@@ -11944,28 +11944,28 @@ function railsPage() {
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Payment Rails</div>
   <h1>Payment Rails</h1>
-  <p style="max-width:700px">Pass-through routing. You are the rails � not the vault. Customers register their own bank account. When Wise receives money for them, the platform instantly routes it to their bank. <strong>Zero holding. Zero custody.</strong></p>
+  <p style="max-width:700px">Pass-through routing. You are the rails ... not the vault. Customers register their own bank account. When Wise receives money for them, the platform instantly routes it to their bank. <strong>Zero holding. Zero custody.</strong></p>
 </div>
 
 <div class="stat-row" style="margin-bottom:20px">
   <div class="stat" style="border-color:var(--accent-border);background:var(--accent-bg)">
-    <div class="stat-val" id="rl-stat-customers" style="color:var(--accent)">�</div>
+    <div class="stat-val" id="rl-stat-customers" style="color:var(--accent)">...</div>
     <div class="stat-lbl">Customers</div>
   </div>
   <div class="stat" style="border-color:var(--success-border);background:var(--success-bg)">
-    <div class="stat-val" id="rl-stat-completed" style="color:var(--success)">�</div>
+    <div class="stat-val" id="rl-stat-completed" style="color:var(--success)">...</div>
     <div class="stat-lbl">Payouts Completed</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="rl-stat-volume" style="color:var(--accent)">�</div>
+    <div class="stat-val" id="rl-stat-volume" style="color:var(--accent)">...</div>
     <div class="stat-lbl">Total Volume</div>
   </div>
   <div class="stat" style="border-color:var(--danger-border)">
-    <div class="stat-val" id="rl-stat-failed" style="color:var(--danger)">�</div>
+    <div class="stat-val" id="rl-stat-failed" style="color:var(--danger)">...</div>
     <div class="stat-lbl">Failed</div>
   </div>
   <div class="stat">
-    <div class="stat-val" id="rl-stat-svc" style="color:var(--muted)">�</div>
+    <div class="stat-val" id="rl-stat-svc" style="color:var(--muted)">...</div>
     <div class="stat-lbl">Rails Service</div>
   </div>
   <div style="display:flex;align-items:center"><button class="btn btn-ghost btn-sm" onclick="rlLoadStats()">?</button></div>
@@ -11983,14 +11983,14 @@ function railsPage() {
 <div id="rl-how" class="tab-pane active" data-g="rl">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title">The Rails Flow � Step by Step</div>
+    <div class="card-title">The Rails Flow ... Step by Step</div>
     <div style="font-size:.85rem;display:grid;grid-template-columns:32px 1fr;gap:12px 14px;align-items:start;margin-top:8px">
       <div style="width:32px;height:32px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800">1</div>
       <div style="padding-top:5px"><strong>Customer registers on your platform</strong><div style="color:var(--text2);font-size:.78rem;margin-top:2px">Provides their real bank account: ACH, SEPA, Faster Payments, or Mobile Money</div></div>
       <div style="width:32px;height:32px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800">2</div>
       <div style="padding-top:5px"><strong>You assign them a Wise virtual account</strong><div style="color:var(--text2);font-size:.78rem;margin-top:2px">A unique Wise IBAN linked to their profile on your platform</div></div>
       <div style="width:32px;height:32px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800">3</div>
-      <div style="padding-top:5px"><strong>Sender wires money to that Wise account</strong><div style="color:var(--text2);font-size:.78rem;margin-top:2px">SWIFT, SEPA, ACH, Faster Payments � any rail worldwide</div></div>
+      <div style="padding-top:5px"><strong>Sender wires money to that Wise account</strong><div style="color:var(--text2);font-size:.78rem;margin-top:2px">SWIFT, SEPA, ACH, Faster Payments ... any rail worldwide</div></div>
       <div style="width:32px;height:32px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800">4</div>
       <div style="padding-top:5px"><strong>Wise notifies your platform instantly</strong><div style="color:var(--text2);font-size:.78rem;margin-top:2px">Webhook: <code>incoming-transfer#credited</code> ? rails service</div></div>
       <div style="width:32px;height:32px;background:var(--success);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800">5</div>
@@ -12014,11 +12014,11 @@ function railsPage() {
     <div class="card" style="margin-top:12px">
       <div class="card-title">Supported Payout Methods</div>
       <div style="font-size:.82rem;line-height:2.2">
-        <div>?? <strong>ACH</strong> � US routing + account (1-2 days)</div>
-        <div>???? <strong>Faster Payments</strong> � UK sort code + account (seconds)</div>
-        <div>???? <strong>SEPA</strong> � EU IBAN (same day)</div>
-        <div>?? <strong>SWIFT</strong> � International IBAN/SWIFT (1-5 days)</div>
-        <div>?? <strong>Mobile Money</strong> � M-Pesa, MTN, Airtel, Orange</div>
+        <div>?? <strong>ACH</strong> ... US routing + account (1-2 days)</div>
+        <div>???? <strong>Faster Payments</strong> ... UK sort code + account (seconds)</div>
+        <div>???? <strong>SEPA</strong> ... EU IBAN (same day)</div>
+        <div>?? <strong>SWIFT</strong> ... International IBAN/SWIFT (1-5 days)</div>
+        <div>?? <strong>Mobile Money</strong> ... M-Pesa, MTN, Airtel, Orange</div>
       </div>
     </div>
   </div>
@@ -12029,7 +12029,7 @@ function railsPage() {
 <div class="card" style="margin-top:16px">
   <div class="card-header"><div><div class="card-title">Registered Customers</div><div class="card-sub">Each customer's received funds are automatically routed to their bank account</div></div><button class="btn btn-ghost btn-sm" onclick="rlLoadCustomers()">? Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Payout Method</th><th>Bank Account</th><th>Total Received</th><th>Txns</th><th>Registered</th><th>Action</th></tr></thead>
-  <tbody id="rl-customers-tbody"><tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted)">Loading�</td></tr></tbody></table></div>
+  <tbody id="rl-customers-tbody"><tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted)">Loading...</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -12045,8 +12045,8 @@ function railsPage() {
       <div class="form-row"><div class="form-group"><label>Wise IBAN</label><input id="rc-wise-iban" class="input-mono" placeholder="GB29TRWI23148012345678"></div><div class="form-group"><label>Wise Account Number</label><input id="rc-wise-acct" class="input-mono" placeholder="12345678"></div></div>
     </div>
     <div style="border-top:1px solid var(--border);margin:12px 0;padding-top:12px">
-      <div style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Payout Destination � Customer's Real Bank</div>
-      <div class="form-group"><label>Payout Method *</label><select id="rc-bank-type" onchange="rlToggleBankFields()"><option value="ACH">?? ACH � US Bank (routing + account)</option><option value="FASTER_PAYMENTS">???? Faster Payments � UK (sort code + account)</option><option value="SEPA">???? SEPA � EU (IBAN)</option><option value="BANK_ACCOUNT">?? International SWIFT/IBAN</option><option value="MOBILE_MONEY">?? Mobile Money (M-Pesa, MTN, Airtel)</option></select></div>
+      <div style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Payout Destination ... Customer's Real Bank</div>
+      <div class="form-group"><label>Payout Method *</label><select id="rc-bank-type" onchange="rlToggleBankFields()"><option value="ACH">?? ACH ... US Bank (routing + account)</option><option value="FASTER_PAYMENTS">???? Faster Payments ... UK (sort code + account)</option><option value="SEPA">???? SEPA ... EU (IBAN)</option><option value="BANK_ACCOUNT">?? International SWIFT/IBAN</option><option value="MOBILE_MONEY">?? Mobile Money (M-Pesa, MTN, Airtel)</option></select></div>
       <div class="form-group"><label>Account Holder Name *</label><input id="rc-holder" placeholder="Full legal name on bank account"></div>
       <div class="form-group"><label>Payout Currency *</label><select id="rc-bank-currency"><option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="AED">AED</option><option value="NGN">NGN</option><option value="KES">KES</option></select></div>
       <div id="rc-ach-fields">
@@ -12074,7 +12074,7 @@ function railsPage() {
 <div class="card" style="margin-top:16px">
   <div class="card-header"><div><div class="card-title">Rails Transactions</div><div class="card-sub">Every transfer received + payout dispatched</div></div><button class="btn btn-ghost btn-sm" onclick="rlLoadTransactions()">? Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Amount</th><th>Currency</th><th>From</th><th>Payout Ref</th><th>Status</th><th>Time</th></tr></thead>
-  <tbody id="rl-tx-tbody"><tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">Loading�</td></tr></tbody></table></div>
+  <tbody id="rl-tx-tbody"><tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">Loading...</td></tr></tbody></table></div>
 </div>
 </div>
 
@@ -12085,7 +12085,7 @@ function railsPage() {
     <div class="alert alert-warn" style="margin-bottom:14px">Simulates the full rails pipeline. Register a customer first, then simulate a transfer to their Wise IBAN.</div>
     <div class="form-row"><div class="form-group"><label>Amount *</label><input id="sim-amount" type="number" placeholder="500.00" step="0.01" value="500.00"></div><div class="form-group"><label>Currency</label><select id="sim-currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option></select></div></div>
     <div class="form-group"><label>Sender Name</label><input id="sim-sender" value="Test Sender"></div>
-    <div class="form-group"><label>Destination (Customer Wise IBAN)</label><select id="sim-wise-iban"><option value="">Loading customers�</option></select></div>
+    <div class="form-group"><label>Destination (Customer Wise IBAN)</label><select id="sim-wise-iban"><option value="">Loading customers...</option></select></div>
     <div class="form-group"><label>Payment Reference</label><input id="sim-ref" placeholder="INV-001"></div>
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="rlSimulate()">?? Run Simulation</button>
     <pre class="result" id="sim-result" style="max-height:400px"></pre>
@@ -12099,7 +12099,7 @@ function railsPage() {
 
 <div id="rl-setup" class="tab-pane" data-g="rl">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
-  <div><div class="card"><div class="card-title">Rails Service Status</div><pre class="result" id="rl-svc-result" style="max-height:200px">Click check�</pre><button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="rlCheckService()">Check</button></div>
+  <div><div class="card"><div class="card-title">Rails Service Status</div><pre class="result" id="rl-svc-result" style="max-height:200px">Click check...</pre><button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="rlCheckService()">Check</button></div>
   <div class="card" style="margin-top:12px"><div class="card-title">Service Startup</div><pre style="background:var(--bg);padding:12px;border-radius:8px;font-size:.75rem;font-family:monospace;border:1px solid var(--border)">node start-platform.mjs   # API + rails + console</pre><div style="font-size:.78rem;color:var(--text2);margin-top:8px">Register the webhook in Wise ? event: <code>incoming-transfer#credited</code><br>URL: <code>https://&lt;your-host&gt;/api/rails/webhook</code></div></div></div>
   <div class="card"><div class="card-title">Required Environment Variables</div><pre style="background:var(--bg);padding:14px;border-radius:8px;font-size:.75rem;font-family:monospace;border:1px solid var(--border);line-height:1.8">WISE_API_KEY=your_api_token
 WISE_PROFILE_ID=your_profile_id
@@ -12130,7 +12130,7 @@ function rlRegisterCustomer(){
   else if(bankType==='SEPA'){bankDetails.iban=document.getElementById('rc-iban').value.trim().replace(/\\s/g,'');if(!bankDetails.iban){toast('IBAN required','err');return;}}
   else if(bankType==='BANK_ACCOUNT'){bankDetails.swiftCode=document.getElementById('rc-swift').value.trim();bankDetails.iban=document.getElementById('rc-swift-iban').value.trim().replace(/\\s/g,'');bankDetails.bankName=document.getElementById('rc-swift-bank').value.trim();if(!bankDetails.swiftCode&&!bankDetails.iban){toast('SWIFT or IBAN required','err');return;}}
   else if(bankType==='MOBILE_MONEY'){bankDetails.phone=document.getElementById('rc-mm-phone').value.trim();bankDetails.provider=document.getElementById('rc-mm-provider').value;if(!bankDetails.phone){toast('Phone required','err');return;}}
-  var btn=document.querySelector('[onclick="rlRegisterCustomer()"]');if(btn){btn.disabled=true;btn.textContent='Registering�';}
+  var btn=document.querySelector('[onclick="rlRegisterCustomer()"]');if(btn){btn.disabled=true;btn.textContent='Registering...';}
   fetch(RAILS+'/rails/customers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,phone:phone||undefined,country,wiseIBAN:wiseIBAN||undefined,wiseAccountNumber:wiseAcct||undefined,bankDetails})}).then(function(r){return r.json();}).then(function(d){
     var el=document.getElementById('rc-result');el.className='result show '+(d.success?'ok':'err');el.textContent=JSON.stringify(d,null,2);
     if(d.success){toast('Customer registered: '+name+' ('+d.data.id+')','ok');['rc-name','rc-email','rc-phone','rc-wise-iban','rc-wise-acct','rc-holder','rc-routing','rc-acct-num','rc-sort','rc-fp-acct','rc-iban','rc-swift','rc-swift-iban','rc-swift-bank','rc-mm-phone'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});rlLoadCustomers();rlLoadStats();}
@@ -12141,23 +12141,23 @@ function rlRegisterCustomer(){
 function rlLoadCustomers(){
   fetch(RAILS+'/rails/customers').then(function(r){return r.json();}).then(function(d){
     var list=d.data||[];var tbody=document.getElementById('rl-customers-tbody');
-    var simSel=document.getElementById('sim-wise-iban');if(simSel)simSel.innerHTML='<option value="">� select customer �</option>'+list.map(function(c){return '<option value="'+(c.wiseIBAN||c.wiseAccountNumber||c.email)+'">'+c.name+' � '+c.bankDetails.type+'</option>';}).join('');
+    var simSel=document.getElementById('sim-wise-iban');if(simSel)simSel.innerHTML='<option value="">... select customer ...</option>'+list.map(function(c){return '<option value="'+(c.wiseIBAN||c.wiseAccountNumber||c.email)+'">'+c.name+' ... '+c.bankDetails.type+'</option>';}).join('');
     if(!list.length){tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted)">No customers. Use Register tab to add.</td></tr>';return;}
-    tbody.innerHTML=list.map(function(c,index){var bank=c.bankDetails;var bs=bank.type==='ACH'?'ACH ��'+(bank.accountNumber||'').slice(-4):bank.type==='FASTER_PAYMENTS'?'FPS '+bank.sortCode:bank.type==='SEPA'?'SEPA '+(bank.iban||'').slice(-6):bank.type==='MOBILE_MONEY'?bank.provider+' '+bank.phone:'SWIFT '+(bank.swiftCode||'');return '<tr><td><code style="font-size:.7rem">'+c.id+'</code></td><td><strong>'+c.name+'</strong></td><td style="font-size:.78rem">'+c.email+'</td><td><span class="badge badge-blue">'+bank.type+'</span></td><td style="font-size:.72rem;font-family:monospace">'+bs+'</td><td><strong>$'+parseFloat(c.totalReceived||0).toLocaleString('en-US',{minimumFractionDigits:2})+'</strong></td><td>'+c.transactionCount+'</td><td style="font-size:.7rem">'+new Date(c.createdAt).toLocaleDateString()+'</td><td><button class="btn btn-danger btn-sm" data-customer-index="'+index+'">Remove</button></td></tr>';}).join('');
+    tbody.innerHTML=list.map(function(c,index){var bank=c.bankDetails;var bs=bank.type==='ACH'?'ACH ......'+(bank.accountNumber||'').slice(-4):bank.type==='FASTER_PAYMENTS'?'FPS '+bank.sortCode:bank.type==='SEPA'?'SEPA '+(bank.iban||'').slice(-6):bank.type==='MOBILE_MONEY'?bank.provider+' '+bank.phone:'SWIFT '+(bank.swiftCode||'');return '<tr><td><code style="font-size:.7rem">'+c.id+'</code></td><td><strong>'+c.name+'</strong></td><td style="font-size:.78rem">'+c.email+'</td><td><span class="badge badge-blue">'+bank.type+'</span></td><td style="font-size:.72rem;font-family:monospace">'+bs+'</td><td><strong>$'+parseFloat(c.totalReceived||0).toLocaleString('en-US',{minimumFractionDigits:2})+'</strong></td><td>'+c.transactionCount+'</td><td style="font-size:.7rem">'+new Date(c.createdAt).toLocaleDateString()+'</td><td><button class="btn btn-danger btn-sm" data-customer-index="'+index+'">Remove</button></td></tr>';}).join('');
     tbody.querySelectorAll('[data-customer-index]').forEach(function(button){button.addEventListener('click',function(){rlDeleteCustomer(list[Number(button.dataset.customerIndex)].id);});});
-  }).catch(function(){document.getElementById('rl-customers-tbody').innerHTML='<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--danger)">Rails service offline � run: node rails-service.js</td></tr>';});}
+  }).catch(function(){document.getElementById('rl-customers-tbody').innerHTML='<tr><td colspan="9" style="text-align:center;padding:20px;color:var(--danger)">Rails service offline ... run: node rails-service.js</td></tr>';});}
 function rlDeleteCustomer(id){if(!confirm('Remove customer '+id+'?'))return;fetch(RAILS+'/rails/customers/'+id,{method:'DELETE'}).then(function(){toast('Removed','ok');rlLoadCustomers();rlLoadStats();});}
 function rlLoadTransactions(){
   fetch(RAILS+'/rails/transactions').then(function(r){return r.json();}).then(function(d){
     var list=d.data||[];var tbody=document.getElementById('rl-tx-tbody');
     if(!list.length){tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">No transactions yet</td></tr>';return;}
-    tbody.innerHTML=list.map(function(t){return '<tr><td><code style="font-size:.68rem">'+t.id+'</code></td><td style="font-size:.78rem">'+(t.customer?t.customer.name:'UNMATCHED')+'</td><td><strong>'+parseFloat(t.inAmount||0).toFixed(2)+'</strong></td><td>'+(t.inCurrency||'�')+'</td><td style="font-size:.72rem">'+(t.senderName||'�')+'</td><td><code style="font-size:.68rem">'+(t.payoutRef||'�')+'</code></td><td><span class="badge '+(t.status==='COMPLETED'?'badge-green':t.status==='PROCESSING'?'badge-yellow':'badge-red')+'">'+t.status+'</span></td><td style="font-size:.7rem">'+new Date(t.receivedAt).toLocaleString()+'</td></tr>';}).join('');
+    tbody.innerHTML=list.map(function(t){return '<tr><td><code style="font-size:.68rem">'+t.id+'</code></td><td style="font-size:.78rem">'+(t.customer?t.customer.name:'UNMATCHED')+'</td><td><strong>'+parseFloat(t.inAmount||0).toFixed(2)+'</strong></td><td>'+(t.inCurrency||'...')+'</td><td style="font-size:.72rem">'+(t.senderName||'...')+'</td><td><code style="font-size:.68rem">'+(t.payoutRef||'...')+'</code></td><td><span class="badge '+(t.status==='COMPLETED'?'badge-green':t.status==='PROCESSING'?'badge-yellow':'badge-red')+'">'+t.status+'</span></td><td style="font-size:.7rem">'+new Date(t.receivedAt).toLocaleString()+'</td></tr>';}).join('');
   }).catch(function(){document.getElementById('rl-tx-tbody').innerHTML='<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--danger)">Rails service offline</td></tr>';});}
 function rlSimulate(){
   var amount=document.getElementById('sim-amount').value.trim();var currency=document.getElementById('sim-currency').value;var sender=document.getElementById('sim-sender').value.trim();var wiseIBAN=document.getElementById('sim-wise-iban').value;var ref=document.getElementById('sim-ref').value.trim()||'SIM-'+Date.now();
   if(!amount){toast('Enter amount','err');return;}
   var body={amount:amount,currency:currency,senderName:sender,reference:ref};if(wiseIBAN)body.wiseIBAN=wiseIBAN;
-  var btn=document.querySelector('[onclick="rlSimulate()"]');if(btn){btn.disabled=true;btn.textContent='Running�';}
+  var btn=document.querySelector('[onclick="rlSimulate()"]');if(btn){btn.disabled=true;btn.textContent='Running...';}
   fetch(RAILS+'/rails/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(d){
     var el=document.getElementById('sim-result');el.className='result show '+(d.success?'ok':'err');el.textContent=JSON.stringify(d,null,2);
     if(d.success){toast('Simulation: '+d.data.status,'ok');rlLoadTransactions();rlLoadCustomers();rlLoadStats();}else toast('Failed','err');
@@ -12237,7 +12237,7 @@ function loginPage(errorMessage) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard Sign-in � PrimeStack</title>
+<title>Dashboard Sign-in ... PrimeStack</title>
 ${CSS}
 <style>
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -12256,7 +12256,7 @@ ${CSS}
 <div class="login-wrap">
   <form class="login-card" method="POST" action="/login" id="loginForm">
     <div class="login-mark">${svgIcon('grid')}<span>PrimeStack Global Server Network</span></div>
-    <div class="login-sub">Secure sign-in � your role opens the appropriate workspace</div>
+    <div class="login-sub">Secure sign-in ... your role opens the appropriate workspace</div>
     <label for="email">Username</label>
     <input id="email" name="email" type="text" autocomplete="username" required autofocus>
     <label for="password">Password</label>
@@ -12272,7 +12272,7 @@ ${CSS}
 <script>
 document.getElementById('loginForm').addEventListener('submit', function () {
   document.getElementById('loginBtn').disabled = true;
-  document.getElementById('loginBtn').textContent = 'Signing in�';
+  document.getElementById('loginBtn').textContent = 'Signing in...';
 });
 <\/script>
 </body>
@@ -12285,7 +12285,7 @@ function merchantLoginPage(errorMessage) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Merchant Portal Sign-in � PrimeStack</title>
+<title>Merchant Portal Sign-in ... PrimeStack</title>
 ${CSS}
 <style>
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -12319,7 +12319,7 @@ ${CSS}
 <script>
 document.getElementById('merchantLoginForm').addEventListener('submit', function () {
   document.getElementById('merchantLoginBtn').disabled = true;
-  document.getElementById('merchantLoginBtn').textContent = 'Signing in�';
+  document.getElementById('merchantLoginBtn').textContent = 'Signing in...';
 });
 <\/script>
 </body>
@@ -12409,7 +12409,7 @@ function handleLogin(req, res) {
             return;
           }
 
-          // Report the real cause � a throttled or failing API is not the
+          // Report the real cause ... a throttled or failing API is not the
           // same as a wrong password.
           if (status === 429) {
             res.writeHead(429, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -12422,7 +12422,7 @@ function handleLogin(req, res) {
             return;
           }
 
-          // Two-factor problems are their own thing � reporting "incorrect
+          // Two-factor problems are their own thing ... reporting "incorrect
           // password" here would send people chasing the wrong fix.
           if (errorCode === 'MFA_REQUIRED') {
             res.writeHead(401, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -12431,7 +12431,7 @@ function handleLogin(req, res) {
           }
           if (errorCode === 'MFA_INVALID') {
             res.writeHead(401, { 'Content-Type': 'text/html; charset=utf-8' });
-            res.end(loginPage('That authenticator code was not accepted. Codes rotate every 30 seconds � enter the current one.'));
+            res.end(loginPage('That authenticator code was not accepted. Codes rotate every 30 seconds ... enter the current one.'));
             return;
           }
 
@@ -12451,7 +12451,7 @@ function handleLogin(req, res) {
 
 function handleMerchantLogin(req, res) {
   if (req.method === 'GET') {
-    // Always present the sign-in form, exactly like the operator login � never
+    // Always present the sign-in form, exactly like the operator login ... never
     // auto-resume a stored session.
     const pageHeaders = {
       'Content-Type': 'text/html; charset=utf-8',
@@ -12653,7 +12653,7 @@ const server = createServer((req, res) => {
   // Settlement partners POST signed ISO 20022 documents (pacs.008/pacs.002/
   // camt.054) here. The API route verifies the raw-byte HMAC
   // (X-PrimeStack-Signature) and the SHA256 checksum itself, so this must
-  // bypass the console sign-in gate and forward the exact bytes � the same
+  // bypass the console sign-in gate and forward the exact bytes ... the same
   // reason Wise cannot be pointed at the session-gated /api/* paths.
   if (req.method === 'POST' && path === '/supe/ingest/xml') {
     proxyRawRequest(req, res, API_ORIGIN, '/supe/ingest/xml');
@@ -12737,7 +12737,7 @@ const server = createServer((req, res) => {
     return;
   }
 
-  // Inactivity timeout � an operator who walks away is signed out so an
+  // Inactivity timeout ... an operator who walks away is signed out so an
   // unattended browser does not leave the console unlocked. Only real page
   // navigations count as activity: the dashboards poll /api/ on a timer
   // (health, ping, T2T) and that must not keep an unattended session alive.
@@ -12746,7 +12746,7 @@ const server = createServer((req, res) => {
     const clear = [clearedSessionCookie(), clearedActivityCookie()];
     if (path.startsWith('/api/')) {
       res.writeHead(401, { 'Content-Type': 'application/json', 'Set-Cookie': clear });
-      res.end(JSON.stringify({ error: 'Unauthorized', message: 'Session timed out � please sign in again' }));
+      res.end(JSON.stringify({ error: 'Unauthorized', message: 'Session timed out ... please sign in again' }));
     } else {
       res.writeHead(302, { 'Set-Cookie': clear, Location: loginPath() });
       res.end();
@@ -12843,7 +12843,7 @@ const server = createServer((req, res) => {
     return;
   }
 
-  // ORBIT HUD is a standalone full-screen document � serve it verbatim behind the
+  // ORBIT HUD is a standalone full-screen document ... serve it verbatim behind the
   // authenticated console (not wrapped in the console chrome).
   if (path === '/ops/orbit') {
     res.writeHead(200, {
