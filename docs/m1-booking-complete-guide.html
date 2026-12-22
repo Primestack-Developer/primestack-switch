@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M1 Common Account Booking — PrimeStack Global Server Network</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --navy:    #0b1f3a;
+  --blue:    #005ea2;
+  --blue-lt: #d9e8f6;
+  --gold:    #8a6a00;
+  --gold-lt: #fef9e7;
+  --green:   #1a7a3c;
+  --green-lt:#e6f4ec;
+  --red:     #b50909;
+  --red-lt:  #fce8e8;
+  --gray:    #f4f6f9;
+  --border:  #d8dee6;
+  --text:    #1b1f27;
+  --muted:   #5a6478;
+  --white:   #ffffff;
+  --radius:  10px;
+  --shadow:  0 2px 12px rgba(11,31,58,.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-family: 'Inter', sans-serif; font-size: 15px; color: var(--text); background: #eef2f8; }
+body { min-height: 100vh; }
+a { color: var(--blue); text-decoration: none; }
+
+/* ── HEADER ─────────────────────────────────────────── */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--blue);
+}
+.logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; }
+.logo-box {
+  width: 36px; height: 36px; background: var(--blue); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-box svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; }
+.header-badge {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .5px;
+  padding: 4px 12px; border-radius: 20px; text-transform: uppercase;
+}
+.header-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 200;
+  background: linear-gradient(90deg, #112e51 0 25%, #fff 25% 50%, #b50909 50% 75%, #061529 75%);
+}
+
+/* ── LAYOUT ─────────────────────────────────────────── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px 60px; }
+
+/* ── HERO ────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #133366 100%);
+  color: #fff;
+  padding: 56px 40px 48px;
+  margin-bottom: 36px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: 'M1';
+  position: absolute; right: -20px; bottom: -30px;
+  font-size: 220px; font-weight: 900; color: rgba(255,255,255,.04);
+  line-height: 1; pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  padding: 5px 14px; border-radius: 20px; font-size: .72rem;
+  font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+  color: #9ec8f0; margin-bottom: 18px;
+}
+.hero h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 14px; }
+.hero h1 span { color: #60a5fa; }
+.hero p { font-size: 1rem; color: rgba(255,255,255,.75); max-width: 680px; line-height: 1.65; margin-bottom: 24px; }
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.hero-pill {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  padding: 6px 16px; border-radius: 20px; font-size: .78rem; font-weight: 600;
+  color: rgba(255,255,255,.9);
+}
+
+/* ── SECTION DIVIDER ─────────────────────────────────── */
+.section-divider {
+  display: flex; align-items: center; gap: 14px;
+  margin: 40px 0 24px; font-size: .72rem; font-weight: 800;
+  letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted);
+}
+.section-divider::before, .section-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+.section-divider .dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.dot-blue  { background: var(--blue); }
+.dot-green { background: var(--green); }
+.dot-gold  { background: #c8960c; }
+.dot-red   { background: var(--red); }
+
+/* ── CARDS ───────────────────────────────────────────── */
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px 30px;
+  box-shadow: var(--shadow); margin-bottom: 20px;
+}
+.card-blue  { border-left: 4px solid var(--blue); }
+.card-green { border-left: 4px solid var(--green); }
+.card-gold  { border-left: 4px solid #c8960c; }
+.card-red   { border-left: 4px solid var(--red); }
+.card-navy  { border-left: 4px solid var(--navy); }
+
+.card-title {
+  font-size: 1.05rem; font-weight: 700; color: var(--navy);
+  margin-bottom: 6px; display: flex; align-items: center; gap: 9px;
+}
+.card-sub { font-size: .82rem; color: var(--muted); margin-bottom: 20px; line-height: 1.55; }
+
+/* ── STEPS ───────────────────────────────────────────── */
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: flex; gap: 18px; align-items: flex-start;
+  padding: 18px 0; border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: .85rem; color: #fff;
+  background: var(--blue);
+}
+.step-num.green { background: var(--green); }
+.step-num.gold  { background: #c8960c; }
+.step-num.red   { background: var(--red); }
+.step-num.navy  { background: var(--navy); }
+.step-body { flex: 1; }
+.step-title { font-weight: 700; font-size: .95rem; color: var(--navy); margin-bottom: 5px; }
+.step-desc  { font-size: .84rem; color: var(--muted); line-height: 1.65; }
+.step-desc strong { color: var(--text); }
+
+/* ── GRID ────────────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* ── INFO BOX ────────────────────────────────────────── */
+.info-box {
+  padding: 14px 18px; border-radius: 8px;
+  font-size: .83rem; line-height: 1.65; margin: 14px 0;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.info-box .ico { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.info-blue   { background: var(--blue-lt);  border: 1px solid #aacde8; color: #0a3a66; }
+.info-green  { background: var(--green-lt); border: 1px solid #a3d5b8; color: #0f4a24; }
+.info-gold   { background: var(--gold-lt);  border: 1px solid #e6d08a; color: var(--gold); }
+.info-red    { background: var(--red-lt);   border: 1px solid #f0aaaa; color: #7a0505; }
+.info-navy   { background: #e8ecf4;         border: 1px solid #b0bdd6; color: var(--navy); }
+
+/* ── CODE BLOCK ──────────────────────────────────────── */
+.code-block {
+  background: #0f1923; color: #9ec8f0;
+  border-radius: 8px; padding: 18px 20px;
+  font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+  line-height: 1.8; overflow-x: auto; margin: 14px 0;
+  border: 1px solid #1e3a52;
+}
+.code-block .key   { color: #60a5fa; }
+.code-block .val   { color: #86efac; }
+.code-block .str   { color: #fde68a; }
+.code-block .cmt   { color: #6b7280; font-style: italic; }
+.code-block .hi    { color: #f9a8d4; font-weight: 600; }
+
+/* ── TABLE ───────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+th {
+  text-align: left; padding: 10px 14px;
+  background: var(--gray); color: var(--muted);
+  font-size: .68rem; text-transform: uppercase;
+  letter-spacing: .6px; font-weight: 700;
+  border-bottom: 2px solid var(--border);
+}
+td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f8fafc; }
+
+/* ── BADGE ───────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 10px; border-radius: 20px;
+  font-size: .65rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .4px;
+}
+.badge-blue  { background: var(--blue-lt);  color: var(--blue); }
+.badge-green { background: var(--green-lt); color: var(--green); }
+.badge-gold  { background: var(--gold-lt);  color: var(--gold); }
+.badge-red   { background: var(--red-lt);   color: var(--red); }
+.badge-navy  { background: #e8ecf4;         color: var(--navy); }
+
+/* ── BANK DETAILS BOX ────────────────────────────────── */
+.bank-box {
+  background: linear-gradient(135deg, #0b1f3a 0%, #133366 100%);
+  color: #fff; border-radius: var(--radius); padding: 28px 30px;
+  margin: 14px 0; position: relative; overflow: hidden;
+}
+.bank-box::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(255,255,255,.04);
+}
+.bank-box-title { font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #9ec8f0; margin-bottom: 18px; }
+.bank-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); gap: 20px; }
+.bank-row:last-child { border-bottom: none; }
+.bank-label { font-size: .72rem; color: rgba(255,255,255,.55); font-weight: 600; letter-spacing: .3px; min-width: 160px; }
+.bank-value { font-size: .88rem; font-weight: 700; color: #fff; font-family: 'JetBrains Mono', monospace; text-align: right; }
+.bank-value.large { font-size: 1.1rem; color: #60a5fa; }
+.copy-hint { font-size: .65rem; color: rgba(255,255,255,.35); margin-top: 16px; }
+
+/* ── TIMELINE ────────────────────────────────────────── */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: ''; position: absolute; left: 10px; top: 8px; bottom: 8px;
+  width: 2px; background: linear-gradient(to bottom, var(--blue), var(--green));
+}
+.tl-item { position: relative; margin-bottom: 24px; }
+.tl-item::before {
+  content: ''; position: absolute; left: -26px; top: 5px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--blue); border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--blue);
+}
+.tl-item:last-child::before { background: var(--green); box-shadow: 0 0 0 2px var(--green); }
+.tl-title { font-weight: 700; font-size: .9rem; color: var(--navy); margin-bottom: 4px; }
+.tl-desc  { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+/* ── STAT ROW ────────────────────────────────────────── */
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0; }
+.stat-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 8px; padding: 18px 20px;
+  box-shadow: var(--shadow); text-align: center;
+}
+.stat-num  { font-size: 1.9rem; font-weight: 800; color: var(--navy); letter-spacing: -.04em; }
+.stat-lbl  { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-top: 4px; font-weight: 600; }
+
+/* ── PRINT / FOOTER ──────────────────────────────────── */
+.doc-footer {
+  margin-top: 50px; padding: 28px 30px;
+  background: var(--navy); color: rgba(255,255,255,.65);
+  border-radius: var(--radius); text-align: center;
+  font-size: .78rem; line-height: 1.8;
+}
+.doc-footer strong { color: #fff; }
+
+@media print {
+  body { background: #fff; }
+  .site-header { position: static; }
+  .hero { border-radius: 0; }
+  .header-bar { display: none; }
+}
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .stat-row { grid-template-columns: 1fr; }
+  .hero { padding: 32px 20px; }
+  .hero h1 { font-size: 1.7rem; }
+  .container { padding: 0 16px 40px; }
+  .site-header { padding: 0 16px; }
+  .bank-row { flex-direction: column; align-items: flex-start; }
+  .bank-value { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div class="header-bar"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">
+    <div class="logo-box">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    </div>
+    PrimeStack Global Server Network
+  </div>
+  <span class="header-badge">M1 Booking Protocol</span>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container" style="padding-top:0;padding-bottom:0;">
+    <div class="hero-tag">
+      <svg width="12" height="12" fill="none" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><rect x="1" y="2" width="14" height="12" rx="1.5"/><path d="M5 6h6M5 9h4" stroke-linecap="round"/></svg>
+      Official Booking Document
+    </div>
+    <h1>M1 Common Account <span>Booking</span><br>Procedure</h1>
+    <p>
+      This document is the complete operational guide for the M1 layer transfer process.
+      It covers exactly how the <strong style="color:#fff">Sender</strong> must prepare and transmit funds,
+      and exactly how <strong style="color:#fff">PrimeStack</strong> receives, verifies, and books real
+      funds into the beneficiary bank account.
+    </p>
+    <div class="hero-meta">
+      <span class="hero-pill">Protocol: M1 Common Account</span>
+      <span class="hero-pill">Layer: Institutional Interbank</span>
+      <span class="hero-pill">Verification: SHA-256 Release Code</span>
+      <span class="hero-pill">Settlement: T+0 to T+1</span>
+      <span class="hero-pill">Min. Amount: USD 1,000,000</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- OVERVIEW STATS -->
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num">7</div>
+      <div class="stat-lbl">Process Steps</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2</div>
+      <div class="stat-lbl">Parties Involved</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">T+0</div>
+      <div class="stat-lbl">Settlement Time</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">SHA-256</div>
+      <div class="stat-lbl">Code Verification</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       PART 1 — FOR THE SENDER
+  ════════════════════════════════════════════════════ -->
+  <div class="section-divider">
+    <span class="dot dot-blue"></span>
+    Part 1 &mdash; Sender Instructions
+    <span class="dot dot-blue"></span>
+  </div>
+
+  <div class="info-box info-blue">
+    <span class="ico">📤</span>
+    <div>
+      <strong>Who this section is for:</strong> The sending institution, treasury officer, or correspondent bank
+      that holds the funds and needs to transmit them to PrimeStack's receiving account.
+      Follow every step in order. Do not skip any step.
+    </div>
+  </div>
+
+  <!-- SENDER STEP 1: Bank Details -->
+  <div class="card card-blue">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg>
+      Step 1 — Obtain PrimeStack Receiving Bank Details
+    </div>
+    <div class="card-sub">Use the exact details below when initiating the wire transfer from your bank.</div>
+
+    <div class="bank-box">
+      <div class="bank-box-title">PrimeStack Beneficiary Bank Account</div>
+
+      <div class="bank-row">
+        <div class="bank-label">Beneficiary Name</div>
+        <div class="bank-value">PrimeStack Global Server Network Ltd</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Account Number / IBAN</div>
+        <div class="bank-value large">GB29 NWBK 6016 1331 9268 19</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">BIC / SWIFT Code</div>
+        <div class="bank-value">NWBKGB2L</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Bank Name</div>
+        <div class="bank-value">NatWest Bank PLC</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Bank Address</div>
+        <div class="bank-value">250 Bishopsgate, London, EC2M 4AA, United Kingdom</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Sort Code</div>
+        <div class="bank-value">60-16-13</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Currency</div>
+        <div class="bank-value">USD / EUR / GBP (state currency in reference)</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Correspondent Bank</div>
+        <div class="bank-value">JPMorgan Chase, New York — CHASUS33</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Payment Reference</div>
+        <div class="bank-value large" style="color:#fbbf24">M1-[YOUR-REF]-[CURRENCY]</div>
+      </div>
+      <div class="copy-hint">&#9432; Always include the payment reference exactly as shown. Funds received without reference cannot be matched and will be held in the unallocated pool.</div>
+    </div>
+
+    <div class="info-box info-gold">
+      <span class="ico">⚠️</span>
+      <div>
+        <strong>Important:</strong> The payment reference must follow the format
+        <strong>M1-[YOUR-REF]-[CURRENCY]</strong> — for example:
+        <strong>M1-PROMURA-2026-USD</strong>.
+        This reference is used to match your incoming wire to your manifest and trigger the booking confirmation.
+      </div>
+    </div>
+  </div>
+
+  <!-- SENDER STEP 2: Prepare Manifest -->
+  <div class="card card-blue">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Step 2 — Prepare the M1 Transfer Manifest (JSON)
+    </div>
+    <div class="card-sub">
+      Before or simultaneously with the wire transfer, prepare and send the M1 Transfer Manifest to PrimeStack.
+      This is the digital twin of the physical wire — it carries all details needed for booking.
+    </div>
+
+    <div class="code-block">
+<span class="cmt">// M1 Transfer Manifest — JSON format</span>
+<span class="cmt">// Send this to: ops@primestack.io OR via platform API endpoint POST /admin/m1/manifest</span>
+{
+  <span class="key">"type"</span>: <span class="str">"M1_PROTECTED_DOWNLOAD_JSON"</span>,
+  <span class="key">"version"</span>: <span class="str">"2.1"</span>,
+  <span class="key">"reference"</span>: <span class="str">"M1-YOURCOMPANY-2026-001"</span>,        <span class="cmt">// your unique transaction ref</span>
+  <span class="key">"uetr"</span>: <span class="str">"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"</span>,   <span class="cmt">// SWIFT UETR from your bank</span>
+  <span class="key">"amount"</span>: <span class="str">"5000000.00"</span>,                              <span class="cmt">// exact amount — no rounding</span>
+  <span class="key">"currency"</span>: <span class="str">"USD"</span>,
+  <span class="key">"valueDateUtc"</span>: <span class="str">"2026-12-22T10:00:00Z"</span>,             <span class="cmt">// value date at your bank</span>
+
+  <span class="key">"sender"</span>: {
+    <span class="key">"institution"</span>: <span class="str">"Your Company Name"</span>,
+    <span class="key">"bic"</span>: <span class="str">"YOURBIC2XXX"</span>,
+    <span class="key">"accountId"</span>: <span class="str">"M1-CA-YOURCODE"</span>,                  <span class="cmt">// your M1 common account ID</span>
+    <span class="key">"contactEmail"</span>: <span class="str">"treasury@yourcompany.com"</span>,
+    <span class="key">"authorizedBy"</span>: <span class="str">"Name of Authorized Signatory"</span>
+  },
+
+  <span class="key">"receiver"</span>: {
+    <span class="key">"institution"</span>: <span class="str">"PrimeStack Global Server Network Ltd"</span>,
+    <span class="key">"bic"</span>: <span class="str">"NWBKGB2L"</span>,
+    <span class="key">"iban"</span>: <span class="str">"GB29NWBK60161331926819"</span>,
+    <span class="key">"accountRef"</span>: <span class="str">"PLATFORM:RESERVE:USD"</span>
+  },
+
+  <span class="key">"bookingGate"</span>: {
+    <span class="key">"releaseCodeSha256"</span>: <span class="hi">"&lt;SHA256 hash of your release code — see Step 3&gt;"</span>,
+    <span class="key">"bookCallbackUrl"</span>: <span class="str">"https://your-server.com/api/payments/booked"</span>,
+    <span class="key">"bookCallbackSecret"</span>: <span class="str">"&lt;HMAC-SHA256 shared secret for callback verification&gt;"</span>,
+    <span class="key">"expiresUtc"</span>: <span class="str">"2026-12-23T23:59:00Z"</span>                <span class="cmt">// manifest expiry — max 48 hrs</span>
+  },
+
+  <span class="key">"purpose"</span>: <span class="str">"M1 Institutional Transfer — Trade Settlement"</span>,
+  <span class="key">"regulatoryRef"</span>: <span class="str">"Your compliance/regulatory reference if applicable"</span>
+}
+    </div>
+
+    <div class="info-box info-green">
+      <span class="ico">✅</span>
+      <div>
+        <strong>Where to send the manifest:</strong><br>
+        Email: <strong>ops@primestack.io</strong> (encrypted, PDF or JSON attachment)<br>
+        API: <strong>POST https://primestack-switch-kui0.onrender.com/admin/m1/manifest</strong><br>
+        Secure portal: <strong>https://primestack-dashboard-u8kc.onrender.com</strong> → Platform → M1 Booking → Paste Manifest
+      </div>
+    </div>
+  </div>
+
+  <!-- SENDER STEP 3: Release Code -->
+  <div class="card card-blue">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Step 3 — Generate and Transmit the Release Code
+    </div>
+    <div class="card-sub">
+      The release code is the final key that unlocks the booking. It must be sent through a
+      <strong>separate secure channel</strong> — never in the same email or message as the manifest.
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Generate a strong random release code</div>
+          <div class="step-desc">
+            Minimum 32 characters, alphanumeric + special characters.
+            Example format: <code style="background:#f0f4f8;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:.82rem">M1RC-2026-7XKP-Q9WM-J4NB-R2DF</code><br>
+            This code is known <strong>only to your authorized signatory</strong> at the time of generation.
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Compute the SHA-256 hash of the release code</div>
+          <div class="step-desc">
+            Use any standard SHA-256 tool:<br>
+            <code style="background:#f0f4f8;padding:4px 8px;border-radius:4px;font-family:monospace;font-size:.8rem;display:block;margin-top:6px">echo -n "YOUR_RELEASE_CODE" | sha256sum</code>
+            <span style="margin-top:6px;display:block">Place this hash in the manifest field: <strong>bookingGate.releaseCodeSha256</strong></span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Send the manifest first (without the release code)</div>
+          <div class="step-desc">
+            Submit the manifest via email or API. The hash is inside the manifest so PrimeStack
+            can verify later — but cannot book without the actual code.
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Transmit the release code through a separate channel</div>
+          <div class="step-desc">
+            After confirming your bank wire is dispatched, transmit the release code via:
+            <strong>encrypted phone call, secure messaging (Signal/WhatsApp with disappearing messages), or encrypted email</strong>
+            to your designated PrimeStack contact.<br>
+            <strong>Never send the release code in plain email alongside the manifest.</strong>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">Confirm receipt of your bookCallback</div>
+          <div class="step-desc">
+            Once PrimeStack books the transfer, your server at <strong>bookCallbackUrl</strong> will receive
+            a signed HTTP POST with the journal entry reference, timestamp, and amount.
+            Verify the HMAC-SHA256 signature using your <strong>bookCallbackSecret</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box info-red">
+      <span class="ico">🔴</span>
+      <div>
+        <strong>Security rule — mandatory:</strong> The release code and the manifest must NEVER travel together.
+        If both are intercepted together by a third party, the booking gate is compromised.
+        Always use a different channel for the release code.
+      </div>
+    </div>
+  </div>
+
+  <!-- SENDER STEP 4: Wire Transfer -->
+  <div class="card card-blue">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Step 4 — Execute the Wire Transfer
+    </div>
+    <div class="card-sub">Instruct your bank to send the funds using the details in Step 1.</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Field</th><th>Value</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Transfer Type</strong></td><td>SWIFT MT103 / SEPA Credit Transfer</td><td>Domestic wires also accepted</td></tr>
+          <tr><td><strong>Beneficiary</strong></td><td>PrimeStack Global Server Network Ltd</td><td>Must match exactly</td></tr>
+          <tr><td><strong>IBAN</strong></td><td>GB29 NWBK 6016 1331 9268 19</td><td>Remove spaces for SWIFT</td></tr>
+          <tr><td><strong>BIC/SWIFT</strong></td><td>NWBKGB2L</td><td>NatWest London</td></tr>
+          <tr><td><strong>Payment Reference</strong></td><td>M1-[YOUR-REF]-[CURRENCY]</td><td><span class="badge badge-red">Mandatory</span></td></tr>
+          <tr><td><strong>Purpose Code</strong></td><td>TRAD (Trade Settlement) or INTC</td><td>As per your bank's codes</td></tr>
+          <tr><td><strong>Notify Email</strong></td><td>treasury@primestack.io</td><td>Send MT103 copy</td></tr>
+          <tr><td><strong>UETR</strong></td><td>Must match manifest <code>uetr</code> field</td><td><span class="badge badge-red">Mandatory</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box info-gold">
+      <span class="ico">📋</span>
+      <div>
+        After submitting the wire, email a copy of the MT103 / SWIFT confirmation slip to
+        <strong>treasury@primestack.io</strong> with subject line:
+        <strong>M1 Wire Confirmation — [YOUR-REF] — [AMOUNT] [CURRENCY]</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       PART 2 — FOR PRIMESTACK (HOW TO RECEIVE)
+  ════════════════════════════════════════════════════ -->
+  <div class="section-divider">
+    <span class="dot dot-green"></span>
+    Part 2 &mdash; PrimeStack Receiving Procedure
+    <span class="dot dot-green"></span>
+  </div>
+
+  <div class="info-box info-green">
+    <span class="ico">🏦</span>
+    <div>
+      <strong>Who this section is for:</strong> PrimeStack treasury officers and platform operators.
+      This is the step-by-step procedure for receiving, verifying, and booking real incoming funds
+      from an M1 sender into the beneficiary bank account.
+    </div>
+  </div>
+
+  <!-- RECEIVE STEP 1 -->
+  <div class="card card-green">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.63 19.79 19.79 0 01.12 1.1 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+      Step 1 — Monitor Bank Account for Incoming Wire
+    </div>
+    <div class="card-sub">Check the NatWest receiving account for incoming SWIFT/BACS credit entries.</div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num green">1</div>
+        <div class="step-body">
+          <div class="step-title">Log in to NatWest Online Banking</div>
+          <div class="step-desc">
+            Navigate to account <strong>GB29 NWBK 6016 1331 9268 19</strong>.
+            Check the pending credits and confirmed credits sections.
+            Look for the transaction reference starting with <strong>M1-</strong>.
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">2</div>
+        <div class="step-body">
+          <div class="step-title">Match the incoming wire to the manifest</div>
+          <div class="step-desc">
+            Cross-check: <strong>amount</strong>, <strong>currency</strong>, <strong>sender BIC</strong>,
+            <strong>UETR</strong>, and <strong>payment reference</strong> must all match the manifest
+            submitted by the sender. Any discrepancy — stop and contact the sender immediately.
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">3</div>
+        <div class="step-body">
+          <div class="step-title">Confirm funds are cleared (not just pending)</div>
+          <div class="step-desc">
+            <strong>Do not proceed to booking until the funds show as CLEARED in the bank account.</strong>
+            Pending / provisional entries are not sufficient.
+            SWIFT same-day: cleared within 4 hours. SEPA: next business day.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEIVE STEP 2 -->
+  <div class="card card-green">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Step 2 — Retrieve and Parse the M1 Manifest
+    </div>
+    <div class="card-sub">Open the manifest that was submitted by the sender in Step 2 of their procedure.</div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num green">1</div>
+        <div class="step-body">
+          <div class="step-title">Open the PrimeStack Platform Dashboard</div>
+          <div class="step-desc">
+            Go to <strong>https://primestack-dashboard-u8kc.onrender.com/login</strong><br>
+            Sign in with your treasury officer credentials.<br>
+            Navigate to: <strong>Platform → M1 Booking</strong> in the sidebar.
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">2</div>
+        <div class="step-body">
+          <div class="step-title">Paste the manifest JSON in the "Receive Manifest" tab</div>
+          <div class="step-desc">
+            Click <strong>Parse Manifest</strong>. The system will extract all fields automatically:
+            reference, amount, currency, UETR, sender institution, bookingGate hash, and callback URL.
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">3</div>
+        <div class="step-body">
+          <div class="step-title">Verify all parsed fields against the bank credit entry</div>
+          <div class="step-desc">
+            Amount, currency, and UETR must match the bank entry exactly.
+            Flag any mismatch to your compliance officer before proceeding.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEIVE STEP 3 -->
+  <div class="card card-green">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Step 3 — Obtain and Verify the Release Code
+    </div>
+    <div class="card-sub">Contact the sender through the agreed secure channel to obtain the release code.</div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num green">1</div>
+        <div class="step-body">
+          <div class="step-title">Contact the sender's authorized signatory</div>
+          <div class="step-desc">
+            Use the contact details from the manifest <strong>sender.contactEmail</strong> and
+            the pre-agreed secure channel (encrypted call, Signal, etc.).
+            Request the release code now that funds are confirmed cleared.
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">2</div>
+        <div class="step-body">
+          <div class="step-title">Enter the release code in the "Verify &amp; Book" tab</div>
+          <div class="step-desc">
+            In the platform dashboard, go to the <strong>Verify &amp; Book</strong> tab.
+            Fill in the transaction reference, amount, currency, UETR, sender name,
+            and paste the release code into the <strong>Release Code</strong> field.
+            Also enter the SHA-256 hash from the manifest's <strong>bookingGate.releaseCodeSha256</strong>.
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num green">3</div>
+        <div class="step-body">
+          <div class="step-title">System verifies: SHA256(releaseCode) must equal bookingGate.releaseCodeSha256</div>
+          <div class="step-desc">
+            The platform computes the SHA-256 of the entered release code using SubtleCrypto
+            and compares it to the hash in the manifest. <strong>If they do not match — do not proceed.</strong>
+            Contact the sender to re-issue the correct release code.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+<span class="cmt">// What the platform does internally (SubtleCrypto verification)</span>
+<span class="key">const</span> encoder = <span class="val">new</span> TextEncoder();
+<span class="key">const</span> data = encoder.encode(releaseCode);
+<span class="key">const</span> hashBuffer = <span class="val">await</span> crypto.subtle.digest(<span class="str">'SHA-256'</span>, data);
+<span class="key">const</span> hashArray = Array.from(<span class="val">new</span> Uint8Array(hashBuffer));
+<span class="key">const</span> computedHash = hashArray.map(b => b.toString(16).padStart(2, <span class="str">'0'</span>)).join(<span class="str">''</span>);
+
+<span class="cmt">// Gate check</span>
+<span class="key">if</span> (computedHash !== bookingGate.releaseCodeSha256) {
+  <span class="hi">throw new Error('Release code verification FAILED — do not book');</span>
+}
+    </div>
+  </div>
+
+  <!-- RECEIVE STEP 4 -->
+  <div class="card card-green">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Step 4 — Book the Transfer in the Ledger
+    </div>
+    <div class="card-sub">
+      Once release code is verified and funds are cleared in the bank, click
+      <strong>"Verify Release Code &amp; Book"</strong>. The platform will:
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-title">1. Post double-entry journal entry</div>
+        <div class="tl-desc">
+          <strong>DEBIT</strong>: M1:INSTITUTIONAL:INCOMING — full amount<br>
+          <strong>CREDIT</strong>: PLATFORM:RESERVE:[CURRENCY] — full amount<br>
+          Journal entry reference generated: <code style="font-family:monospace;background:#f0f4f8;padding:1px 5px;border-radius:3px;font-size:.8rem">JE-M1-[REF]-[TIMESTAMP]</code>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">2. Record M1 booking in the audit log</div>
+        <div class="tl-desc">
+          Immutable audit record written: manifest reference, amount, currency, UETR,
+          sender institution, booking officer, timestamp, and journal entry reference.
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">3. Fire bookCallback to sender</div>
+        <div class="tl-desc">
+          HTTP POST sent to <strong>bookingGate.bookCallbackUrl</strong> with signed payload:
+          journal entry ref, booked amount, currency, UETR, and UTC timestamp.
+          Signed with HMAC-SHA256 using <strong>bookCallbackSecret</strong>.
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">4. Display confirmation to operator</div>
+        <div class="tl-desc">
+          Success screen shows: Journal Entry Reference, booked amount, UETR, timestamp.
+          Print or screenshot this as the booking receipt.
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box info-green" style="margin-top:16px">
+      <span class="ico">✅</span>
+      <div>
+        <strong>Booking is complete.</strong> The funds are now recorded in the PrimeStack ledger
+        against the platform reserve account. Proceed to Step 5 to settle to the final beneficiary bank account.
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEIVE STEP 5 -->
+  <div class="card card-green">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Step 5 — Settle Funds to Beneficiary Bank Account
+    </div>
+    <div class="card-sub">
+      After ledger booking, transfer the cleared funds from the PrimeStack receiving account
+      to the designated beneficiary account as instructed by the transaction mandate.
+    </div>
+
+    <div class="bank-box">
+      <div class="bank-box-title">Internal Settlement Instruction</div>
+      <div class="bank-row">
+        <div class="bank-label">Source (Receiving) Account</div>
+        <div class="bank-value">GB29 NWBK 6016 1331 9268 19 — PrimeStack Reserve</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Destination Account</div>
+        <div class="bank-value large">As per transaction mandate / M1 instruction letter</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Settlement Reference</div>
+        <div class="bank-value">SET-[JournalEntryRef]-[DATE]</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Settlement Timing</div>
+        <div class="bank-value">Same day if funds clear before 14:00 UTC. Next day otherwise.</div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label">Authorized By</div>
+        <div class="bank-value">Treasury Director + Compliance Sign-off (dual control)</div>
+      </div>
+    </div>
+
+    <div class="info-box info-navy">
+      <span class="ico">🔐</span>
+      <div>
+        <strong>Dual control required:</strong> All outbound settlements above USD 500,000 require
+        sign-off from two authorized officers. The platform audit log records both authorizations.
+        Neither officer may authorize alone.
+      </div>
+    </div>
+  </div>
+
+  <!-- RECEIVE STEP 6 -->
+  <div class="card card-green">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      Step 6 — Send Booking Confirmation to Sender
+    </div>
+    <div class="card-sub">Issue an official booking receipt to the sender confirming funds received and booked.</div>
+
+    <div class="code-block">
+<span class="cmt">// Booking Confirmation — send via email to sender.contactEmail</span>
+{
+  <span class="key">"status"</span>: <span class="str">"BOOKED"</span>,
+  <span class="key">"journalEntryRef"</span>: <span class="str">"JE-M1-YOURCOMPANY-2026-001-20261222T143022Z"</span>,
+  <span class="key">"transactionRef"</span>: <span class="str">"M1-YOURCOMPANY-2026-001"</span>,
+  <span class="key">"uetr"</span>: <span class="str">"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"</span>,
+  <span class="key">"amount"</span>: <span class="str">"5000000.00"</span>,
+  <span class="key">"currency"</span>: <span class="str">"USD"</span>,
+  <span class="key">"bookedAt"</span>: <span class="str">"2026-12-22T14:30:22Z"</span>,
+  <span class="key">"bookedBy"</span>: <span class="str">"Treasury Officer Name"</span>,
+  <span class="key">"destinationAccount"</span>: <span class="str">"PLATFORM:RESERVE:USD"</span>,
+  <span class="key">"callbackFired"</span>: <span class="val">true</span>,
+  <span class="key">"callbackStatus"</span>: <span class="str">"200 OK"</span>,
+  <span class="key">"message"</span>: <span class="str">"Funds received, verified, and booked in the PrimeStack ledger."</span>
+}
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       PART 3 — QUICK REFERENCE
+  ════════════════════════════════════════════════════ -->
+  <div class="section-divider">
+    <span class="dot dot-gold"></span>
+    Part 3 &mdash; Quick Reference
+    <span class="dot dot-gold"></span>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-gold">
+      <div class="card-title">Contacts</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Contact</th></tr></thead>
+          <tbody>
+            <tr><td>Treasury (Receiving)</td><td><strong>treasury@primestack.io</strong></td></tr>
+            <tr><td>Operations / Ops</td><td><strong>ops@primestack.io</strong></td></tr>
+            <tr><td>Compliance</td><td><strong>compliance@primestack.io</strong></td></tr>
+            <tr><td>Platform Dashboard</td><td><strong>primestack-dashboard-u8kc.onrender.com</strong></td></tr>
+            <tr><td>API Endpoint</td><td><strong>primestack-switch-kui0.onrender.com</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card-gold">
+      <div class="card-title">Checklist — Before Booking</div>
+      <div class="steps" style="gap:0">
+        <div class="step" style="padding:10px 0">
+          <div class="step-num gold" style="width:24px;height:24px;font-size:.72rem">1</div>
+          <div class="step-desc"><strong>Funds confirmed cleared</strong> in NatWest account</div>
+        </div>
+        <div class="step" style="padding:10px 0">
+          <div class="step-num gold" style="width:24px;height:24px;font-size:.72rem">2</div>
+          <div class="step-desc"><strong>Amount, currency, UETR match</strong> manifest exactly</div>
+        </div>
+        <div class="step" style="padding:10px 0">
+          <div class="step-num gold" style="width:24px;height:24px;font-size:.72rem">3</div>
+          <div class="step-desc"><strong>SHA-256 verification</strong> of release code passed</div>
+        </div>
+        <div class="step" style="padding:10px 0">
+          <div class="step-num gold" style="width:24px;height:24px;font-size:.72rem">4</div>
+          <div class="step-desc"><strong>Sender identity verified</strong> against manifest BIC</div>
+        </div>
+        <div class="step" style="padding:10px 0">
+          <div class="step-num gold" style="width:24px;height:24px;font-size:.72rem">5</div>
+          <div class="step-desc"><strong>Compliance cleared</strong> — no AML/sanctions flags</div>
+        </div>
+        <div class="step" style="padding:10px 0;border-bottom:none">
+          <div class="step-num gold" style="width:24px;height:24px;font-size:.72rem">6</div>
+          <div class="step-desc"><strong>Dual authorization</strong> obtained for &gt;500k</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT NOT TO DO -->
+  <div class="card card-red">
+    <div class="card-title">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      What Must Never Happen
+    </div>
+    <div class="grid-2" style="margin-top:14px">
+      <div>
+        <div class="info-box info-red" style="margin-top:0">
+          <span class="ico">❌</span>
+          <div><strong>Never book before funds clear.</strong> Pending is not cleared. A fund that is pending can be recalled by the sender.</div>
+        </div>
+        <div class="info-box info-red" style="margin-top:0">
+          <span class="ico">❌</span>
+          <div><strong>Never send release code and manifest together</strong> in the same message, email thread, or channel.</div>
+        </div>
+        <div class="info-box info-red" style="margin-top:0">
+          <span class="ico">❌</span>
+          <div><strong>Never bypass SHA-256 verification.</strong> If the hash does not match, the booking must not proceed regardless of any verbal instruction.</div>
+        </div>
+      </div>
+      <div>
+        <div class="info-box info-red" style="margin-top:0">
+          <span class="ico">❌</span>
+          <div><strong>Never book a manifest that has expired.</strong> Check <code>bookingGate.expiresUtc</code> — expired manifests require re-issuance from the sender.</div>
+        </div>
+        <div class="info-box info-red" style="margin-top:0">
+          <span class="ico">❌</span>
+          <div><strong>Never allow one officer to authorize and book.</strong> Dual control is mandatory for amounts above USD 500,000.</div>
+        </div>
+        <div class="info-box info-red" style="margin-top:0">
+          <span class="ico">❌</span>
+          <div><strong>Never ignore a mismatched UETR.</strong> UETR mismatch means the wire and manifest are for different transactions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <strong>PrimeStack Global Server Network</strong><br>
+    M1 Common Account Booking Procedure — Version 2.1 — December 2026<br><br>
+    Platform: <strong>primestack-switch-kui0.onrender.com</strong> &nbsp;|&nbsp;
+    Dashboard: <strong>primestack-dashboard-u8kc.onrender.com</strong><br>
+    Treasury: <strong>treasury@primestack.io</strong> &nbsp;|&nbsp; Ops: <strong>ops@primestack.io</strong><br><br>
+    This document is confidential and intended solely for the named parties in the M1 transfer.
+    Unauthorized disclosure is prohibited.
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>
