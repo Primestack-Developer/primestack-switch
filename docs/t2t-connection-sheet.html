@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terminal-to-Terminal Connection Sheet — PrimeStack</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;font-size:14px;background:#0b1f3a;color:#e2e8f0;min-height:100vh}
+.top-bar{height:5px;background:linear-gradient(90deg,#112e51 0 25%,#fff 25% 50%,#b50909 50% 75%,#061529 75%)}
+
+/* PAGE */
+.page{max-width:860px;margin:0 auto;padding:40px 24px 60px}
+
+/* HEADER */
+.doc-header{background:linear-gradient(135deg,#0d2a4a,#1a3f6e);border:1px solid #1e4976;border-radius:12px;padding:36px 40px;margin-bottom:28px;position:relative;overflow:hidden}
+.doc-header::after{content:'T2T';position:absolute;right:-10px;bottom:-20px;font-size:140px;font-weight:900;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
+.doc-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:4px 14px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#90caf9;margin-bottom:14px}
+.doc-title{font-size:1.9rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin-bottom:8px}
+.doc-title span{color:#60a5fa}
+.doc-sub{font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.6;max-width:580px}
+
+/* SECTION */
+.section{margin-bottom:24px}
+.section-label{display:flex;align-items:center;gap:10px;font-size:.65rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;margin-bottom:14px}
+.section-label::after{content:'';flex:1;height:1px;background:#1e3a52}
+.sl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.blue{background:#3b82f6}
+.green{background:#22c55e}
+.gold{background:#f59e0b}
+.red{background:#ef4444}
+
+/* CARD */
+.card{background:#0f2847;border:1px solid #1e3a52;border-radius:10px;padding:24px 28px;margin-bottom:16px}
+.card-blue {border-left:4px solid #3b82f6}
+.card-green{border-left:4px solid #22c55e}
+.card-gold {border-left:4px solid #f59e0b}
+.card-red  {border-left:4px solid #ef4444}
+.card-title{font-size:.95rem;font-weight:700;color:#e2e8f0;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* FIELD ROWS — the main connection params */
+.field-table{width:100%;border-collapse:collapse}
+.field-table tr{border-bottom:1px solid #1e3a52}
+.field-table tr:last-child{border-bottom:none}
+.field-table td{padding:12px 0;vertical-align:top}
+.field-label{width:200px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#64748b;padding-right:16px;white-space:nowrap}
+.field-value{font-family:'JetBrains Mono',monospace;font-size:.88rem;color:#e2e8f0;word-break:break-all}
+.field-value.big{font-size:1.05rem;font-weight:700;color:#60a5fa}
+.field-value.green-val{color:#4ade80;font-weight:600}
+.field-value.gold-val{color:#fbbf24;font-weight:600}
+.field-value.red-val{color:#f87171}
+.field-copy{margin-left:8px;font-size:.7rem;background:#1e3a52;border:1px solid #2d5a7a;color:#90caf9;padding:2px 8px;border-radius:4px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.field-copy:hover{background:#2d5a7a}
+
+/* HIGHLIGHT BOX */
+.hbox{background:#071829;border:1px solid #1e3a52;border-radius:8px;padding:16px 20px;margin:14px 0;font-family:'JetBrains Mono',monospace;font-size:.82rem;line-height:1.9;color:#9ec8f0}
+.hbox .k{color:#60a5fa}
+.hbox .v{color:#4ade80}
+.hbox .s{color:#fde68a}
+.hbox .c{color:#4b5563;font-style:italic}
+.hbox .hi{color:#f9a8d4;font-weight:700}
+
+/* INFO */
+.info{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:8px;font-size:.82rem;line-height:1.6;margin:12px 0}
+.info-blue {background:#0a2240;border:1px solid #1e4976;color:#90caf9}
+.info-green{background:#052010;border:1px solid #14532d;color:#4ade80}
+.info-gold {background:#1a1000;border:1px solid #78350f;color:#fbbf24}
+.info-red  {background:#1a0505;border:1px solid #7f1d1d;color:#f87171}
+.info-ico  {font-size:1rem;flex-shrink:0;margin-top:1px}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #1e3a52;align-items:flex-start}
+.step:last-child{border-bottom:none}
+.step-n{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;background:#1e4976;color:#60a5fa}
+.step-title{font-weight:700;font-size:.88rem;color:#e2e8f0;margin-bottom:3px}
+.step-desc {font-size:.82rem;color:#94a3b8;line-height:1.6}
+
+/* TABLE */
+.tbl-wrap{border-radius:8px;overflow:hidden;border:1px solid #1e3a52}
+table.data{width:100%;border-collapse:collapse;font-size:.82rem}
+table.data th{background:#071829;color:#64748b;text-align:left;padding:9px 14px;font-size:.65rem;text-transform:uppercase;letter-spacing:.6px;font-weight:700;border-bottom:1px solid #1e3a52}
+table.data td{padding:11px 14px;border-bottom:1px solid #1e3a52;vertical-align:middle;color:#cbd5e1}
+table.data tr:last-child td{border-bottom:none}
+table.data code{font-family:'JetBrains Mono',monospace;font-size:.8rem;background:#071829;padding:2px 6px;border-radius:4px;color:#60a5fa;border:1px solid #1e3a52}
+
+/* BADGE */
+.badge{display:inline-flex;padding:2px 8px;border-radius:12px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.b-green{background:#052010;color:#4ade80;border:1px solid #14532d}
+.b-blue {background:#0a2240;color:#60a5fa;border:1px solid #1e4976}
+.b-gold {background:#1a1000;color:#fbbf24;border:1px solid #78350f}
+.b-red  {background:#1a0505;color:#f87171;border:1px solid #7f1d1d}
+
+/* FOOTER */
+.doc-footer{margin-top:40px;padding:24px 28px;background:#071829;border:1px solid #1e3a52;border-radius:10px;text-align:center;font-size:.78rem;color:#475569;line-height:1.9}
+.doc-footer strong{color:#94a3b8}
+
+@media print{body{background:#fff;color:#000}.doc-header{background:#0b1f3a;-webkit-print-color-adjust:exact}.card{background:#f8f9fa;border-color:#dee2e6}.hbox{background:#f1f3f5;color:#333}}
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="doc-tag">🔌 Terminal-to-Terminal Connection Sheet</div>
+    <div class="doc-title">PrimeStack <span>Receiver Terminal</span><br>Connection Parameters</div>
+    <div class="doc-sub">
+      Give this sheet to the sender. It contains every credential, endpoint, port, and
+      signing parameter needed to connect their terminal and push funds directly to
+      PrimeStack Terminal EP022162.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1 — API ENDPOINT & PORT
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label"><span class="sl-dot blue"></span>Section 1 — API Endpoint &amp; Port</div>
+
+    <div class="card card-blue">
+      <div class="card-title">🌐 Platform Connection Address</div>
+      <table class="field-table">
+        <tr>
+          <td class="field-label">Host / IP</td>
+          <td class="field-value big">primestack-switch-kui0.onrender.com
+            <button class="field-copy" onclick="copy(this,'primestack-switch-kui0.onrender.com')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Protocol</td>
+          <td class="field-value green-val">HTTPS (TLS 1.2 / 1.3)</td>
+        </tr>
+        <tr>
+          <td class="field-label">Port</td>
+          <td class="field-value big">443
+            <button class="field-copy" onclick="copy(this,'443')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">T2T Transfer Endpoint</td>
+          <td class="field-value big">POST &nbsp;/t2t/transfer
+            <button class="field-copy" onclick="copy(this,'https://primestack-switch-kui0.onrender.com/t2t/transfer')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Full URL</td>
+          <td class="field-value" style="color:#fbbf24">https://primestack-switch-kui0.onrender.com/t2t/transfer
+            <button class="field-copy" onclick="copy(this,'https://primestack-switch-kui0.onrender.com/t2t/transfer')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Health Check</td>
+          <td class="field-value">GET &nbsp;https://primestack-switch-kui0.onrender.com/health</td>
+        </tr>
+        <tr>
+          <td class="field-label">Transfer Status</td>
+          <td class="field-value">GET &nbsp;https://primestack-switch-kui0.onrender.com/t2t/transfers/:reference</td>
+        </tr>
+      </table>
+
+      <div class="info info-blue">
+        <span class="info-ico">ℹ️</span>
+        <div>
+          The platform runs behind Cloudflare. The sender must connect to the hostname above — not to a raw IP.
+          Cloudflare resolves DNS to the correct edge IP automatically on each connection.
+          <strong style="color:#60a5fa">Port 443 / HTTPS is the only accepted port.</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2 — RECEIVER TERMINAL
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label"><span class="sl-dot green"></span>Section 2 — Receiver Terminal Details</div>
+
+    <div class="card card-green">
+      <div class="card-title">🖥️ PrimeStack Receiving Terminal — EP022162</div>
+      <table class="field-table">
+        <tr>
+          <td class="field-label">Terminal ID (TID)</td>
+          <td class="field-value big">EP022162
+            <button class="field-copy" onclick="copy(this,'EP022162')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Merchant ID</td>
+          <td class="field-value">PSM-4AA182A2
+            <button class="field-copy" onclick="copy(this,'PSM-4AA182A2')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Platform IP (Sender Whitelist)</td>
+          <td class="field-value gold-val">217.165.17.194
+            <button class="field-copy" onclick="copy(this,'217.165.17.194')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Accepted Currencies</td>
+          <td class="field-value green-val">USD &nbsp;|&nbsp; EUR &nbsp;|&nbsp; GBP &nbsp;|&nbsp; AED &nbsp;|&nbsp; INR</td>
+        </tr>
+        <tr>
+          <td class="field-label">Account Reference — USD</td>
+          <td class="field-value">TERMINAL:EP022162:USD</td>
+        </tr>
+        <tr>
+          <td class="field-label">Account Reference — EUR</td>
+          <td class="field-value">TERMINAL:EP022162:EUR</td>
+        </tr>
+        <tr>
+          <td class="field-label">Account Reference — GBP</td>
+          <td class="field-value">TERMINAL:EP022162:GBP</td>
+        </tr>
+        <tr>
+          <td class="field-label">Status</td>
+          <td><span class="badge b-green">ACTIVE &amp; READY</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 3 — HMAC AUTH CREDENTIALS
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label"><span class="sl-dot gold"></span>Section 3 — HMAC Authentication Credentials</div>
+
+    <div class="card card-gold">
+      <div class="card-title">🔑 Signing Credentials (issued to Sender)</div>
+      <table class="field-table">
+        <tr>
+          <td class="field-label">Key ID</td>
+          <td class="field-value big">psk_ep022162_001
+            <button class="field-copy" onclick="copy(this,'psk_ep022162_001')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">HMAC Secret</td>
+          <td class="field-value gold-val" style="font-size:.8rem">b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1
+            <button class="field-copy" onclick="copy(this,'b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Algorithm</td>
+          <td class="field-value green-val">HMAC-SHA256</td>
+        </tr>
+        <tr>
+          <td class="field-label">Header — Key ID</td>
+          <td class="field-value">x-primestack-key-id</td>
+        </tr>
+        <tr>
+          <td class="field-label">Header — Timestamp</td>
+          <td class="field-value">x-primestack-timestamp &nbsp;(Unix seconds)</td>
+        </tr>
+        <tr>
+          <td class="field-label">Header — Signature</td>
+          <td class="field-value">x-primestack-signature</td>
+        </tr>
+        <tr>
+          <td class="field-label">Timestamp Tolerance</td>
+          <td class="field-value red-val">± 300 seconds (5 minutes)</td>
+        </tr>
+      </table>
+
+      <div class="info info-gold">
+        <span class="info-ico">⚠️</span>
+        <div>
+          <strong>Keep the HMAC secret confidential.</strong>
+          It must never appear in logs, URLs, or client-side code.
+          Every request must be signed — unsigned requests are rejected with HTTP 401.
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO SIGN -->
+    <div class="card card-blue">
+      <div class="card-title">✍️ How to Sign a Request</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div>
+            <div class="step-title">Build the signing string</div>
+            <div class="step-desc">Concatenate: <code style="font-family:monospace;background:#071829;padding:2px 6px;border-radius:4px;color:#fbbf24">METHOD\nPATH\nTIMESTAMP\nBODY_SHA256</code><br>
+            Body SHA256 = hex SHA256 of the raw JSON request body (empty string if no body).</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div>
+            <div class="step-title">Compute HMAC-SHA256</div>
+            <div class="step-desc">Sign the string using the HMAC secret above. Output as lowercase hex.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div>
+            <div class="step-title">Add three headers to every request</div>
+            <div class="step-desc">
+              <code style="font-family:monospace;color:#60a5fa">x-primestack-key-id</code>: <strong>psk_ep022162_001</strong><br>
+              <code style="font-family:monospace;color:#60a5fa">x-primestack-timestamp</code>: <strong>Unix timestamp in seconds</strong><br>
+              <code style="font-family:monospace;color:#60a5fa">x-primestack-signature</code>: <strong>computed HMAC hex</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hbox">
+<span class="c">// Example — Node.js signing</span>
+<span class="k">const</span> crypto = require(<span class="s">'crypto'</span>);
+<span class="k">const</span> timestamp  = Math.floor(Date.now() / <span class="v">1000</span>).toString();
+<span class="k">const</span> bodyStr    = JSON.stringify(payload);
+<span class="k">const</span> bodySha256 = crypto.createHash(<span class="s">'sha256'</span>).update(bodyStr).digest(<span class="s">'hex'</span>);
+<span class="k">const</span> sigString  = <span class="s">`POST\n/t2t/transfer\n${timestamp}\n${bodySha256}`</span>;
+<span class="k">const</span> signature  = crypto.createHmac(<span class="s">'sha256'</span>, <span class="hi">SECRET</span>).update(sigString).digest(<span class="s">'hex'</span>);
+
+<span class="c">// Attach headers</span>
+headers[<span class="s">'x-primestack-key-id'</span>]     = <span class="s">'psk_ep022162_001'</span>;
+headers[<span class="s">'x-primestack-timestamp'</span>]  = timestamp;
+headers[<span class="s">'x-primestack-signature'</span>]  = signature;
+headers[<span class="s">'Content-Type'</span>]           = <span class="s">'application/json'</span>;
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 4 — REQUEST PAYLOAD
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label"><span class="sl-dot blue"></span>Section 4 — Transfer Request Payload</div>
+
+    <div class="card card-blue">
+      <div class="card-title">📦 POST /t2t/transfer — Request Body</div>
+      <div class="hbox">
+{
+  <span class="k">"fromAccountId"</span>: <span class="s">"TERMINAL:[SENDER_TID]:[CURRENCY]"</span>,   <span class="c">// sender's terminal account</span>
+  <span class="k">"toAccountId"</span>:   <span class="hi">"TERMINAL:EP022162:USD"</span>,               <span class="c">// PrimeStack receiver — USE THIS</span>
+  <span class="k">"amount"</span>:         <span class="s">"5000000.00"</span>,                              <span class="c">// exact amount, 2 decimal places</span>
+  <span class="k">"currency"</span>:       <span class="s">"USD"</span>,                                      <span class="c">// USD | EUR | GBP | AED | INR</span>
+  <span class="k">"reference"</span>:      <span class="s">"T2T-[YOURREF]-[DATE]"</span>,                    <span class="c">// your unique transaction ref</span>
+  <span class="k">"description"</span>:    <span class="s">"M1 Transfer — [Purpose]"</span>,
+  <span class="k">"externalRef"</span>:    <span class="s">"[your internal ref / UETR]"</span>,             <span class="c">// optional SWIFT UETR</span>
+  <span class="k">"feeAmount"</span>:      <span class="s">"0.00"</span>,                                     <span class="c">// 0.00 if no fee</span>
+  <span class="k">"metadata"</span>: {
+    <span class="k">"senderName"</span>:   <span class="s">"Your Institution Name"</span>,
+    <span class="k">"senderBic"</span>:    <span class="s">"YOURBICXXXX"</span>,
+    <span class="k">"purpose"</span>:      <span class="s">"M1 Institutional Transfer"</span>
+  }
+}
+      </div>
+
+      <div class="info info-green">
+        <span class="info-ico">✅</span>
+        <div>
+          <strong>toAccountId must be exactly: <code style="font-family:monospace">TERMINAL:EP022162:USD</code></strong>
+          (replace USD with EUR, GBP, AED, or INR depending on currency).
+          This routes directly to PrimeStack terminal EP022162.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 5 — SUCCESS RESPONSE
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label"><span class="sl-dot green"></span>Section 5 — Success Response</div>
+
+    <div class="card card-green">
+      <div class="card-title">✅ Expected Response on Success — HTTP 201</div>
+      <div class="hbox">
+{
+  <span class="k">"success"</span>: <span class="v">true</span>,
+  <span class="k">"data"</span>: {
+    <span class="k">"id"</span>:               <span class="s">"txn_xxxxxxxxxxxxxxxx"</span>,
+    <span class="k">"reference"</span>:        <span class="s">"T2T-[YOURREF]-[DATE]"</span>,
+    <span class="k">"status"</span>:           <span class="hi">"COMPLETED"</span>,
+    <span class="k">"amount"</span>:           <span class="s">"5000000.00"</span>,
+    <span class="k">"currency"</span>:         <span class="s">"USD"</span>,
+    <span class="k">"fromAccountId"</span>:    <span class="s">"TERMINAL:[SENDER_TID]:USD"</span>,
+    <span class="k">"toAccountId"</span>:      <span class="s">"TERMINAL:EP022162:USD"</span>,
+    <span class="k">"journalEntryRef"</span>:  <span class="s">"JE-xxxxxxxxxxxxxxxx"</span>,        <span class="c">// ledger proof</span>
+    <span class="k">"createdAt"</span>:        <span class="s">"2026-12-22T14:30:00Z"</span>
+  }
+}
+      </div>
+      <div class="info info-blue">
+        <span class="info-ico">ℹ️</span>
+        <div>Save the <strong>journalEntryRef</strong> and <strong>id</strong> — these are your proof of transfer.
+        Use <code style="font-family:monospace">GET /t2t/transfers/{reference}</code> at any time to check the transaction status.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 6 — WHITELISTED IPs
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label"><span class="sl-dot gold"></span>Section 6 — IP Whitelist</div>
+
+    <div class="card card-gold">
+      <div class="card-title">🛡️ Sender IP Must Be Whitelisted</div>
+      <div class="tbl-wrap">
+        <table class="data">
+          <thead><tr><th>IP Address</th><th>Owner</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><code>217.165.17.194</code></td><td>PrimeStack Platform</td><td><span class="badge b-green">WHITELISTED</span></td></tr>
+            <tr><td><code>217.165.19.121</code></td><td>PrimeStack Sender</td><td><span class="badge b-green">WHITELISTED</span></td></tr>
+            <tr><td><code>81.137.11.198</code></td><td>MCPRO Kooperation</td><td><span class="badge b-green">WHITELISTED</span></td></tr>
+            <tr><td><code>202.78.201.100</code></td><td>Partner Network</td><td><span class="badge b-green">WHITELISTED</span></td></tr>
+            <tr><td><code>212.159.69.89</code></td><td>Partner Network</td><td><span class="badge b-green">WHITELISTED</span></td></tr>
+            <tr><td><code style="color:#fbbf24">[SENDER IP]</code></td><td>Your outbound IP — provide to PrimeStack</td><td><span class="badge b-gold">PENDING</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info info-gold" style="margin-top:14px">
+        <span class="info-ico">⚠️</span>
+        <div>
+          <strong>The sender must provide their outbound IP address</strong> to PrimeStack before attempting a connection.
+          Requests from non-whitelisted IPs are rejected with HTTP 403.
+          Email your IP to <strong>ops@primestack.io</strong> to get whitelisted — takes under 10 minutes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 7 — TLS / CERTIFICATE DETAILS
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label"><span class="sl-dot red"></span>Section 7 — TLS / Certificate Details</div>
+
+    <div class="card card-blue">
+      <div class="card-title">🔐 Transport Layer Security (TLS) Configuration</div>
+      <table class="field-table">
+        <tr>
+          <td class="field-label">TLS Provider</td>
+          <td class="field-value green-val">Cloudflare (Edge Certificate)</td>
+        </tr>
+        <tr>
+          <td class="field-label">Supported Protocols</td>
+          <td class="field-value big">TLS 1.2 &nbsp;|&nbsp; TLS 1.3
+            <span class="badge b-red" style="margin-left:10px;vertical-align:middle">TLS 1.0 / 1.1 DISABLED</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Preferred Protocol</td>
+          <td class="field-value green-val">TLS 1.3 (negotiated automatically)</td>
+        </tr>
+        <tr>
+          <td class="field-label">HTTP Version</td>
+          <td class="field-value">HTTP/1.1 &nbsp;|&nbsp; HTTP/2 &nbsp;|&nbsp; <span class="green-val">HTTP/3 (QUIC)</span></td>
+        </tr>
+        <tr>
+          <td class="field-label">Alt-Svc (HTTP/3)</td>
+          <td class="field-value" style="font-size:.8rem">h3=":443"; ma=86400</td>
+        </tr>
+        <tr>
+          <td class="field-label">HSTS</td>
+          <td class="field-value green-val">max-age=31536000; includeSubDomains; preload</td>
+        </tr>
+        <tr>
+          <td class="field-label">Certificate Authority</td>
+          <td class="field-value">Cloudflare Inc ECC CA-3 / DigiCert</td>
+        </tr>
+        <tr>
+          <td class="field-label">Certificate Type</td>
+          <td class="field-value">SAN — *.onrender.com</td>
+        </tr>
+        <tr>
+          <td class="field-label">Public Key Algorithm</td>
+          <td class="field-value">ECDSA P-256 (TLS 1.3) / RSA-2048 (TLS 1.2 fallback)</td>
+        </tr>
+        <tr>
+          <td class="field-label">Server Identity</td>
+          <td class="field-value">cloudflare (confirmed via Server: header)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card card-blue">
+      <div class="card-title">🔑 Supported Cipher Suites</div>
+      <div class="tbl-wrap">
+        <table class="data">
+          <thead><tr><th>Protocol</th><th>Cipher Suite</th><th>Key Exchange</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-green">TLS 1.3</span></td>
+              <td><code>TLS_AES_128_GCM_SHA256</code></td>
+              <td>X25519 / ECDH</td>
+              <td>Preferred — AEAD, forward secret</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-green">TLS 1.3</span></td>
+              <td><code>TLS_AES_256_GCM_SHA384</code></td>
+              <td>X25519 / ECDH</td>
+              <td>AEAD, forward secret</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-green">TLS 1.3</span></td>
+              <td><code>TLS_CHACHA20_POLY1305_SHA256</code></td>
+              <td>X25519</td>
+              <td>AEAD, forward secret</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">TLS 1.2</span></td>
+              <td><code>ECDHE-ECDSA-AES128-GCM-SHA256</code></td>
+              <td>ECDH / P-256</td>
+              <td>Forward secret, AEAD</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">TLS 1.2</span></td>
+              <td><code>ECDHE-ECDSA-AES256-GCM-SHA384</code></td>
+              <td>ECDH / P-256</td>
+              <td>Forward secret, AEAD</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">TLS 1.2</span></td>
+              <td><code>ECDHE-RSA-AES128-GCM-SHA256</code></td>
+              <td>ECDH / RSA</td>
+              <td>Forward secret, AEAD</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">TLS 1.2</span></td>
+              <td><code>ECDHE-RSA-AES256-GCM-SHA384</code></td>
+              <td>ECDH / RSA</td>
+              <td>Forward secret, AEAD</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">TLS 1.2</span></td>
+              <td><code>ECDHE-RSA-CHACHA20-POLY1305</code></td>
+              <td>ECDH / RSA</td>
+              <td>Forward secret, AEAD</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info info-green" style="margin-top:14px">
+        <span class="info-ico">✅</span>
+        <div>
+          All cipher suites are <strong>forward secret</strong> and use <strong>AEAD (Authenticated Encryption with Associated Data)</strong>.
+          No static RSA key exchange. No RC4, DES, 3DES, or export-grade ciphers accepted.
+          Cloudflare automatically negotiates the strongest mutual cipher on each handshake.
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-green">
+      <div class="card-title">📋 TLS Handshake — What the Sender Must Support</div>
+      <div class="tbl-wrap">
+        <table class="data">
+          <thead><tr><th>Requirement</th><th>Value</th><th>Mandatory?</th></tr></thead>
+          <tbody>
+            <tr><td>Minimum TLS version</td><td><code>TLS 1.2</code></td><td><span class="badge b-red">MANDATORY</span></td></tr>
+            <tr><td>Recommended TLS version</td><td><code>TLS 1.3</code></td><td><span class="badge b-green">RECOMMENDED</span></td></tr>
+            <tr><td>SNI (Server Name Indication)</td><td><code>primestack-switch-kui0.onrender.com</code></td><td><span class="badge b-red">MANDATORY</span></td></tr>
+            <tr><td>Certificate validation</td><td>Must verify CA chain (Cloudflare / DigiCert)</td><td><span class="badge b-red">MANDATORY</span></td></tr>
+            <tr><td>HSTS enforcement</td><td>HTTP redirects to HTTPS automatically</td><td><span class="badge b-blue">AUTO</span></td></tr>
+            <tr><td>TLS 1.0 / 1.1</td><td>Not supported — connection will be refused</td><td><span class="badge b-red">DISABLED</span></td></tr>
+            <tr><td>Self-signed cert accept</td><td>Not applicable — Cloudflare CA signed cert</td><td><span class="badge b-red">NOT ALLOWED</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card card-gold">
+      <div class="card-title">🛡️ Security Headers (live — verified)</div>
+      <div class="hbox">
+<span class="c">// Headers returned by primestack-switch-kui0.onrender.com (live verified)</span>
+Server:                           <span class="v">cloudflare</span>
+Strict-Transport-Security:        <span class="hi">max-age=31536000; includeSubDomains; preload</span>
+Alt-Svc:                          <span class="v">h3=":443"; ma=86400</span>          <span class="c">// HTTP/3 QUIC available</span>
+X-Frame-Options:                  <span class="v">SAMEORIGIN</span>
+X-Content-Type-Options:           <span class="v">nosniff</span>
+X-XSS-Protection:                 <span class="v">0</span>
+Cross-Origin-Opener-Policy:       <span class="v">same-origin</span>
+Cross-Origin-Resource-Policy:     <span class="v">same-origin</span>
+Referrer-Policy:                  <span class="v">no-referrer</span>
+Origin-Agent-Cluster:             <span class="v">?1</span>
+CF-RAY:                           <span class="v">a6f258e84e2d0c56-DXB</span>              <span class="c">// Dubai edge node</span>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <div class="card-title">🔧 Sender-Side TLS Configuration (recommended)</div>
+      <div class="hbox">
+<span class="c">// Node.js — recommended TLS options for connecting sender terminal</span>
+<span class="k">const</span> https = require(<span class="s">'https'</span>);
+<span class="k">const</span> options = {
+  hostname:  <span class="s">'primestack-switch-kui0.onrender.com'</span>,
+  port:      <span class="v">443</span>,
+  path:      <span class="s">'/t2t/transfer'</span>,
+  method:    <span class="s">'POST'</span>,
+  <span class="hi">minVersion</span>: <span class="s">'TLSv1.2'</span>,                 <span class="c">// reject TLS 1.0/1.1</span>
+  <span class="hi">servername</span>: <span class="s">'primestack-switch-kui0.onrender.com'</span>,  <span class="c">// SNI required</span>
+  <span class="hi">rejectUnauthorized</span>: <span class="v">true</span>,             <span class="c">// always verify cert</span>
+  headers: {
+    <span class="s">'Content-Type'</span>:              <span class="s">'application/json'</span>,
+    <span class="s">'x-primestack-key-id'</span>:      <span class="s">'psk_ep022162_001'</span>,
+    <span class="s">'x-primestack-timestamp'</span>:   timestamp,
+    <span class="s">'x-primestack-signature'</span>:   signature,
+  }
+};
+
+<span class="c">// Python — requests library</span>
+import requests
+response = requests.post(
+    <span class="s">'https://primestack-switch-kui0.onrender.com/t2t/transfer'</span>,
+    json=payload,
+    headers=headers,
+    verify=<span class="v">True</span>,           <span class="c"># verify SSL cert — always True</span>
+    timeout=<span class="v">30</span>
+)
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 8 — QUICK REFERENCE TABLE
+  ══════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label"><span class="sl-dot blue"></span>Section 8 — Quick Reference — All Params</div>
+
+    <div class="card card-blue">
+      <div class="tbl-wrap">
+        <table class="data">
+          <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Host</td><td><code>primestack-switch-kui0.onrender.com</code></td></tr>
+            <tr><td>Port</td><td><code>443</code></td></tr>
+            <tr><td>Protocol</td><td><code>HTTPS / TLS</code></td></tr>
+            <tr><td>Transfer Endpoint</td><td><code>POST /t2t/transfer</code></td></tr>
+            <tr><td>Auth Method</td><td><code>HMAC-SHA256</code></td></tr>
+            <tr><td>Key ID</td><td><code>psk_ep022162_001</code></td></tr>
+            <tr><td>HMAC Secret</td><td><code>b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1</code></td></tr>
+            <tr><td>Receiver Terminal ID</td><td><code>EP022162</code></td></tr>
+            <tr><td>Receiver Account (USD)</td><td><code>TERMINAL:EP022162:USD</code></td></tr>
+            <tr><td>Receiver Account (EUR)</td><td><code>TERMINAL:EP022162:EUR</code></td></tr>
+            <tr><td>Receiver Account (GBP)</td><td><code>TERMINAL:EP022162:GBP</code></td></tr>
+            <tr><td>Platform IP</td><td><code>217.165.17.194</code></td></tr>
+            <tr><td>TLS Versions</td><td><code>TLS 1.2 / TLS 1.3</code></td></tr>
+            <tr><td>TLS Provider</td><td><code>Cloudflare Edge Certificate</code></td></tr>
+            <tr><td>HTTP Versions</td><td><code>HTTP/1.1, HTTP/2, HTTP/3 (QUIC)</code></td></tr>
+            <tr><td>HSTS</td><td><code>max-age=31536000; includeSubDomains; preload</code></td></tr>
+            <tr><td>SNI Required</td><td><code>primestack-switch-kui0.onrender.com</code></td></tr>
+            <tr><td>Preferred Cipher (TLS 1.3)</td><td><code>TLS_AES_128_GCM_SHA256</code></td></tr>
+            <tr><td>Preferred Cipher (TLS 1.2)</td><td><code>ECDHE-ECDSA-AES256-GCM-SHA384</code></td></tr>
+            <tr><td>Sig Header — Key</td><td><code>x-primestack-key-id</code></td></tr>
+            <tr><td>Sig Header — Time</td><td><code>x-primestack-timestamp</code></td></tr>
+            <tr><td>Sig Header — Sig</td><td><code>x-primestack-signature</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <strong>PrimeStack Global Server Network</strong> — Terminal-to-Terminal Connection Sheet<br>
+    Terminal: EP022162 &nbsp;|&nbsp; Merchant: PSM-4AA182A2 &nbsp;|&nbsp; Platform: 217.165.17.194<br>
+    API: <strong>primestack-switch-kui0.onrender.com:443</strong><br><br>
+    Questions: <strong>ops@primestack.io</strong> &nbsp;|&nbsp; This document is confidential — share only with authorized counterparties.
+  </div>
+
+</div>
+
+<script>
+function copy(btn, text) {
+  navigator.clipboard.writeText(text).then(function() {
+    var orig = btn.textContent;
+    btn.textContent = 'copied!';
+    btn.style.background = '#14532d';
+    btn.style.color = '#4ade80';
+    setTimeout(function() {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 1500);
+  });
+}
+</script>
+</body>
+</html>
