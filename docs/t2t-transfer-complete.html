@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terminal-to-Terminal Transfer Guide — PrimeStack</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;font-family:'Inter',sans-serif;background:#0b1f3a;color:#e2e8f0}
+body{min-height:100vh}
+
+/* TOP BAR */
+.topbar{height:5px;background:linear-gradient(90deg,#112e51 0 25%,#fff 25% 50%,#b50909 50% 75%,#061529 75%);position:fixed;top:0;left:0;right:0;z-index:999}
+
+/* LANG BAR */
+.langbar{background:#071829;border-bottom:1px solid #1e3a52;padding:10px 40px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:fixed;top:5px;left:0;right:0;z-index:998}
+.langbar span{font-size:.65rem;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-right:4px}
+.lang-btn{background:transparent;border:1px solid #1e3a52;color:#94a3b8;padding:4px 10px;border-radius:6px;font-size:.72rem;cursor:pointer;font-family:inherit;transition:all 100ms}
+.lang-btn:hover,.lang-btn.active{background:#1e4976;border-color:#3b82f6;color:#60a5fa}
+
+/* HEADER */
+.site-header{background:linear-gradient(135deg,#0d2a4a,#1a3f6e);border-bottom:1px solid #1e4976;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:70px;position:fixed;top:49px;left:0;right:0;z-index:997}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.05rem;color:#fff}
+.logo-box{width:36px;height:36px;background:#1e4976;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid #3b82f6}
+.logo-box svg{width:18px;height:18px;stroke:#60a5fa;fill:none;stroke-width:2}
+.hdr-badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#9ec8f0;font-size:.7rem;font-weight:700;padding:4px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:.6px}
+
+/* PAGE */
+.page{max-width:1000px;margin:0 auto;padding:170px 24px 80px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0d2a4a,#1a3f6e);border:1px solid #1e4976;border-radius:12px;padding:40px 44px;margin-bottom:30px;position:relative;overflow:hidden}
+.hero::after{content:'T2T';position:absolute;right:-10px;bottom:-20px;font-size:160px;font-weight:900;color:rgba(255,255,255,.03);pointer-events:none;line-height:1}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:5px 14px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#9ec8f0;margin-bottom:16px}
+.hero h1{font-size:2.2rem;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.15;margin-bottom:10px}
+.hero h1 span{color:#60a5fa}
+.hero p{font-size:.9rem;color:rgba(255,255,255,.65);line-height:1.7;max-width:620px;margin-bottom:20px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:5px 14px;border-radius:20px;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.8)}
+
+/* SECTION LABEL */
+.sec-label{display:flex;align-items:center;gap:12px;margin:36px 0 18px;font-size:.65rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#475569}
+.sec-label::after{content:'';flex:1;height:1px;background:#1e3a52}
+.sec-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sd-blue{background:#3b82f6}
+.sd-green{background:#22c55e}
+.sd-gold{background:#f59e0b}
+.sd-red{background:#ef4444}
+
+/* CARD */
+.card{background:#0f2847;border:1px solid #1e3a52;border-radius:10px;padding:24px 28px;margin-bottom:16px}
+.card-blue {border-left:4px solid #3b82f6}
+.card-green{border-left:4px solid #22c55e}
+.card-gold {border-left:4px solid #f59e0b}
+.card-red  {border-left:4px solid #ef4444}
+.card-title{font-size:.95rem;font-weight:700;color:#e2e8f0;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card-sub  {font-size:.82rem;color:#64748b;margin-bottom:16px;line-height:1.6}
+
+/* FIELD TABLE */
+.ftable{width:100%;border-collapse:collapse}
+.ftable tr{border-bottom:1px solid #1e3a52}
+.ftable tr:last-child{border-bottom:none}
+.ftable td{padding:11px 0;vertical-align:top}
+.flabel{width:190px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#475569;padding-right:14px;white-space:nowrap}
+.fval{font-family:'JetBrains Mono',monospace;font-size:.88rem;color:#e2e8f0;word-break:break-all}
+.fval.big{font-size:1.05rem;font-weight:700;color:#60a5fa}
+.fval.green{color:#4ade80;font-weight:600}
+.fval.gold{color:#fbbf24;font-weight:600}
+.fval.red{color:#f87171}
+.copybtn{margin-left:8px;font-size:.68rem;background:#1e3a52;border:1px solid #2d5a7a;color:#90caf9;padding:2px 8px;border-radius:4px;cursor:pointer;font-family:inherit}
+.copybtn:hover{background:#2d5a7a}
+
+/* BANK BOX */
+.bankbox{background:linear-gradient(135deg,#071829,#0d2a4a);border:1px solid #1e3a52;border-radius:10px;padding:26px 30px;margin:14px 0}
+.bb-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#3b82f6;margin-bottom:16px}
+.bb-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);gap:16px}
+.bb-row:last-child{border-bottom:none}
+.bb-label{font-size:.7rem;color:rgba(255,255,255,.45);font-weight:600;letter-spacing:.3px;min-width:160px}
+.bb-val{font-family:'JetBrains Mono',monospace;font-size:.88rem;font-weight:700;color:#fff;text-align:right}
+.bb-val.accent{color:#60a5fa;font-size:1rem}
+.bb-val.gold{color:#fbbf24}
+
+/* CODE BOX */
+.codebox{background:#071829;border:1px solid #1e3a52;border-radius:8px;padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.9;color:#9ec8f0;overflow-x:auto;margin:14px 0}
+.ck{color:#60a5fa} .cv{color:#4ade80} .cs{color:#fde68a} .cc{color:#374151;font-style:italic} .chi{color:#f9a8d4;font-weight:700}
+
+/* INFO BOX */
+.infobox{padding:12px 16px;border-radius:8px;font-size:.82rem;line-height:1.65;margin:12px 0;display:flex;gap:10px;align-items:flex-start}
+.ib-ico{font-size:1rem;flex-shrink:0}
+.ib-blue {background:#0a2240;border:1px solid #1e4976;color:#90caf9}
+.ib-green{background:#052010;border:1px solid #14532d;color:#4ade80}
+.ib-gold {background:#1a1000;border:1px solid #78350f;color:#fbbf24}
+.ib-red  {background:#1a0505;border:1px solid #7f1d1d;color:#f87171}
+
+/* TABLE */
+.twrap{border-radius:8px;overflow:hidden;border:1px solid #1e3a52}
+table.dt{width:100%;border-collapse:collapse;font-size:.82rem}
+table.dt th{background:#071829;color:#475569;text-align:left;padding:9px 14px;font-size:.65rem;text-transform:uppercase;letter-spacing:.6px;font-weight:700;border-bottom:1px solid #1e3a52}
+table.dt td{padding:11px 14px;border-bottom:1px solid #1e3a52;vertical-align:middle;color:#cbd5e1}
+table.dt tr:last-child td{border-bottom:none}
+table.dt code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background:#071829;padding:2px 6px;border-radius:4px;color:#60a5fa;border:1px solid #1e3a52}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #1e3a52;align-items:flex-start}
+.step:last-child{border-bottom:none}
+.stepn{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;background:#1e4976;color:#60a5fa}
+.stepn.g{background:#052010;color:#4ade80}
+.stepn.r{background:#1a0505;color:#f87171}
+.step-title{font-weight:700;font-size:.9rem;color:#e2e8f0;margin-bottom:4px}
+.step-desc{font-size:.82rem;color:#94a3b8;line-height:1.65}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* BADGE */
+.badge{display:inline-flex;padding:2px 9px;border-radius:12px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.b-green{background:#052010;color:#4ade80;border:1px solid #14532d}
+.b-blue {background:#0a2240;color:#60a5fa;border:1px solid #1e4976}
+.b-gold {background:#1a1000;color:#fbbf24;border:1px solid #78350f}
+.b-red  {background:#1a0505;color:#f87171;border:1px solid #7f1d1d}
+.b-gray {background:#0f1f33;color:#94a3b8;border:1px solid #1e3a52}
+
+/* STAT ROW */
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.stat{background:#0f2847;border:1px solid #1e3a52;border-radius:8px;padding:18px;text-align:center}
+.stat-num{font-size:1.8rem;font-weight:800;color:#60a5fa;letter-spacing:-.04em}
+.stat-lbl{font-size:.65rem;color:#475569;text-transform:uppercase;letter-spacing:.6px;margin-top:4px;font-weight:600}
+
+/* FOOTER */
+.footer{margin-top:50px;padding:24px 28px;background:#071829;border:1px solid #1e3a52;border-radius:10px;text-align:center;font-size:.78rem;color:#475569;line-height:1.9}
+.footer strong{color:#94a3b8}
+
+/* ALERT */
+.alert{padding:14px 18px;border-radius:8px;font-size:.84rem;line-height:1.65;margin:14px 0;border-left:4px solid}
+.alert-red{background:#1a0505;border-color:#ef4444;color:#fca5a5}
+.alert-green{background:#052010;border-color:#22c55e;color:#86efac}
+.alert-blue{background:#0a2240;border-color:#3b82f6;color:#93c5fd}
+
+/* LANG HIDDEN */
+[data-lang]{display:none}
+[data-lang].active{display:block}
+
+@media(max-width:768px){
+  .page{padding:160px 14px 60px}
+  .g2,.g3,.statrow{grid-template-columns:1fr}
+  .hero{padding:28px 20px}
+  .hero h1{font-size:1.6rem}
+  .site-header{padding:0 16px}
+  .langbar{padding:8px 14px}
+  .bb-row{flex-direction:column;align-items:flex-start}
+  .bb-val{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<!-- LANG BAR -->
+<div class="langbar">
+  <span>Language:</span>
+  <button class="lang-btn active" onclick="setLang('en')">English</button>
+  <button class="lang-btn" onclick="setLang('ar')">العربية</button>
+  <button class="lang-btn" onclick="setLang('fr')">Français</button>
+  <button class="lang-btn" onclick="setLang('de')">Deutsch</button>
+  <button class="lang-btn" onclick="setLang('ru')">Русский</button>
+  <button class="lang-btn" onclick="setLang('zh')">中文</button>
+  <button class="lang-btn" onclick="setLang('hi')">हिन्दी</button>
+  <button class="lang-btn" onclick="setLang('kn')">ಕನ್ನಡ</button>
+  <button class="lang-btn" onclick="setLang('ta')">தமிழ்</button>
+  <button class="lang-btn" onclick="setLang('ml')">മലയാളം</button>
+  <button class="lang-btn" onclick="setLang('tr')">Türkçe</button>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">
+    <div class="logo-box"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    PrimeStack Global Server Network
+  </div>
+  <span class="hdr-badge">Terminal-to-Terminal Transfer</span>
+</header>
+
+<div class="page">
+
+<!-- ═══════════ ENGLISH ═══════════ -->
+<div data-lang="en" class="active">
+
+<div class="hero">
+  <div class="hero-tag">Official Transfer Document</div>
+  <h1>Terminal-to-Terminal <span>Transfer Guide</span></h1>
+  <p>This document explains exactly how the sender connects their terminal to PrimeStack Terminal EP022162 and pushes funds, and how PrimeStack receives those funds into the ICICI Bank account. This is a software-to-software API connection — not a manual bank wire.</p>
+  <div class="hero-pills">
+    <span class="pill">Protocol: HTTPS / TLS 1.2+</span>
+    <span class="pill">Auth: HMAC-SHA256</span>
+    <span class="pill">Port: 443</span>
+    <span class="pill">Settlement: T+0</span>
+    <span class="pill">Receiver Terminal: EP022162</span>
+  </div>
+</div>
+
+<div class="statrow">
+  <div class="stat"><div class="stat-num">443</div><div class="stat-lbl">HTTPS Port</div></div>
+  <div class="stat"><div class="stat-num">T+0</div><div class="stat-lbl">Settlement</div></div>
+  <div class="stat"><div class="stat-num">TLS</div><div class="stat-lbl">1.2 / 1.3</div></div>
+  <div class="stat"><div class="stat-num">HMAC</div><div class="stat-lbl">SHA-256 Auth</div></div>
+</div>
+
+<!-- WHY SOFTWARE NOT BANK -->
+<div class="sec-label"><span class="sec-dot sd-gold"></span>Why We Use Software (API), Not a Direct Bank IP</div>
+<div class="card card-gold">
+  <div class="card-title">Understanding the T2T Architecture</div>
+  <div class="g2" style="gap:16px">
+    <div>
+      <div class="card-sub">What "Terminal to Terminal" means:</div>
+      <div class="steps">
+        <div class="step">
+          <div class="stepn">1</div>
+          <div>
+            <div class="step-title">The sender's terminal is a software node</div>
+            <div class="step-desc">It runs on their server. It holds funds in a ledger account identified as <code style="font-family:monospace;color:#fbbf24">TERMINAL:[THEIR-TID]:[CURRENCY]</code></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepn">2</div>
+          <div>
+            <div class="step-title">PrimeStack runs a receiving terminal</div>
+            <div class="step-desc">Terminal ID <code style="font-family:monospace;color:#fbbf24">EP022162</code> is the PrimeStack software receiving node. When funds arrive here, the platform credits the ICICI bank account automatically via the settlement engine.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepn">3</div>
+          <div>
+            <div class="step-title">Why not a bank IP directly?</div>
+            <div class="step-desc">Banks do not expose a public IP for direct fund injection. All interbank transfers go through SWIFT (using BIC codes), RTGS, or NEFT — none of which accept raw IP connections. The T2T protocol runs at the platform layer: funds are recorded in the ledger first, then settled to the bank account via the platform's banking rails.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepn">4</div>
+          <div>
+            <div class="step-title">How funds reach the ICICI bank account</div>
+            <div class="step-desc">When the platform terminal EP022162 receives a T2T credit, the settlement engine posts a double-entry journal entry and initiates an outbound transfer to ICICI account <code style="font-family:monospace;color:#fbbf24">029905003783</code> via NEFT/RTGS (domestic) or SWIFT (international).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="infobox ib-blue">
+        <span class="ib-ico">ℹ️</span>
+        <div><strong>Flow summary:</strong><br><br>
+          Sender Terminal → HTTPS POST to PrimeStack API → Ledger Credit to EP022162 → Settlement Engine → ICICI Bank Account 029905003783<br><br>
+          The API is the bridge between the sender's software and the bank. This is standard practice used by Stripe, Wise, Payoneer, and every modern payment platform.
+        </div>
+      </div>
+      <div class="infobox ib-green" style="margin-top:10px">
+        <span class="ib-ico">✅</span>
+        <div><strong>What the sender needs:</strong> Only the API endpoint, port, HMAC key, and terminal account ID. Their system makes one HTTPS call. That is all.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: PLATFORM CONNECTION -->
+<div class="sec-label"><span class="sec-dot sd-blue"></span>Section 1 — Platform API Connection</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 How to Connect — Endpoint &amp; Port</div>
+  <table class="ftable">
+    <tr><td class="flabel">Hostname</td><td class="fval big">primestack-switch-kui0.onrender.com <button class="copybtn" onclick="cp(this,'primestack-switch-kui0.onrender.com')">copy</button></td></tr>
+    <tr><td class="flabel">Port</td><td class="fval big">443 <button class="copybtn" onclick="cp(this,'443')">copy</button></td></tr>
+    <tr><td class="flabel">Protocol</td><td class="fval green">HTTPS — TLS 1.2 / TLS 1.3</td></tr>
+    <tr><td class="flabel">Transfer Endpoint</td><td class="fval gold">POST &nbsp; https://primestack-switch-kui0.onrender.com/t2t/transfer <button class="copybtn" onclick="cp(this,'https://primestack-switch-kui0.onrender.com/t2t/transfer')">copy</button></td></tr>
+    <tr><td class="flabel">Status Check</td><td class="fval">GET &nbsp; /t2t/transfers/{reference}</td></tr>
+    <tr><td class="flabel">Health Check</td><td class="fval">GET &nbsp; /health &nbsp; (no auth required)</td></tr>
+    <tr><td class="flabel">Platform IP Range 1</td><td class="fval big">74.220.49.0/24 : 443 <button class="copybtn" onclick="cp(this,'74.220.49.0/24')">copy</button></td></tr>
+    <tr><td class="flabel">Platform IP Range 2</td><td class="fval big">74.220.57.0/24 : 443 <button class="copybtn" onclick="cp(this,'74.220.57.0/24')">copy</button></td></tr>
+    <tr><td class="flabel">Resolved IPs</td><td class="fval">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18 &nbsp; (Cloudflare Anycast — use hostname)</td></tr>
+    <tr><td class="flabel">TLS Provider</td><td class="fval">Cloudflare Edge Certificate (DigiCert CA)</td></tr>
+    <tr><td class="flabel">SNI Required</td><td class="fval">primestack-switch-kui0.onrender.com</td></tr>
+  </table>
+  <div class="infobox ib-gold" style="margin-top:14px">
+    <span class="ib-ico">⚠️</span>
+    <div><strong>Always connect using the hostname, not a raw IP.</strong> The IP ranges shown are the platform's outbound egress CIDR. The sender must whitelist these ranges in their firewall to accept callbacks. For outbound connections to us, DNS resolves the hostname to the correct IP automatically.</div>
+  </div>
+</div>
+
+<!-- SECTION 2: RECEIVER TERMINAL -->
+<div class="sec-label"><span class="sec-dot sd-green"></span>Section 2 — Receiving Terminal Details</div>
+<div class="card card-green">
+  <div class="card-title">🖥️ PrimeStack Receiver Terminal — EP022162</div>
+  <table class="ftable">
+    <tr><td class="flabel">Terminal ID (TID)</td><td class="fval big">EP022162 <button class="copybtn" onclick="cp(this,'EP022162')">copy</button></td></tr>
+    <tr><td class="flabel">MSN</td><td class="fval">PSN-EP022162-001 <button class="copybtn" onclick="cp(this,'PSN-EP022162-001')">copy</button></td></tr>
+    <tr><td class="flabel">Serial Number</td><td class="fval">100000000036000 <button class="copybtn" onclick="cp(this,'100000000036000')">copy</button></td></tr>
+    <tr><td class="flabel">Merchant ID (MID)</td><td class="fval">PSM-4AA182A2 <button class="copybtn" onclick="cp(this,'PSM-4AA182A2')">copy</button></td></tr>
+    <tr><td class="flabel">Account (USD)</td><td class="fval gold">TERMINAL:EP022162:USD <button class="copybtn" onclick="cp(this,'TERMINAL:EP022162:USD')">copy</button></td></tr>
+    <tr><td class="flabel">Account (EUR)</td><td class="fval gold">TERMINAL:EP022162:EUR <button class="copybtn" onclick="cp(this,'TERMINAL:EP022162:EUR')">copy</button></td></tr>
+    <tr><td class="flabel">Account (GBP)</td><td class="fval gold">TERMINAL:EP022162:GBP <button class="copybtn" onclick="cp(this,'TERMINAL:EP022162:GBP')">copy</button></td></tr>
+    <tr><td class="flabel">Account (AED)</td><td class="fval gold">TERMINAL:EP022162:AED <button class="copybtn" onclick="cp(this,'TERMINAL:EP022162:AED')">copy</button></td></tr>
+    <tr><td class="flabel">Account (INR)</td><td class="fval gold">TERMINAL:EP022162:INR <button class="copybtn" onclick="cp(this,'TERMINAL:EP022162:INR')">copy</button></td></tr>
+    <tr><td class="flabel">Status</td><td><span class="badge b-green">ACTIVE &amp; READY</span></td></tr>
+  </table>
+</div>
+
+<!-- SECTION 3: HMAC AUTH -->
+<div class="sec-label"><span class="sec-dot sd-gold"></span>Section 3 — HMAC Authentication Credentials</div>
+<div class="card card-gold">
+  <div class="card-title">🔑 Signing Credentials</div>
+  <table class="ftable">
+    <tr><td class="flabel">Key ID</td><td class="fval big">psk_ep022162_001 <button class="copybtn" onclick="cp(this,'psk_ep022162_001')">copy</button></td></tr>
+    <tr><td class="flabel">HMAC Secret</td><td class="fval gold" style="font-size:.8rem">b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1 <button class="copybtn" onclick="cp(this,'b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1')">copy</button></td></tr>
+    <tr><td class="flabel">Algorithm</td><td class="fval green">HMAC-SHA256</td></tr>
+    <tr><td class="flabel">Header — Key</td><td class="fval">x-primestack-key-id</td></tr>
+    <tr><td class="flabel">Header — Timestamp</td><td class="fval">x-primestack-timestamp &nbsp;(Unix seconds)</td></tr>
+    <tr><td class="flabel">Header — Signature</td><td class="fval">x-primestack-signature</td></tr>
+    <tr><td class="flabel">Signing String</td><td class="fval" style="font-size:.78rem">METHOD + "\n" + PATH + "\n" + TIMESTAMP + "\n" + SHA256(BODY)</td></tr>
+    <tr><td class="flabel">Timestamp Tolerance</td><td class="fval red">±300 seconds — requests outside this window are rejected</td></tr>
+  </table>
+</div>
+
+<!-- SECTION 4: REQUEST PAYLOAD -->
+<div class="sec-label"><span class="sec-dot sd-blue"></span>Section 4 — Transfer Request</div>
+<div class="card card-blue">
+  <div class="card-title">📦 POST /t2t/transfer — Request Body</div>
+  <div class="codebox">
+{
+  <span class="ck">"fromAccountId"</span>: <span class="cs">"TERMINAL:[SENDER_TID]:[CURRENCY]"</span>,   <span class="cc">// sender's terminal account</span>
+  <span class="ck">"toAccountId"</span>:   <span class="chi">"TERMINAL:EP022162:USD"</span>,               <span class="cc">// PrimeStack receiver — EXACT VALUE</span>
+  <span class="ck">"amount"</span>:         <span class="cs">"5000000.00"</span>,                              <span class="cc">// exact — 2 decimal places</span>
+  <span class="ck">"currency"</span>:       <span class="cs">"USD"</span>,                                      <span class="cc">// USD | EUR | GBP | AED | INR</span>
+  <span class="ck">"reference"</span>:      <span class="cs">"T2T-YOURREF-20261225"</span>,                    <span class="cc">// your unique reference</span>
+  <span class="ck">"description"</span>:    <span class="cs">"Transfer — [Purpose]"</span>,
+  <span class="ck">"externalRef"</span>:    <span class="cs">"[SWIFT UETR if applicable]"</span>,
+  <span class="ck">"feeAmount"</span>:      <span class="cs">"0.00"</span>,
+  <span class="ck">"metadata"</span>: {
+    <span class="ck">"senderName"</span>:   <span class="cs">"Your Institution Name"</span>,
+    <span class="ck">"senderBic"</span>:    <span class="cs">"YOURBICXXXX"</span>,
+    <span class="ck">"purpose"</span>:      <span class="cs">"T2T Institutional Transfer"</span>
+  }
+}
+  </div>
+  <div class="infobox ib-green">
+    <span class="ib-ico">✅</span>
+    <div><strong>toAccountId must be exactly: TERMINAL:EP022162:USD</strong> (or EUR/GBP/AED/INR). This routes directly into PrimeStack terminal EP022162 which settles to the ICICI bank account.</div>
+  </div>
+</div>
+
+<!-- SECTION 5: HOW FUNDS REACH ICICI -->
+<div class="sec-label"><span class="sec-dot sd-green"></span>Section 5 — How Funds Reach ICICI Bank Account</div>
+<div class="card card-green">
+  <div class="card-title">🏦 Settlement Path — Platform Terminal to Bank Account</div>
+  <div class="steps">
+    <div class="step">
+      <div class="stepn g">1</div>
+      <div>
+        <div class="step-title">Sender POSTs to /t2t/transfer</div>
+        <div class="step-desc">Signed HTTPS request hits the PrimeStack API at port 443. HMAC signature is verified. If valid, the transfer is accepted.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="stepn g">2</div>
+      <div>
+        <div class="step-title">Ledger posts double-entry journal</div>
+        <div class="step-desc">DEBIT: TERMINAL:[SENDER_TID]:[CURRENCY] &nbsp;|&nbsp; CREDIT: TERMINAL:EP022162:[CURRENCY]. This is the immutable record. Ref: JE-xxxxxxxxxxxxxxxx</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="stepn g">3</div>
+      <div>
+        <div class="step-title">Platform settlement engine triggers</div>
+        <div class="step-desc">The settlement engine detects the credit to EP022162 and queues an outbound payment to the linked bank account.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="stepn g">4</div>
+      <div>
+        <div class="step-title">Funds transferred to ICICI account</div>
+        <div class="step-desc">
+          INR transfers: via <strong>NEFT / RTGS</strong> using IFSC <strong>ICIC0000299</strong><br>
+          USD/EUR/GBP transfers: via <strong>SWIFT MT103</strong> using BIC <strong>ICICINBBXXX</strong><br>
+          Credited to account <strong>029905003783</strong> held by M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="stepn g">5</div>
+      <div>
+        <div class="step-title">Confirmation sent</div>
+        <div class="step-desc">API returns HTTP 201 with journalEntryRef. Sender receives the transaction ID as proof. Both parties have matching immutable records.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: ICICI BANK DETAILS -->
+<div class="sec-label"><span class="sec-dot sd-blue"></span>Section 6 — Final Receiving Bank Account</div>
+<div class="card card-blue">
+  <div class="card-title">🏦 ICICI Bank — Beneficiary Account Details</div>
+  <div class="card-sub">Funds settle here after platform processing. This is the ultimate destination of the T2T transfer.</div>
+  <div class="bankbox">
+    <div class="bb-title">ICICI Bank — Receiving Account</div>
+    <div class="bb-row"><div class="bb-label">Account Holder</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">Account Number</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">Bank Name</div><div class="bb-val">ICICI Bank</div></div>
+    <div class="bb-row"><div class="bb-label">Branch</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC (India / NEFT / RTGS)</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC (International)</div><div class="bb-val accent">ICICINBBXXX</div></div>
+    <div class="bb-row"><div class="bb-label">NRI / Inward Remittance</div><div class="bb-val">ICICINBBNRI</div></div>
+    <div class="bb-row"><div class="bb-label">Country</div><div class="bb-val">India</div></div>
+    <div class="bb-row"><div class="bb-label">Currency</div><div class="bb-val gold">INR (primary) &nbsp;|&nbsp; USD / EUR / GBP (via SWIFT)</div></div>
+  </div>
+  <div class="infobox ib-blue">
+    <span class="ib-ico">ℹ️</span>
+    <div>The sender does NOT send directly to this bank account. They connect to the PrimeStack API (Section 1). The platform automatically settles funds to this account after processing. The bank details here are for verification and reference only.</div>
+  </div>
+</div>
+
+<!-- SECTION 7: IP WHITELIST -->
+<div class="sec-label"><span class="sec-dot sd-red"></span>Section 7 — IP Whitelist</div>
+<div class="card card-red">
+  <div class="card-title">🛡️ Sender IP Must Be Whitelisted Before Connection</div>
+  <div class="card-sub">All requests from non-whitelisted IPs are rejected with HTTP 403. The sender must provide their outbound IP before attempting any transfer.</div>
+  <div class="twrap">
+    <table class="dt">
+      <thead><tr><th>IP Address</th><th>Owner</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><code>217.165.17.194</code></td><td>PrimeStack Platform Office</td><td><span class="badge b-green">ACTIVE</span></td></tr>
+        <tr><td><code>217.165.19.121</code></td><td>PrimeStack Sender Node</td><td><span class="badge b-green">ACTIVE</span></td></tr>
+        <tr><td><code>81.137.11.198</code></td><td>MCPRO Kooperation SRL</td><td><span class="badge b-green">ACTIVE</span></td></tr>
+        <tr><td><code>202.78.201.100</code></td><td>Partner Network</td><td><span class="badge b-green">ACTIVE</span></td></tr>
+        <tr><td><code>212.159.69.89</code></td><td>Partner Network</td><td><span class="badge b-green">ACTIVE</span></td></tr>
+        <tr><td><code style="color:#fbbf24">[SENDER IP]</code></td><td>Your outbound IP — submit to ops@primestack.io</td><td><span class="badge b-gold">PENDING</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="infobox ib-gold" style="margin-top:14px">
+    <span class="ib-ico">⚠️</span>
+    <div>Email your static outbound IP to <strong>ops@primestack.io</strong> with subject: <strong>IP Whitelist Request — [Your Company Name]</strong>. Whitelisting takes under 10 minutes during business hours.</div>
+  </div>
+</div>
+
+<!-- SECTION 8: QUICK REF -->
+<div class="sec-label"><span class="sec-dot sd-blue"></span>Quick Reference — All Parameters</div>
+<div class="card card-blue">
+  <div class="twrap">
+    <table class="dt">
+      <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>API Hostname</td><td><code>primestack-switch-kui0.onrender.com</code></td></tr>
+        <tr><td>Port</td><td><code>443</code></td></tr>
+        <tr><td>Protocol</td><td><code>HTTPS / TLS 1.2 / TLS 1.3</code></td></tr>
+        <tr><td>Transfer Endpoint</td><td><code>POST /t2t/transfer</code></td></tr>
+        <tr><td>IP Range 1</td><td><code>74.220.49.0/24 : 443</code></td></tr>
+        <tr><td>IP Range 2</td><td><code>74.220.57.0/24 : 443</code></td></tr>
+        <tr><td>Resolved IPs</td><td><code>216.24.57.16 / 216.24.57.18</code></td></tr>
+        <tr><td>Terminal ID</td><td><code>EP022162</code></td></tr>
+        <tr><td>Merchant ID</td><td><code>PSM-4AA182A2</code></td></tr>
+        <tr><td>Receiver Account (USD)</td><td><code>TERMINAL:EP022162:USD</code></td></tr>
+        <tr><td>HMAC Key ID</td><td><code>psk_ep022162_001</code></td></tr>
+        <tr><td>HMAC Secret</td><td><code>b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1</code></td></tr>
+        <tr><td>Bank Account</td><td><code>029905003783</code></td></tr>
+        <tr><td>IFSC</td><td><code>ICIC0000299</code></td></tr>
+        <tr><td>SWIFT/BIC</td><td><code>ICICINBBXXX</code></td></tr>
+        <tr><td>Contact</td><td><code>ops@primestack.io</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- /en -->
+
+<!-- ═══════════ ARABIC ═══════════ -->
+<div data-lang="ar" dir="rtl" style="font-family:'Segoe UI',Tahoma,sans-serif">
+<div class="hero">
+  <div class="hero-tag">وثيقة التحويل الرسمية</div>
+  <h1>دليل <span>التحويل من طرف إلى طرف</span></h1>
+  <p>يوضح هذا المستند بالتفصيل كيفية اتصال الجهاز المُرسِل بمنصة PrimeStack ودفع الأموال، وكيفية استلام الأموال في حساب بنك ICICI.</p>
+</div>
+<div class="card card-blue">
+  <div class="card-title">لماذا نستخدم البرنامج (API) وليس IP المصرف مباشرةً؟</div>
+  <div class="card-sub">لا تُتيح البنوك عنوان IP عاماً لاستقبال الأموال مباشرةً. جميع التحويلات البينية تمر عبر SWIFT أو RTGS أو NEFT. بروتوكول T2T يعمل على مستوى المنصة: تُسجَّل الأموال في دفتر الأستاذ أولاً، ثم تُحوَّل إلى الحساب المصرفي عبر محرك التسوية.</div>
+</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 معلومات الاتصال بـ API</div>
+  <table class="ftable">
+    <tr><td class="flabel">اسم المضيف</td><td class="fval big">primestack-switch-kui0.onrender.com</td></tr>
+    <tr><td class="flabel">المنفذ</td><td class="fval big">443</td></tr>
+    <tr><td class="flabel">البروتوكول</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
+    <tr><td class="flabel">نقطة التحويل</td><td class="fval gold">POST /t2t/transfer</td></tr>
+    <tr><td class="flabel">نطاق IP الأول</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
+    <tr><td class="flabel">نطاق IP الثاني</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">معرّف الجهاز</td><td class="fval gold">EP022162</td></tr>
+    <tr><td class="flabel">الحساب المستلم</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
+    <tr><td class="flabel">معرّف المفتاح</td><td class="fval">psk_ep022162_001</td></tr>
+  </table>
+</div>
+<div class="card card-green">
+  <div class="card-title">🏦 بيانات حساب بنك ICICI المستلم</div>
+  <div class="bankbox">
+    <div class="bb-title">بنك ICICI — الحساب المستلم</div>
+    <div class="bb-row"><div class="bb-label">صاحب الحساب</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">رقم الحساب</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">الفرع</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC (داخل الهند)</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC (دولي)</div><div class="bb-val accent">ICICINBBXXX</div></div>
+  </div>
+  <div class="infobox ib-blue"><span class="ib-ico">ℹ️</span><div>لا يُرسل المُرسِل مباشرةً إلى هذا الحساب. يتصل بـ API، وتُسوّي المنصة الأموال تلقائياً إلى هذا الحساب المصرفي.</div></div>
+</div>
+</div>
+
+<!-- ═══════════ FRENCH ═══════════ -->
+<div data-lang="fr">
+<div class="hero">
+  <div class="hero-tag">Document de transfert officiel</div>
+  <h1>Guide de transfert <span>Terminal à Terminal</span></h1>
+  <p>Ce document explique comment l'expéditeur connecte son terminal à PrimeStack Terminal EP022162 et comment les fonds arrivent sur le compte ICICI Bank.</p>
+</div>
+<div class="card card-gold">
+  <div class="card-title">Pourquoi un logiciel (API) et non une IP bancaire directe ?</div>
+  <div class="card-sub">Les banques n'exposent pas d'IP publique pour l'injection directe de fonds. Tous les virements interbancaires passent par SWIFT, RTGS ou NEFT. Le protocole T2T fonctionne au niveau de la plateforme : les fonds sont d'abord enregistrés dans le grand livre, puis transférés vers le compte bancaire via le moteur de règlement.</div>
+</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 Connexion API</div>
+  <table class="ftable">
+    <tr><td class="flabel">Hôte</td><td class="fval big">primestack-switch-kui0.onrender.com</td></tr>
+    <tr><td class="flabel">Port</td><td class="fval big">443</td></tr>
+    <tr><td class="flabel">Protocole</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
+    <tr><td class="flabel">Endpoint</td><td class="fval gold">POST /t2t/transfer</td></tr>
+    <tr><td class="flabel">Plage IP 1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
+    <tr><td class="flabel">Plage IP 2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">ID Terminal</td><td class="fval gold">EP022162</td></tr>
+    <tr><td class="flabel">Compte récepteur</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
+    <tr><td class="flabel">Clé HMAC</td><td class="fval">psk_ep022162_001</td></tr>
+  </table>
+</div>
+<div class="card card-green">
+  <div class="card-title">🏦 Compte bancaire ICICI récepteur</div>
+  <div class="bankbox">
+    <div class="bb-title">ICICI Bank — Compte récepteur final</div>
+    <div class="bb-row"><div class="bb-label">Titulaire</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">Numéro de compte</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">Agence</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC (Inde)</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC</div><div class="bb-val accent">ICICINBBXXX</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ GERMAN ═══════════ -->
+<div data-lang="de">
+<div class="hero">
+  <div class="hero-tag">Offizielles Transferdokument</div>
+  <h1>Terminal-zu-Terminal <span>Transferleitfaden</span></h1>
+  <p>Dieses Dokument erklärt, wie der Absender sein Terminal mit PrimeStack Terminal EP022162 verbindet und wie die Gelder auf dem ICICI Bank-Konto eingehen.</p>
+</div>
+<div class="card card-gold">
+  <div class="card-title">Warum Software (API) und keine direkte Bank-IP?</div>
+  <div class="card-sub">Banken stellen keine öffentliche IP für die direkte Geldeinspeisung bereit. Alle Interbanktransfers laufen über SWIFT, RTGS oder NEFT. Das T2T-Protokoll arbeitet auf Plattformebene: Gelder werden zuerst im Hauptbuch erfasst, dann über die Abrechnungsmaschine auf das Bankkonto überwiesen.</div>
+</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 API-Verbindungsdetails</div>
+  <table class="ftable">
+    <tr><td class="flabel">Hostname</td><td class="fval big">primestack-switch-kui0.onrender.com</td></tr>
+    <tr><td class="flabel">Port</td><td class="fval big">443</td></tr>
+    <tr><td class="flabel">Protokoll</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
+    <tr><td class="flabel">Endpunkt</td><td class="fval gold">POST /t2t/transfer</td></tr>
+    <tr><td class="flabel">IP-Bereich 1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
+    <tr><td class="flabel">IP-Bereich 2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">Terminal-ID</td><td class="fval gold">EP022162</td></tr>
+    <tr><td class="flabel">Empfänger-Konto</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
+    <tr><td class="flabel">HMAC-Schlüssel-ID</td><td class="fval">psk_ep022162_001</td></tr>
+  </table>
+</div>
+<div class="card card-green">
+  <div class="card-title">🏦 ICICI Bank — Empfängerkonto</div>
+  <div class="bankbox">
+    <div class="bb-title">ICICI Bank — Endempfänger-Bankkonto</div>
+    <div class="bb-row"><div class="bb-label">Kontoinhaber</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">Kontonummer</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">Filiale</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC (Indien)</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC</div><div class="bb-val accent">ICICINBBXXX</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ RUSSIAN ═══════════ -->
+<div data-lang="ru">
+<div class="hero">
+  <div class="hero-tag">Официальный документ перевода</div>
+  <h1>Руководство по переводу <span>от терминала к терминалу</span></h1>
+  <p>В этом документе объясняется, как отправитель подключает свой терминал к PrimeStack Terminal EP022162 и как средства поступают на счёт в банке ICICI.</p>
+</div>
+<div class="card card-gold">
+  <div class="card-title">Почему программное обеспечение (API), а не прямой IP банка?</div>
+  <div class="card-sub">Банки не предоставляют публичный IP-адрес для прямого внесения средств. Все межбанковские переводы проходят через SWIFT, RTGS или NEFT. Протокол T2T работает на уровне платформы: средства сначала фиксируются в бухгалтерской книге, затем переводятся на банковский счёт через расчётный механизм.</div>
+</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 Параметры подключения API</div>
+  <table class="ftable">
+    <tr><td class="flabel">Хост</td><td class="fval big">primestack-switch-kui0.onrender.com</td></tr>
+    <tr><td class="flabel">Порт</td><td class="fval big">443</td></tr>
+    <tr><td class="flabel">Протокол</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
+    <tr><td class="flabel">Эндпоинт</td><td class="fval gold">POST /t2t/transfer</td></tr>
+    <tr><td class="flabel">Диапазон IP 1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
+    <tr><td class="flabel">Диапазон IP 2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">ID терминала</td><td class="fval gold">EP022162</td></tr>
+    <tr><td class="flabel">Счёт получателя</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
+    <tr><td class="flabel">Ключ HMAC</td><td class="fval">psk_ep022162_001</td></tr>
+  </table>
+</div>
+<div class="card card-green">
+  <div class="card-title">🏦 Банковский счёт ICICI — получатель</div>
+  <div class="bankbox">
+    <div class="bb-title">ICICI Bank — Конечный банковский счёт получателя</div>
+    <div class="bb-row"><div class="bb-label">Владелец счёта</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">Номер счёта</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">Отделение</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC (Индия)</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC</div><div class="bb-val accent">ICICINBBXXX</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ CHINESE ═══════════ -->
+<div data-lang="zh">
+<div class="hero">
+  <div class="hero-tag">官方转账文件</div>
+  <h1>终端对终端<span>转账指南</span></h1>
+  <p>本文件详细说明发送方如何将其终端连接到PrimeStack终端EP022162，以及资金如何到达ICICI银行账户。</p>
+</div>
+<div class="card card-gold">
+  <div class="card-title">为什么使用软件（API）而非直接连接银行IP？</div>
+  <div class="card-sub">银行不提供用于直接注入资金的公共IP地址。所有银行间转账均通过SWIFT、RTGS或NEFT进行。T2T协议在平台层面运作：资金首先记录在分类账中，然后通过结算引擎转移到银行账户。</div>
+</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 API连接参数</div>
+  <table class="ftable">
+    <tr><td class="flabel">主机名</td><td class="fval big">primestack-switch-kui0.onrender.com</td></tr>
+    <tr><td class="flabel">端口</td><td class="fval big">443</td></tr>
+    <tr><td class="flabel">协议</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
+    <tr><td class="flabel">转账端点</td><td class="fval gold">POST /t2t/transfer</td></tr>
+    <tr><td class="flabel">IP范围1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
+    <tr><td class="flabel">IP范围2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">终端ID</td><td class="fval gold">EP022162</td></tr>
+    <tr><td class="flabel">接收账户</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
+    <tr><td class="flabel">HMAC密钥</td><td class="fval">psk_ep022162_001</td></tr>
+  </table>
+</div>
+<div class="card card-green">
+  <div class="card-title">🏦 ICICI银行账户</div>
+  <div class="bankbox">
+    <div class="bb-title">ICICI Bank — 最终收款银行账户</div>
+    <div class="bb-row"><div class="bb-label">账户持有人</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">账号</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">支行</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC（印度境内）</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC</div><div class="bb-val accent">ICICINBBXXX</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ HINDI ═══════════ -->
+<div data-lang="hi">
+<div class="hero">
+  <div class="hero-tag">आधिकारिक स्थानांतरण दस्तावेज़</div>
+  <h1>टर्मिनल-टू-टर्मिनल <span>ट्रांसफर गाइड</span></h1>
+  <p>यह दस्तावेज़ बताता है कि प्रेषक अपने टर्मिनल को PrimeStack Terminal EP022162 से कैसे जोड़ता है और धनराशि ICICI बैंक खाते में कैसे पहुँचती है।</p>
+</div>
+<div class="card card-gold">
+  <div class="card-title">सॉफ़्टवेयर (API) क्यों, बैंक IP सीधे क्यों नहीं?</div>
+  <div class="card-sub">बैंक धन के सीधे इंजेक्शन के लिए कोई सार्वजनिक IP नहीं देते। सभी इंटरबैंक ट्रांसफर SWIFT, RTGS या NEFT के माध्यम से होते हैं। T2T प्रोटोकॉल प्लेटफ़ॉर्म स्तर पर काम करता है: धन पहले लेजर में दर्ज होता है, फिर सेटलमेंट इंजन के माध्यम से बैंक खाते में जाता है।</div>
+</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 API कनेक्शन विवरण</div>
+  <table class="ftable">
+    <tr><td class="flabel">होस्टनेम</td><td class="fval big">primestack-switch-kui0.onrender.com</td></tr>
+    <tr><td class="flabel">पोर्ट</td><td class="fval big">443</td></tr>
+    <tr><td class="flabel">प्रोटोकॉल</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
+    <tr><td class="flabel">ट्रांसफर एंडपॉइंट</td><td class="fval gold">POST /t2t/transfer</td></tr>
+    <tr><td class="flabel">IP रेंज 1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
+    <tr><td class="flabel">IP रेंज 2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">टर्मिनल ID</td><td class="fval gold">EP022162</td></tr>
+    <tr><td class="flabel">रिसीवर अकाउंट</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
+    <tr><td class="flabel">HMAC की ID</td><td class="fval">psk_ep022162_001</td></tr>
+  </table>
+</div>
+<div class="card card-green">
+  <div class="card-title">🏦 ICICI बैंक — अंतिम प्राप्तकर्ता खाता</div>
+  <div class="bankbox">
+    <div class="bb-title">ICICI Bank — प्राप्तकर्ता बैंक खाता</div>
+    <div class="bb-row"><div class="bb-label">खाता धारक</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">खाता संख्या</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">शाखा</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC (भारत)</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC</div><div class="bb-val accent">ICICINBBXXX</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ KANNADA ═══════════ -->
+<div data-lang="kn">
+<div class="hero">
+  <div class="hero-tag">ಅಧಿಕೃತ ವರ್ಗಾವಣೆ ದಾಖಲೆ</div>
+  <h1>ಟರ್ಮಿನಲ್-ಟು-ಟರ್ಮಿನಲ್ <span>ವರ್ಗಾವಣೆ ಮಾರ್ಗದರ್ಶಿ</span></h1>
+  <p>ಈ ದಾಖಲೆ ಕಳುಹಿಸುವವರು PrimeStack Terminal EP022162 ಗೆ ಹೇಗೆ ಸಂಪರ್ಕಿಸಬೇಕು ಮತ್ತು ಹಣ ICICI ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಹೇಗೆ ತಲುಪುತ್ತದೆ ಎಂದು ವಿವರಿಸುತ್ತದೆ.</p>
+</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 API ಸಂಪರ್ಕ ವಿವರಗಳು</div>
+  <table class="ftable">
+    <tr><td class="flabel">ಹೋಸ್ಟ್‌ನೇಮ್</td><td class="fval big">primestack-switch-kui0.onrender.com</td></tr>
+    <tr><td class="flabel">ಪೋರ್ಟ್</td><td class="fval big">443</td></tr>
+    <tr><td class="flabel">ಟರ್ಮಿನಲ್ ID</td><td class="fval gold">EP022162</td></tr>
+    <tr><td class="flabel">ರಿಸೀವರ್ ಅಕೌಂಟ್</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
+  </table>
+</div>
+<div class="card card-green">
+  <div class="card-title">🏦 ICICI ಬ್ಯಾಂಕ್ — ಸ್ವೀಕರಿಸುವ ಖಾತೆ</div>
+  <div class="bankbox">
+    <div class="bb-title">ICICI Bank — ಅಂತಿಮ ಸ್ವೀಕರಿಸುವ ಖಾತೆ</div>
+    <div class="bb-row"><div class="bb-label">ಖಾತೆದಾರರ ಹೆಸರು</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">ಖಾತೆ ಸಂಖ್ಯೆ</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">ಶಾಖೆ</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC</div><div class="bb-val accent">ICICINBBXXX</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ TAMIL ═══════════ -->
+<div data-lang="ta">
+<div class="hero">
+  <div class="hero-tag">அதிகாரப்பூர்வ பரிமாற்ற ஆவணம்</div>
+  <h1>டெர்மினல்-டு-டெர்மினல் <span>பரிமாற்ற வழிகாட்டி</span></h1>
+  <p>இந்த ஆவணம் அனுப்புனர் PrimeStack Terminal EP022162 உடன் எவ்வாறு இணைக்கிறார், நிதிகள் ICICI வங்கிக் கணக்கில் எவ்வாறு சேரும் என்பதை விளக்குகிறது.</p>
+</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 API இணைப்பு விவரங்கள்</div>
+  <table class="ftable">
+    <tr><td class="flabel">ஹோஸ்ட்நேம்</td><td class="fval big">primestack-switch-kui0.onrender.com</td></tr>
+    <tr><td class="flabel">போர்ட்</td><td class="fval big">443</td></tr>
+    <tr><td class="flabel">டெர்மினல் ID</td><td class="fval gold">EP022162</td></tr>
+    <tr><td class="flabel">பெறுவோர் கணக்கு</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
+  </table>
+</div>
+<div class="card card-green">
+  <div class="card-title">🏦 ICICI வங்கி — பெறும் கணக்கு</div>
+  <div class="bankbox">
+    <div class="bb-title">ICICI Bank — இறுதி பெறும் கணக்கு</div>
+    <div class="bb-row"><div class="bb-label">கணக்கு வைத்திருப்பவர்</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">கணக்கு எண்</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">கிளை</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC</div><div class="bb-val accent">ICICINBBXXX</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ MALAYALAM ═══════════ -->
+<div data-lang="ml">
+<div class="hero">
+  <div class="hero-tag">ഔദ്യോഗിക ട്രാൻസ്ഫർ ഡോക്യുമെന്റ്</div>
+  <h1>ടെർമിനൽ-ടു-ടെർമിനൽ <span>ട്രാൻസ്ഫർ ഗൈഡ്</span></h1>
+  <p>ഈ ഡോക്യുമെന്റ് അയക്കുന്നയാൾ PrimeStack Terminal EP022162-ൽ എങ്ങനെ ബന്ധപ്പെടണം, ഫണ്ടുകൾ ICICI ബാങ്ക് അക്കൗണ്ടിൽ എങ്ങനെ എത്തുന്നു എന്ന് വിശദീകരിക്കുന്നു.</p>
+</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 API കണക്ഷൻ വിശദാംശങ്ങൾ</div>
+  <table class="ftable">
+    <tr><td class="flabel">ഹോസ്റ്റ്നേം</td><td class="fval big">primestack-switch-kui0.onrender.com</td></tr>
+    <tr><td class="flabel">പോർട്ട്</td><td class="fval big">443</td></tr>
+    <tr><td class="flabel">ടെർമിനൽ ID</td><td class="fval gold">EP022162</td></tr>
+    <tr><td class="flabel">റിസീവർ അക്കൗണ്ട്</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
+  </table>
+</div>
+<div class="card card-green">
+  <div class="card-title">🏦 ICICI ബാങ്ക് — സ്വീകരിക്കുന്ന അക്കൗണ്ട്</div>
+  <div class="bankbox">
+    <div class="bb-title">ICICI Bank — അന്തിമ ബെനഫിഷ്യറി അക്കൗണ്ട്</div>
+    <div class="bb-row"><div class="bb-label">അക്കൗണ്ട് ഉടമ</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">അക്കൗണ്ട് നമ്പർ</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">ബ്രാഞ്ച്</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC</div><div class="bb-val accent">ICICINBBXXX</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ TURKISH ═══════════ -->
+<div data-lang="tr">
+<div class="hero">
+  <div class="hero-tag">Resmi Transfer Belgesi</div>
+  <h1>Terminalden Terminale <span>Transfer Kılavuzu</span></h1>
+  <p>Bu belge, göndericinin terminalini PrimeStack Terminal EP022162'ye nasıl bağlayacağını ve fonların ICICI Bank hesabına nasıl ulaşacağını açıklamaktadır.</p>
+</div>
+<div class="card card-gold">
+  <div class="card-title">Neden Yazılım (API), Doğrudan Banka IP'si Değil?</div>
+  <div class="card-sub">Bankalar doğrudan fon enjeksiyonu için halka açık IP adresi sunmaz. Tüm bankalar arası transferler SWIFT, RTGS veya NEFT üzerinden gerçekleşir. T2T protokolü platform katmanında çalışır: fonlar önce muhasebe defterine kaydedilir, ardından tasfiye motoru aracılığıyla banka hesabına aktarılır.</div>
+</div>
+<div class="card card-blue">
+  <div class="card-title">🌐 API Bağlantı Parametreleri</div>
+  <table class="ftable">
+    <tr><td class="flabel">Hostname</td><td class="fval big">primestack-switch-kui0.onrender.com</td></tr>
+    <tr><td class="flabel">Port</td><td class="fval big">443</td></tr>
+    <tr><td class="flabel">Protokol</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
+    <tr><td class="flabel">Transfer Endpoint</td><td class="fval gold">POST /t2t/transfer</td></tr>
+    <tr><td class="flabel">IP Aralığı 1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
+    <tr><td class="flabel">IP Aralığı 2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">Terminal ID</td><td class="fval gold">EP022162</td></tr>
+    <tr><td class="flabel">Alıcı Hesap</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
+    <tr><td class="flabel">HMAC Anahtar ID</td><td class="fval">psk_ep022162_001</td></tr>
+  </table>
+</div>
+<div class="card card-green">
+  <div class="card-title">🏦 ICICI Bank — Alıcı Hesap</div>
+  <div class="bankbox">
+    <div class="bb-title">ICICI Bank — Nihai Alıcı Banka Hesabı</div>
+    <div class="bb-row"><div class="bb-label">Hesap Sahibi</div><div class="bb-val">M/S. UNITED SOLAR AND WIND POWER TECHNOLOGIES</div></div>
+    <div class="bb-row"><div class="bb-label">Hesap Numarası</div><div class="bb-val accent">029905003783</div></div>
+    <div class="bb-row"><div class="bb-label">Şube</div><div class="bb-val">Jayanagar 9th Block, Bangalore</div></div>
+    <div class="bb-row"><div class="bb-label">IFSC (Hindistan)</div><div class="bb-val accent">ICIC0000299</div></div>
+    <div class="bb-row"><div class="bb-label">SWIFT / BIC</div><div class="bb-val accent">ICICINBBXXX</div></div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER (always visible) -->
+<div class="footer">
+  <strong>PrimeStack Global Server Network</strong> — Terminal-to-Terminal Transfer Guide<br>
+  Terminal: EP022162 &nbsp;|&nbsp; API: primestack-switch-kui0.onrender.com:443<br>
+  ICICI Account: 029905003783 &nbsp;|&nbsp; IFSC: ICIC0000299 &nbsp;|&nbsp; SWIFT: ICICINBBXXX<br><br>
+  ops@primestack.io &nbsp;|&nbsp; Confidential — share only with authorized counterparties
+</div>
+
+</div><!-- /page -->
+
+<script>
+function setLang(l) {
+  document.querySelectorAll('[data-lang]').forEach(function(el){ el.classList.remove('active'); });
+  var target = document.querySelector('[data-lang="'+l+'"]');
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.lang-btn').forEach(function(b){ if(b.textContent.trim()===getLabel(l)) b.classList.add('active'); });
+}
+function getLabel(l){var m={en:'English',ar:'العربية',fr:'Français',de:'Deutsch',ru:'Русский',zh:'中文',hi:'हिन्दी',kn:'ಕನ್ನಡ',ta:'தமிழ்',ml:'മലയാളം',tr:'Türkçe'};return m[l]||l;}
+function cp(btn,text){
+  navigator.clipboard.writeText(text).then(function(){
+    var o=btn.textContent; btn.textContent='copied!';
+    btn.style.background='#14532d'; btn.style.color='#4ade80';
+    setTimeout(function(){btn.textContent=o;btn.style.background='';btn.style.color='';},1500);
+  });
+}
+// Auto-detect browser language
+(function(){
+  var lang = (navigator.language||'en').toLowerCase().split('-')[0];
+  var supported=['en','ar','fr','de','ru','zh','hi','kn','ta','ml','tr'];
+  if(supported.indexOf(lang)>-1) setLang(lang);
+})();
+</script>
+</body>
+</html>

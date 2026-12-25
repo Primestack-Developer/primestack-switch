@@ -124,14 +124,22 @@ table.data code{font-family:'JetBrains Mono',monospace;font-size:.8rem;backgroun
       <div class="card-title">🌐 Platform Connection Address</div>
       <table class="field-table">
         <tr>
-          <td class="field-label">Host / IP</td>
+          <td class="field-label">Hostname</td>
           <td class="field-value big">primestack-switch-kui0.onrender.com
             <button class="field-copy" onclick="copy(this,'primestack-switch-kui0.onrender.com')">copy</button>
           </td>
         </tr>
         <tr>
-          <td class="field-label">Protocol</td>
-          <td class="field-value green-val">HTTPS (TLS 1.2 / 1.3)</td>
+          <td class="field-label">Primary IP Range</td>
+          <td class="field-value big">74.220.49.0/24
+            <button class="field-copy" onclick="copy(this,'74.220.49.0/24')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Alternate IP Range</td>
+          <td class="field-value big">74.220.57.0/24
+            <button class="field-copy" onclick="copy(this,'74.220.57.0/24')">copy</button>
+          </td>
         </tr>
         <tr>
           <td class="field-label">Port</td>
@@ -140,14 +148,36 @@ table.data code{font-family:'JetBrains Mono',monospace;font-size:.8rem;backgroun
           </td>
         </tr>
         <tr>
-          <td class="field-label">T2T Transfer Endpoint</td>
-          <td class="field-value big">POST &nbsp;/t2t/transfer
-            <button class="field-copy" onclick="copy(this,'https://primestack-switch-kui0.onrender.com/t2t/transfer')">copy</button>
+          <td class="field-label">Protocol</td>
+          <td class="field-value green-val">HTTPS — TLS 1.2 / TLS 1.3</td>
+        </tr>
+        <tr>
+          <td class="field-label">Terminal ID</td>
+          <td class="field-value big">EP022162
+            <button class="field-copy" onclick="copy(this,'EP022162')">copy</button>
           </td>
         </tr>
         <tr>
-          <td class="field-label">Full URL</td>
-          <td class="field-value" style="color:#fbbf24">https://primestack-switch-kui0.onrender.com/t2t/transfer
+          <td class="field-label">MSN</td>
+          <td class="field-value">PSN-EP022162-001
+            <button class="field-copy" onclick="copy(this,'PSN-EP022162-001')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Serial Number</td>
+          <td class="field-value">100000000036000
+            <button class="field-copy" onclick="copy(this,'100000000036000')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Merchant ID (MID)</td>
+          <td class="field-value">PSM-4AA182A2
+            <button class="field-copy" onclick="copy(this,'PSM-4AA182A2')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">T2T Transfer Endpoint</td>
+          <td class="field-value gold-val">POST &nbsp;https://primestack-switch-kui0.onrender.com/t2t/transfer
             <button class="field-copy" onclick="copy(this,'https://primestack-switch-kui0.onrender.com/t2t/transfer')">copy</button>
           </td>
         </tr>
@@ -161,12 +191,14 @@ table.data code{font-family:'JetBrains Mono',monospace;font-size:.8rem;backgroun
         </tr>
       </table>
 
-      <div class="info info-blue">
-        <span class="info-ico">ℹ️</span>
+      <div class="info info-gold" style="margin-top:14px">
+        <span class="info-ico">⚠️</span>
         <div>
-          The platform runs behind Cloudflare. The sender must connect to the hostname above — not to a raw IP.
-          Cloudflare resolves DNS to the correct edge IP automatically on each connection.
-          <strong style="color:#60a5fa">Port 443 / HTTPS is the only accepted port.</strong>
+          <strong>74.220.49.0/24 and 74.220.57.0/24 are the platform's outbound CIDR ranges (egress).</strong>
+          The sender terminal must target the resolved hostname
+          <code style="font-family:monospace;color:#60a5fa">primestack-switch-kui0.onrender.com</code> on port 443.
+          DNS resolves to an IP within these ranges automatically.
+          Do not connect to the network address itself — connect to the hostname.
         </div>
       </div>
     </div>
@@ -630,17 +662,14 @@ response = requests.post(
           <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
           <tbody>
             <tr><td>Host</td><td><code>primestack-switch-kui0.onrender.com</code></td></tr>
+            <tr><td>Primary IP Range</td><td><code>74.220.49.0/24 : 443</code></td></tr>
+            <tr><td>Alternate IP Range</td><td><code>74.220.57.0/24 : 443</code></td></tr>
             <tr><td>Port</td><td><code>443</code></td></tr>
-            <tr><td>Protocol</td><td><code>HTTPS / TLS</code></td></tr>
-            <tr><td>Transfer Endpoint</td><td><code>POST /t2t/transfer</code></td></tr>
-            <tr><td>Auth Method</td><td><code>HMAC-SHA256</code></td></tr>
-            <tr><td>Key ID</td><td><code>psk_ep022162_001</code></td></tr>
-            <tr><td>HMAC Secret</td><td><code>b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1</code></td></tr>
-            <tr><td>Receiver Terminal ID</td><td><code>EP022162</code></td></tr>
-            <tr><td>Receiver Account (USD)</td><td><code>TERMINAL:EP022162:USD</code></td></tr>
-            <tr><td>Receiver Account (EUR)</td><td><code>TERMINAL:EP022162:EUR</code></td></tr>
-            <tr><td>Receiver Account (GBP)</td><td><code>TERMINAL:EP022162:GBP</code></td></tr>
-            <tr><td>Platform IP</td><td><code>217.165.17.194</code></td></tr>
+            <tr><td>Protocol</td><td><code>HTTPS / TLS 1.2+ </code></td></tr>
+            <tr><td>Terminal ID (TID)</td><td><code>EP022162</code></td></tr>
+            <tr><td>MSN</td><td><code>PSN-EP022162-001</code></td></tr>
+            <tr><td>Serial Number</td><td><code>100000000036000</code></td></tr>
+            <tr><td>Merchant ID (MID)</td><td><code>PSM-4AA182A2</code></td></tr>
             <tr><td>TLS Versions</td><td><code>TLS 1.2 / TLS 1.3</code></td></tr>
             <tr><td>TLS Provider</td><td><code>Cloudflare Edge Certificate</code></td></tr>
             <tr><td>HTTP Versions</td><td><code>HTTP/1.1, HTTP/2, HTTP/3 (QUIC)</code></td></tr>
