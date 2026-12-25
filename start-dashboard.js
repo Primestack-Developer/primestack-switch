@@ -552,6 +552,7 @@ function sidebar(active) {
     ${link('/platform/wise-virtual-bank','Wise Virtual Bank','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M2 3.5h12M2 3.5v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9M5 6.5h6M5 9h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
     ${link('/platform/server-funds','Server Funds','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="6" ry="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 4v4c0 1.1 2.7 2 6 2s6-.9 6-2V4M2 8v4c0 1.1 2.7 2 6 2s6-.9 6-2V8" stroke="currentColor" stroke-width="1.5"/></svg>')}
     ${link('/platform/m1-booking','M1 Booking','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 6h6M5 9h4M10 9l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="11" r="2.5" fill="#0f4c81"/><path d="M11 11l.8.8L13 10" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
+    ${link('/platform/api-connectivity','API Connectivity','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><circle cx="4" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="4" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 8h2M9 4.8L6.5 7.2M9 11.2L6.5 8.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>', active)}
     ${link('/platform/s2s-engine','S2S Engine','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M2 8h9M8 5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="8" r="1.5" fill="currentColor"/></svg>', active)}
     ${link('/platform/rails','Payment Rails','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M1 4h14M1 12h14M4 1v14M12 1v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>')}
     ${link('/platform/whitelist','IP Whitelist','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M8 1L2 4v4c0 3.5 2.6 6.7 6 7.5C11.4 14.7 14 11.5 14 8V4L8 1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>')}
@@ -9175,6 +9176,353 @@ function handleBankApi(req, res) {
 }
 
 // --- Server Funds Page -------------------------------------------------------
+function apiConnectivityPage() {
+  return page('API Connectivity', '/platform/api-connectivity', `
+<div class="page-header">
+  <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>API Connectivity</div>
+  <h1>API Connectivity</h1>
+  <p>Create API keys and endpoint URLs to connect external servers — banks, private networks, partner platforms — and call funds directly via API.</p>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-g="apicon" data-t="apicon-keys">🔑 API Keys</div>
+  <div class="tab" data-g="apicon" data-t="apicon-endpoints">🌐 Endpoints</div>
+  <div class="tab" data-g="apicon" data-t="apicon-connections">🔌 Active Connections</div>
+  <div class="tab" data-g="apicon" data-t="apicon-test">⚡ Test Connection</div>
+</div>
+
+<!-- TAB 1: API KEYS -->
+<div id="apicon-keys" class="tab-pane active" data-g="apicon">
+<div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
+  <div class="card">
+    <div class="card-title">🔑 Create New API Key</div>
+    <div class="card-sub">Generate a signed HMAC-SHA256 API key for a connecting server. Each key is scoped to a label and optional expiry.</div>
+    <div class="form-group"><label>Key Label / Server Name</label><input id="ac-key-label" placeholder="e.g. HDFC Bank Server, Partner API, Private Network Node"></div>
+    <div class="form-group"><label>Scope / Purpose</label>
+      <select id="ac-key-scope">
+        <option value="t2t">T2T Transfer — push/pull funds terminal to terminal</option>
+        <option value="balance">Balance Query — read-only account balance</option>
+        <option value="transfer">Transfer — initiate outbound payments</option>
+        <option value="full">Full Access — all endpoints</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Expiry (days) — blank = no expiry</label><input id="ac-key-exp" type="number" placeholder="e.g. 365"></div>
+    <div class="form-group"><label>Notes (internal)</label><input id="ac-key-notes" placeholder="e.g. Connected to HDFC RTGS gateway node"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="acGenerateKey()">🔑 Generate API Key</button>
+    <div id="ac-key-result" class="result"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Active API Keys</div>
+    <div class="card-sub">All generated keys. Revoke immediately if compromised.</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key ID</th><th>Label</th><th>Scope</th><th>Created</th><th>Action</th></tr></thead>
+        <tbody id="ac-keys-tbody"><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">Loading...</td></tr></tbody>
+      </table>
+    </div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="acLoadKeys()">Refresh</button>
+  </div>
+</div>
+</div>
+
+<!-- TAB 2: ENDPOINTS -->
+<div id="apicon-endpoints" class="tab-pane" data-g="apicon">
+<div class="card" style="margin-top:16px">
+  <div class="card-title">🌐 PrimeStack API Endpoint Reference</div>
+  <div class="card-sub">Share these endpoints with the connecting server. All endpoints require HMAC-SHA256 authentication.</div>
+
+  <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:16px">
+    <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:10px">Base URL</div>
+    <div style="font-family:monospace;font-size:1rem;font-weight:700;color:var(--accent)">https://primestack-switch-kui0.onrender.com</div>
+    <div style="font-size:.75rem;color:var(--muted);margin-top:4px">Port 443 &nbsp;|&nbsp; HTTPS / TLS 1.2+ &nbsp;|&nbsp; IP Range: 74.220.49.0/24, 74.220.57.0/24</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th><th>Auth</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/health</code></td><td>Platform health check — no auth needed</td><td><span class="badge badge-gray">OPEN</span></td></tr>
+        <tr><td><span class="badge badge-blue">POST</span></td><td><code>/t2t/transfer</code></td><td>Push funds terminal to terminal</td><td><span class="badge badge-yellow">HMAC</span></td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/t2t/transfers/:ref</code></td><td>Get transfer status by reference</td><td><span class="badge badge-yellow">HMAC</span></td></tr>
+        <tr><td><span class="badge badge-blue">POST</span></td><td><code>/transfers</code></td><td>Initiate internal transfer</td><td><span class="badge badge-yellow">HMAC</span></td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/wallets/:accountId/balance</code></td><td>Query account balance</td><td><span class="badge badge-yellow">HMAC</span></td></tr>
+        <tr><td><span class="badge badge-blue">POST</span></td><td><code>/wallets/entries</code></td><td>Credit / debit wallet entry</td><td><span class="badge badge-yellow">HMAC</span></td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/ledger/accounts</code></td><td>List all ledger accounts</td><td><span class="badge badge-yellow">HMAC</span></td></tr>
+        <tr><td><span class="badge badge-blue">POST</span></td><td><code>/admin/m1/manifest</code></td><td>Submit M1 transfer manifest</td><td><span class="badge badge-yellow">HMAC</span></td></tr>
+        <tr><td><span class="badge badge-green">GET</span></td><td><code>/terminals/:tid/health</code></td><td>Terminal health and balance</td><td><span class="badge badge-yellow">HMAC</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">✍️ How to Sign Every Request (HMAC-SHA256)</div>
+  <div class="grid-2" style="gap:16px">
+    <div>
+      <div class="card-sub">Three headers required on every request:</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Header</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>x-primestack-key-id</code></td><td>Your Key ID</td></tr>
+            <tr><td><code>x-primestack-timestamp</code></td><td>Unix time (seconds)</td></tr>
+            <tr><td><code>x-primestack-signature</code></td><td>HMAC-SHA256 hex</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="card-sub">Signing string format:</div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:12px;font-family:monospace;font-size:.78rem;line-height:1.9">
+        METHOD\\n<br>
+        /path/to/endpoint\\n<br>
+        unix_timestamp\\n<br>
+        sha256_of_body
+      </div>
+      <div style="margin-top:8px;font-size:.75rem;color:var(--muted)">Body SHA256 = hex SHA256 of raw JSON body. Empty string if no body.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TAB 3: ACTIVE CONNECTIONS -->
+<div id="apicon-connections" class="tab-pane" data-g="apicon">
+<div class="card" style="margin-top:16px">
+  <div class="card-header">
+    <div class="card-title">🔌 Registered External Connections</div>
+    <button class="btn btn-primary btn-sm" onclick="acShowAddConnection()">+ Add Connection</button>
+  </div>
+
+  <div id="ac-add-conn-form" style="display:none;border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:16px;background:var(--bg)">
+    <div style="font-weight:700;margin-bottom:14px">Register New External Server Connection</div>
+    <div class="form-row">
+      <div class="form-group"><label>Server Name</label><input id="ac-conn-name" placeholder="e.g. HDFC Bank API Gateway"></div>
+      <div class="form-group"><label>Server Type</label>
+        <select id="ac-conn-type">
+          <option value="bank">Bank Server</option>
+          <option value="private">Private Network</option>
+          <option value="partner">Partner Platform</option>
+          <option value="correspondent">Correspondent Bank</option>
+          <option value="exchange">Crypto Exchange</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Their Endpoint URL</label><input id="ac-conn-url" class="input-mono" placeholder="https://api.theirserver.com/receive"></div>
+      <div class="form-group"><label>Their API Key / Token</label><input id="ac-conn-their-key" class="input-mono" placeholder="Their key to authenticate our calls"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Our Key ID to use</label><input id="ac-conn-our-key" class="input-mono" placeholder="psk_ep022162_001"></div>
+      <div class="form-group"><label>IP Address / Range</label><input id="ac-conn-ip" class="input-mono" placeholder="e.g. 203.0.113.0/24"></div>
+    </div>
+    <div class="form-group"><label>Notes</label><input id="ac-conn-notes" placeholder="Purpose, contact person, agreement ref"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-success" onclick="acSaveConnection()">Save Connection</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('ac-add-conn-form').style.display='none'">Cancel</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Server Name</th><th>Type</th><th>Endpoint</th><th>IP</th><th>Key ID</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="ac-conn-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">No connections registered yet</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- TAB 4: TEST CONNECTION -->
+<div id="apicon-test" class="tab-pane" data-g="apicon">
+<div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
+  <div class="card">
+    <div class="card-title">⚡ Test API Connection</div>
+    <div class="card-sub">Fire a signed test request to any endpoint using a selected key. Verify connectivity before going live.</div>
+    <div class="form-group"><label>Key ID</label><input id="ac-test-key-id" class="input-mono" placeholder="psk_ep022162_001"></div>
+    <div class="form-group"><label>HMAC Secret</label><input id="ac-test-secret" class="input-mono" type="password" placeholder="paste secret here"></div>
+    <div class="form-group"><label>Method</label>
+      <select id="ac-test-method">
+        <option>GET</option>
+        <option selected>POST</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Endpoint Path</label><input id="ac-test-path" class="input-mono" placeholder="/health"></div>
+    <div class="form-group"><label>Request Body (JSON)</label><textarea id="ac-test-body" rows="6" class="input-mono" style="width:100%;resize:vertical" placeholder='{"fromAccountId":"TERMINAL:EP022162:USD","toAccountId":"TERMINAL:DEST:USD","amount":"100.00","currency":"USD","reference":"TEST-001"}'></textarea></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="acTestConnection()">⚡ Send Test Request</button>
+    <div id="ac-test-result" class="result"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Connection Checklist</div>
+    <div style="font-size:.82rem;line-height:2.4">
+      <div>1. Generate API key for the connecting server</div>
+      <div>2. Share Key ID + Secret with counterparty</div>
+      <div>3. Whitelist their outbound IP at Platform > IP Whitelist</div>
+      <div>4. Share endpoint URL and signing instructions</div>
+      <div>5. Run test connection — confirm HTTP 200</div>
+      <div>6. Register connection record in Active Connections tab</div>
+      <div>7. Go live — monitor in Monitoring section</div>
+    </div>
+    <div style="margin-top:16px;padding:12px 14px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:8px;font-size:.78rem;color:var(--accent)">
+      <strong>Platform Details to give sender:</strong><br>
+      Host: <code>primestack-switch-kui0.onrender.com</code><br>
+      Port: <code>443</code><br>
+      IP Range 1: <code>74.220.49.0/24</code><br>
+      IP Range 2: <code>74.220.57.0/24</code><br>
+      TLS: <code>1.2 / 1.3</code>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  // Tab switching
+  document.querySelectorAll('.tab[data-g="apicon"]').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab[data-g="apicon"]').forEach(function(x){x.classList.remove('active')});
+      document.querySelectorAll('.tab-pane[data-g="apicon"]').forEach(function(x){x.classList.remove('active')});
+      t.classList.add('active');
+      var pane = document.getElementById(t.dataset.t);
+      if(pane) pane.classList.add('active');
+    });
+  });
+
+  // Generate API Key
+  window.acGenerateKey = function(){
+    var label = document.getElementById('ac-key-label').value.trim();
+    var scope = document.getElementById('ac-key-scope').value;
+    var exp   = document.getElementById('ac-key-exp').value;
+    var notes = document.getElementById('ac-key-notes').value.trim();
+    if(!label){ toast('Enter a key label','err'); return; }
+    var body = { label: label, scope: scope, notes: notes };
+    if(exp) body.expiryDays = parseInt(exp);
+    api('POST', '/security/hmac/keys', body).then(function(r){
+      var el = document.getElementById('ac-key-result');
+      el.classList.add('show');
+      if(r.ok){
+        var d = r.data.data || r.data;
+        el.className = 'result show ok';
+        el.textContent = 'API KEY CREATED\n\nKey ID:  ' + (d.clientId||d.client_id||d.keyId||'') + '\nSecret:  ' + (d.secret||d.hmacSecret||'(see key list)') + '\nLabel:   ' + label + '\nScope:   ' + scope + '\n\nSave the secret now — it will not be shown again.';
+        toast('API key created', 'ok');
+        acLoadKeys();
+      } else {
+        el.className = 'result show err';
+        el.textContent = 'Error: ' + (r.data&&r.data.error&&r.data.error.message || 'Failed to create key');
+      }
+    });
+  };
+
+  // Load keys
+  window.acLoadKeys = function(){
+    api('GET', '/security/hmac/keys').then(function(r){
+      var rows = (r.data.data||r.data||[]).map(function(k){
+        return '<tr><td><code>'+(k.clientId||k.client_id||k.id||'')+'</code></td><td>'+(k.label||'')+'</td><td>'+(k.scope||'full')+'</td><td>'+(k.createdAt?new Date(k.createdAt).toLocaleDateString():'')+'</td><td><button class="btn btn-danger btn-sm" onclick="acRevokeKey(\''+k.id+'\')">Revoke</button></td></tr>';
+      }).join('');
+      document.getElementById('ac-keys-tbody').innerHTML = rows || '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">No keys yet — generate one above</td></tr>';
+    });
+  };
+
+  window.acRevokeKey = function(id){
+    if(!confirm('Revoke this API key? Any server using it will immediately lose access.')) return;
+    api('DELETE', '/security/hmac/keys/'+id).then(function(r){
+      toast(r.ok ? 'Key revoked' : 'Failed to revoke', r.ok ? 'ok' : 'err');
+      if(r.ok) acLoadKeys();
+    });
+  };
+
+  // Add connection form
+  window.acShowAddConnection = function(){
+    var f = document.getElementById('ac-add-conn-form');
+    f.style.display = f.style.display === 'none' ? 'block' : 'none';
+  };
+
+  // Save connection (stored locally in browser for now)
+  var AC_CONNECTIONS = JSON.parse(localStorage.getItem('ac_connections')||'[]');
+  window.acSaveConnection = function(){
+    var name = document.getElementById('ac-conn-name').value.trim();
+    var type = document.getElementById('ac-conn-type').value;
+    var url  = document.getElementById('ac-conn-url').value.trim();
+    var ip   = document.getElementById('ac-conn-ip').value.trim();
+    var key  = document.getElementById('ac-conn-our-key').value.trim();
+    var notes = document.getElementById('ac-conn-notes').value.trim();
+    if(!name||!url){ toast('Name and URL are required','err'); return; }
+    AC_CONNECTIONS.push({ id: Date.now(), name: name, type: type, url: url, ip: ip, keyId: key, notes: notes, status: 'active', createdAt: new Date().toISOString() });
+    localStorage.setItem('ac_connections', JSON.stringify(AC_CONNECTIONS));
+    acRenderConnections();
+    document.getElementById('ac-add-conn-form').style.display = 'none';
+    toast('Connection saved', 'ok');
+  };
+
+  window.acRenderConnections = function(){
+    var rows = AC_CONNECTIONS.map(function(c){
+      var typeBadge = c.type==='bank'?'badge-blue':c.type==='private'?'badge-yellow':'badge-gray';
+      return '<tr><td><strong>'+c.name+'</strong>'+(c.notes?'<br><span style="font-size:.72rem;color:var(--muted)">'+c.notes+'</span>':'')+'</td><td><span class="badge '+typeBadge+'">'+c.type.toUpperCase()+'</span></td><td style="font-size:.78rem"><code>'+c.url+'</code></td><td><code>'+(c.ip||'—')+'</code></td><td><code>'+(c.keyId||'—')+'</code></td><td><span class="badge badge-green">ACTIVE</span></td><td><button class="btn btn-danger btn-sm" onclick="acDeleteConnection('+c.id+')">Remove</button></td></tr>';
+    }).join('');
+    document.getElementById('ac-conn-tbody').innerHTML = rows || '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">No connections registered yet</td></tr>';
+  };
+
+  window.acDeleteConnection = function(id){
+    AC_CONNECTIONS = AC_CONNECTIONS.filter(function(c){ return c.id !== id; });
+    localStorage.setItem('ac_connections', JSON.stringify(AC_CONNECTIONS));
+    acRenderConnections();
+    toast('Connection removed','ok');
+  };
+
+  // Test connection
+  window.acTestConnection = function(){
+    var keyId  = document.getElementById('ac-test-key-id').value.trim();
+    var secret = document.getElementById('ac-test-secret').value.trim();
+    var method = document.getElementById('ac-test-method').value;
+    var path   = document.getElementById('ac-test-path').value.trim() || '/health';
+    var bodyStr= document.getElementById('ac-test-body').value.trim();
+    var el     = document.getElementById('ac-test-result');
+    if(!keyId||!secret){ toast('Enter Key ID and Secret','err'); return; }
+    el.className = 'result show'; el.textContent = 'Sending signed request...';
+
+    var timestamp = Math.floor(Date.now()/1000).toString();
+    var encoder = new TextEncoder();
+
+    // Compute body SHA256
+    crypto.subtle.digest('SHA-256', encoder.encode(bodyStr)).then(function(buf){
+      var bodyHash = Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+      var sigStr = method+'\n'+path+'\n'+timestamp+'\n'+bodyHash;
+
+      // Import key and sign
+      return crypto.subtle.importKey('raw', encoder.encode(secret), {name:'HMAC',hash:'SHA-256'}, false, ['sign'])
+        .then(function(k){ return crypto.subtle.sign('HMAC', k, encoder.encode(sigStr)); })
+        .then(function(sig){
+          var signature = Array.from(new Uint8Array(sig)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+          var headers = {
+            'Content-Type': 'application/json',
+            'x-primestack-key-id': keyId,
+            'x-primestack-timestamp': timestamp,
+            'x-primestack-signature': signature
+          };
+          var base = window.__API_URL__ || 'http://localhost:9009';
+          var opts = { method: method, headers: headers };
+          if(method!=='GET' && bodyStr) opts.body = bodyStr;
+          return fetch(base + path, opts);
+        })
+        .then(function(resp){
+          return resp.text().then(function(txt){
+            el.className = 'result show ' + (resp.ok ? 'ok' : 'err');
+            el.textContent = 'HTTP ' + resp.status + ' ' + resp.statusText + '\n\n' + txt;
+          });
+        });
+    }).catch(function(e){
+      el.className = 'result show err';
+      el.textContent = 'Error: ' + e.message;
+    });
+  };
+
+  // Init
+  acLoadKeys();
+  acRenderConnections();
+})();
+</script>
+`);
+}
+
+// --- Server Funds Page -------------------------------------------------------
 function m1BookingPage() {
   return page('M1 Booking', '/platform/m1-booking', `
 <div class="page-header">
@@ -12897,6 +13245,7 @@ switch (path) {
     case '/platform/receive-funds': html = receiveFundsPage();  break;
     case '/platform/server-funds':  html = serverFundsPage();   break;
     case '/platform/m1-booking':    html = m1BookingPage();     break;
+    case '/platform/api-connectivity': html = apiConnectivityPage(); break;
     case '/platform/disburse':      html = disbursePage();      break;
     case '/platform/vault-bank':    html = vaultBankPage();     break;
     case '/platform/vault-server':  html = vaultServerPage();   break;
