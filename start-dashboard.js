@@ -9185,10 +9185,10 @@ function apiConnectivityPage() {
 </div>
 
 <div class="tabs">
-  <div class="tab active" data-g="apicon" data-t="apicon-keys">🔑 API Keys</div>
-  <div class="tab" data-g="apicon" data-t="apicon-endpoints">🌐 Endpoints</div>
-  <div class="tab" data-g="apicon" data-t="apicon-connections">🔌 Active Connections</div>
-  <div class="tab" data-g="apicon" data-t="apicon-test">⚡ Test Connection</div>
+  <div class="tab active" data-g="apicon" data-t="apicon-keys" onclick="aciTab('apicon-keys',this)">🔑 API Keys</div>
+  <div class="tab" data-g="apicon" data-t="apicon-endpoints" onclick="aciTab('apicon-endpoints',this)">🌐 Endpoints</div>
+  <div class="tab" data-g="apicon" data-t="apicon-connections" onclick="aciTab('apicon-connections',this)">🔌 Active Connections</div>
+  <div class="tab" data-g="apicon" data-t="apicon-test" onclick="aciTab('apicon-test',this)">⚡ Test Connection</div>
 </div>
 
 <!-- TAB 1: API KEYS -->
@@ -9375,16 +9375,14 @@ function apiConnectivityPage() {
 
 <script>
 (function(){
-  // Tab switching
-  document.querySelectorAll('.tab[data-g="apicon"]').forEach(function(t){
-    t.addEventListener('click',function(){
-      document.querySelectorAll('.tab[data-g="apicon"]').forEach(function(x){x.classList.remove('active')});
-      document.querySelectorAll('.tab-pane[data-g="apicon"]').forEach(function(x){x.classList.remove('active')});
-      t.classList.add('active');
-      var pane = document.getElementById(t.dataset.t);
-      if(pane) pane.classList.add('active');
-    });
-  });
+  // Tab switcher
+  window.aciTab = function(id, el) {
+    document.querySelectorAll('[data-g="apicon"].tab').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('[data-g="apicon"].tab-pane').forEach(function(p){ p.classList.remove('active'); });
+    if(el) el.classList.add('active');
+    var pane = document.getElementById(id);
+    if(pane) pane.classList.add('active');
+  };
 
   // Generate API Key
   window.acGenerateKey = function(){
