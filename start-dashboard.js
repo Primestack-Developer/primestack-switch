@@ -9225,7 +9225,7 @@ function apiConnectivityPage() {
   <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:16px">
     <div style="font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Base URL</div>
     <div style="font-family:monospace;font-size:.95rem;font-weight:700;color:var(--accent)">https://primestack-switch-kui0.onrender.com</div>
-    <div style="font-size:.74rem;color:var(--muted);margin-top:4px">Port 443 &nbsp;|&nbsp; HTTPS TLS 1.2/1.3 &nbsp;|&nbsp; IP: 74.220.49.0/24 &nbsp;|&nbsp; 74.220.57.0/24</div>
+    <div style="font-size:.74rem;color:var(--muted);margin-top:4px">Port 443 &nbsp;|&nbsp; HTTPS TLS 1.2/1.3 &nbsp;|&nbsp; Inbound IPs: 216.24.57.16 / 216.24.57.18 &nbsp;|&nbsp; Our egress: 74.220.49.0/24, 74.220.57.0/24</div>
   </div>
   <div class="table-wrap"><table>
     <thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th><th>Auth</th></tr></thead>
@@ -9315,8 +9315,9 @@ function apiConnectivityPage() {
     <div style="font-size:.82rem;line-height:2.4">
       <div><strong>Host:</strong> <code>primestack-switch-kui0.onrender.com</code></div>
       <div><strong>Port:</strong> <code>443</code></div>
-      <div><strong>IP Range 1:</strong> <code>74.220.49.0/24</code></div>
-      <div><strong>IP Range 2:</strong> <code>74.220.57.0/24</code></div>
+      <div><strong>Inbound IPs:</strong> <code>216.24.57.16 / 216.24.57.18</code></div>
+      <div><strong>Our Egress 1:</strong> <code>74.220.49.0/24</code> (whitelist to accept our callbacks)</div>
+      <div><strong>Our Egress 2:</strong> <code>74.220.57.0/24</code></div>
       <div><strong>TLS:</strong> <code>1.2 / 1.3</code></div>
       <div><strong>Terminal ID:</strong> <code>EP022162</code></div>
       <div><strong>Key ID:</strong> <code>psk_ep022162_001</code></div>

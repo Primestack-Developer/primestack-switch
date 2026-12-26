@@ -273,15 +273,15 @@ table.dt code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background
     <tr><td class="flabel">Transfer Endpoint</td><td class="fval gold">POST &nbsp; https://primestack-switch-kui0.onrender.com/t2t/transfer <button class="copybtn" onclick="cp(this,'https://primestack-switch-kui0.onrender.com/t2t/transfer')">copy</button></td></tr>
     <tr><td class="flabel">Status Check</td><td class="fval">GET &nbsp; /t2t/transfers/{reference}</td></tr>
     <tr><td class="flabel">Health Check</td><td class="fval">GET &nbsp; /health &nbsp; (no auth required)</td></tr>
-    <tr><td class="flabel">Platform IP Range 1</td><td class="fval big">74.220.49.0/24 : 443 <button class="copybtn" onclick="cp(this,'74.220.49.0/24')">copy</button></td></tr>
-    <tr><td class="flabel">Platform IP Range 2</td><td class="fval big">74.220.57.0/24 : 443 <button class="copybtn" onclick="cp(this,'74.220.57.0/24')">copy</button></td></tr>
-    <tr><td class="flabel">Resolved IPs</td><td class="fval">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18 &nbsp; (Cloudflare Anycast — use hostname)</td></tr>
+    <tr><td class="flabel">Inbound Connect IPs</td><td class="fval big">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18 <button class="copybtn" onclick="cp(this,'216.24.57.16 216.24.57.18')">copy</button></td></tr>
+    <tr><td class="flabel">Our Outbound Range 1</td><td class="fval">74.220.49.0/24 &nbsp;<span style="color:#64748b">(egress — whitelist in YOUR firewall to accept our callbacks)</span></td></tr>
+    <tr><td class="flabel">Our Outbound Range 2</td><td class="fval">74.220.57.0/24 &nbsp;<span style="color:#64748b">(egress — same purpose)</span></td></tr>
     <tr><td class="flabel">TLS Provider</td><td class="fval">Cloudflare Edge Certificate (DigiCert CA)</td></tr>
     <tr><td class="flabel">SNI Required</td><td class="fval">primestack-switch-kui0.onrender.com</td></tr>
   </table>
   <div class="infobox ib-gold" style="margin-top:14px">
     <span class="ib-ico">⚠️</span>
-    <div><strong>Always connect using the hostname, not a raw IP.</strong> The IP ranges shown are the platform's outbound egress CIDR. The sender must whitelist these ranges in their firewall to accept callbacks. For outbound connections to us, DNS resolves the hostname to the correct IP automatically.</div>
+    <div><strong>How funds are actually received:</strong> the sender makes ONE HTTPS POST to the hostname above on port 443 (DNS resolves it to the inbound IPs automatically — never hardcode an IP). The 74.220.x ranges are our outbound egress: the sender whitelists them only so our settlement callbacks reach their server. Real money lands in the ICICI account (Section 6) after the platform ledger posts the transfer — no bank exposes a connectable IP for receiving funds.</div>
   </div>
 </div>
 
@@ -451,9 +451,9 @@ table.dt code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background
         <tr><td>Port</td><td><code>443</code></td></tr>
         <tr><td>Protocol</td><td><code>HTTPS / TLS 1.2 / TLS 1.3</code></td></tr>
         <tr><td>Transfer Endpoint</td><td><code>POST /t2t/transfer</code></td></tr>
-        <tr><td>IP Range 1</td><td><code>74.220.49.0/24 : 443</code></td></tr>
-        <tr><td>IP Range 2</td><td><code>74.220.57.0/24 : 443</code></td></tr>
-        <tr><td>Resolved IPs</td><td><code>216.24.57.16 / 216.24.57.18</code></td></tr>
+        <tr><td>Inbound Connect IPs</td><td><code>216.24.57.16 / 216.24.57.18</code></td></tr>
+        <tr><td>Outbound Range 1 (callbacks)</td><td><code>74.220.49.0/24</code></td></tr>
+        <tr><td>Outbound Range 2 (callbacks)</td><td><code>74.220.57.0/24</code></td></tr>
         <tr><td>Terminal ID</td><td><code>EP022162</code></td></tr>
         <tr><td>Merchant ID</td><td><code>PSM-4AA182A2</code></td></tr>
         <tr><td>Receiver Account (USD)</td><td><code>TERMINAL:EP022162:USD</code></td></tr>
@@ -488,8 +488,9 @@ table.dt code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background
     <tr><td class="flabel">المنفذ</td><td class="fval big">443</td></tr>
     <tr><td class="flabel">البروتوكول</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
     <tr><td class="flabel">نقطة التحويل</td><td class="fval gold">POST /t2t/transfer</td></tr>
-    <tr><td class="flabel">نطاق IP الأول</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
-    <tr><td class="flabel">نطاق IP الثاني</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">نطاق الصادر 1 (للـ callbacks)</td><td class="fval">74.220.49.0/24 &nbsp;(egress — whitelist to accept our callbacks)</td></tr>
+    <tr><td class="flabel">نطاق الصادر 2 (للـ callbacks)</td><td class="fval">74.220.57.0/24 &nbsp;(egress)</td></tr>
+<tr><td class="flabel">عناوين الاتصال الوارد</td><td class="fval big">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18</td></tr>
     <tr><td class="flabel">معرّف الجهاز</td><td class="fval gold">EP022162</td></tr>
     <tr><td class="flabel">الحساب المستلم</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
     <tr><td class="flabel">معرّف المفتاح</td><td class="fval">psk_ep022162_001</td></tr>
@@ -527,8 +528,9 @@ table.dt code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background
     <tr><td class="flabel">Port</td><td class="fval big">443</td></tr>
     <tr><td class="flabel">Protocole</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
     <tr><td class="flabel">Endpoint</td><td class="fval gold">POST /t2t/transfer</td></tr>
-    <tr><td class="flabel">Plage IP 1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
-    <tr><td class="flabel">Plage IP 2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">Plage sortante 1 (callbacks)</td><td class="fval">74.220.49.0/24 &nbsp;(egress — whitelist to accept our callbacks)</td></tr>
+    <tr><td class="flabel">Plage sortante 2 (callbacks)</td><td class="fval">74.220.57.0/24 &nbsp;(egress)</td></tr>
+<tr><td class="flabel">IPs d'entrée (connexion)</td><td class="fval big">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18</td></tr>
     <tr><td class="flabel">ID Terminal</td><td class="fval gold">EP022162</td></tr>
     <tr><td class="flabel">Compte récepteur</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
     <tr><td class="flabel">Clé HMAC</td><td class="fval">psk_ep022162_001</td></tr>
@@ -565,8 +567,9 @@ table.dt code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background
     <tr><td class="flabel">Port</td><td class="fval big">443</td></tr>
     <tr><td class="flabel">Protokoll</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
     <tr><td class="flabel">Endpunkt</td><td class="fval gold">POST /t2t/transfer</td></tr>
-    <tr><td class="flabel">IP-Bereich 1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
-    <tr><td class="flabel">IP-Bereich 2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">Ausgangsbereich 1 (Callbacks)</td><td class="fval">74.220.49.0/24 &nbsp;(egress — whitelist to accept our callbacks)</td></tr>
+    <tr><td class="flabel">Ausgangsbereich 2 (Callbacks)</td><td class="fval">74.220.57.0/24 &nbsp;(egress)</td></tr>
+<tr><td class="flabel">Eingehende Verbindungs-IPs</td><td class="fval big">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18</td></tr>
     <tr><td class="flabel">Terminal-ID</td><td class="fval gold">EP022162</td></tr>
     <tr><td class="flabel">Empfänger-Konto</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
     <tr><td class="flabel">HMAC-Schlüssel-ID</td><td class="fval">psk_ep022162_001</td></tr>
@@ -603,8 +606,9 @@ table.dt code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background
     <tr><td class="flabel">Порт</td><td class="fval big">443</td></tr>
     <tr><td class="flabel">Протокол</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
     <tr><td class="flabel">Эндпоинт</td><td class="fval gold">POST /t2t/transfer</td></tr>
-    <tr><td class="flabel">Диапазон IP 1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
-    <tr><td class="flabel">Диапазон IP 2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">Исходящий диапазон 1 (callbacks)</td><td class="fval">74.220.49.0/24 &nbsp;(egress — whitelist to accept our callbacks)</td></tr>
+    <tr><td class="flabel">Исходящий диапазон 2 (callbacks)</td><td class="fval">74.220.57.0/24 &nbsp;(egress)</td></tr>
+<tr><td class="flabel">IP для входящего подключения</td><td class="fval big">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18</td></tr>
     <tr><td class="flabel">ID терминала</td><td class="fval gold">EP022162</td></tr>
     <tr><td class="flabel">Счёт получателя</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
     <tr><td class="flabel">Ключ HMAC</td><td class="fval">psk_ep022162_001</td></tr>
@@ -641,8 +645,9 @@ table.dt code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background
     <tr><td class="flabel">端口</td><td class="fval big">443</td></tr>
     <tr><td class="flabel">协议</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
     <tr><td class="flabel">转账端点</td><td class="fval gold">POST /t2t/transfer</td></tr>
-    <tr><td class="flabel">IP范围1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
-    <tr><td class="flabel">IP范围2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">出站范围1（回调）</td><td class="fval">74.220.49.0/24 &nbsp;(egress — whitelist to accept our callbacks)</td></tr>
+    <tr><td class="flabel">出站范围2（回调）</td><td class="fval">74.220.57.0/24 &nbsp;(egress)</td></tr>
+<tr><td class="flabel">入站连接IP</td><td class="fval big">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18</td></tr>
     <tr><td class="flabel">终端ID</td><td class="fval gold">EP022162</td></tr>
     <tr><td class="flabel">接收账户</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
     <tr><td class="flabel">HMAC密钥</td><td class="fval">psk_ep022162_001</td></tr>
@@ -679,8 +684,9 @@ table.dt code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background
     <tr><td class="flabel">पोर्ट</td><td class="fval big">443</td></tr>
     <tr><td class="flabel">प्रोटोकॉल</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
     <tr><td class="flabel">ट्रांसफर एंडपॉइंट</td><td class="fval gold">POST /t2t/transfer</td></tr>
-    <tr><td class="flabel">IP रेंज 1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
-    <tr><td class="flabel">IP रेंज 2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">आउटबाउंड रेंज 1 (callbacks)</td><td class="fval">74.220.49.0/24 &nbsp;(egress — whitelist to accept our callbacks)</td></tr>
+    <tr><td class="flabel">आउटबाउंड रेंज 2 (callbacks)</td><td class="fval">74.220.57.0/24 &nbsp;(egress)</td></tr>
+<tr><td class="flabel">इनबाउंड कनेक्ट IP</td><td class="fval big">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18</td></tr>
     <tr><td class="flabel">टर्मिनल ID</td><td class="fval gold">EP022162</td></tr>
     <tr><td class="flabel">रिसीवर अकाउंट</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
     <tr><td class="flabel">HMAC की ID</td><td class="fval">psk_ep022162_001</td></tr>
@@ -804,8 +810,9 @@ table.dt code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background
     <tr><td class="flabel">Port</td><td class="fval big">443</td></tr>
     <tr><td class="flabel">Protokol</td><td class="fval green">HTTPS — TLS 1.2 / 1.3</td></tr>
     <tr><td class="flabel">Transfer Endpoint</td><td class="fval gold">POST /t2t/transfer</td></tr>
-    <tr><td class="flabel">IP Aralığı 1</td><td class="fval big">74.220.49.0/24 : 443</td></tr>
-    <tr><td class="flabel">IP Aralığı 2</td><td class="fval big">74.220.57.0/24 : 443</td></tr>
+    <tr><td class="flabel">Giden Aralık 1 (callbacks)</td><td class="fval">74.220.49.0/24 &nbsp;(egress — whitelist to accept our callbacks)</td></tr>
+    <tr><td class="flabel">Giden Aralık 2 (callbacks)</td><td class="fval">74.220.57.0/24 &nbsp;(egress)</td></tr>
+<tr><td class="flabel">Gelen bağlantı IP'leri</td><td class="fval big">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18</td></tr>
     <tr><td class="flabel">Terminal ID</td><td class="fval gold">EP022162</td></tr>
     <tr><td class="flabel">Alıcı Hesap</td><td class="fval gold">TERMINAL:EP022162:USD</td></tr>
     <tr><td class="flabel">HMAC Anahtar ID</td><td class="fval">psk_ep022162_001</td></tr>

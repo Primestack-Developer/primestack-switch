@@ -130,14 +130,20 @@ table.data code{font-family:'JetBrains Mono',monospace;font-size:.8rem;backgroun
           </td>
         </tr>
         <tr>
-          <td class="field-label">Primary IP Range</td>
-          <td class="field-value big">74.220.49.0/24
+          <td class="field-label">Inbound Connect IPs</td>
+          <td class="field-value big">216.24.57.16 &nbsp;|&nbsp; 216.24.57.18
+            <button class="field-copy" onclick="copy(this,'216.24.57.16 216.24.57.18')">copy</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="field-label">Our Outbound Range 1</td>
+          <td class="field-value">74.220.49.0/24 (egress — whitelist in YOUR firewall to accept our callbacks)
             <button class="field-copy" onclick="copy(this,'74.220.49.0/24')">copy</button>
           </td>
         </tr>
         <tr>
-          <td class="field-label">Alternate IP Range</td>
-          <td class="field-value big">74.220.57.0/24
+          <td class="field-label">Our Outbound Range 2</td>
+          <td class="field-value">74.220.57.0/24 (egress)
             <button class="field-copy" onclick="copy(this,'74.220.57.0/24')">copy</button>
           </td>
         </tr>
@@ -662,8 +668,9 @@ response = requests.post(
           <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
           <tbody>
             <tr><td>Host</td><td><code>primestack-switch-kui0.onrender.com</code></td></tr>
-            <tr><td>Primary IP Range</td><td><code>74.220.49.0/24 : 443</code></td></tr>
-            <tr><td>Alternate IP Range</td><td><code>74.220.57.0/24 : 443</code></td></tr>
+            <tr><td>Inbound Connect IPs</td><td><code>216.24.57.16 / 216.24.57.18</code></td></tr>
+            <tr><td>Outbound Range 1 (callbacks)</td><td><code>74.220.49.0/24</code></td></tr>
+            <tr><td>Outbound Range 2 (callbacks)</td><td><code>74.220.57.0/24</code></td></tr>
             <tr><td>Port</td><td><code>443</code></td></tr>
             <tr><td>Protocol</td><td><code>HTTPS / TLS 1.2+ </code></td></tr>
             <tr><td>Terminal ID (TID)</td><td><code>EP022162</code></td></tr>

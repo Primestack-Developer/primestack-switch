@@ -10,7 +10,6 @@ const DASHBOARD_ORIGIN = new URL(
   process.env.DASHBOARD_ORIGIN || `http://localhost:${DASHBOARD_PORT}`
 );
 const PUBLIC_SITE_HTML = readFileSync(new URL('./public-site.html', import.meta.url));
-const BOOKING_HTML = readFileSync(new URL('./booking.html', import.meta.url));
 const PUBLIC_BRAND_IMAGE = readFileSync(new URL('./Designer (1).jpg', import.meta.url));
 const CINEMATIC_THEME_CSS = readFileSync(new URL('./cinematic-theme.css', import.meta.url));
 const CINEMATIC_THEME_JS = readFileSync(new URL('./cinematic-theme.js', import.meta.url));
@@ -21,7 +20,7 @@ const publicPages = new Set([
   '/banking', '/settlement', '/network', '/technology', '/iso20022', '/iso8583',
   '/security', '/compliance', '/solutions', '/merchants', '/enterprises', '/partners',
   '/company', '/about', '/careers', '/contact', '/fintech-cloud', '/industries',
-  '/resources', '/support', '/pricing', '/booking',
+  '/resources', '/support', '/pricing',
   '/terms', '/privacy', '/cookies', '/acceptable-use'
 ]);
 const hopByHopHeaders = [
@@ -71,15 +70,14 @@ function proxyToDashboard(req, res, requestUrl) {
 // validated against real traffic before it is switched on.
 const CSP_REPORT_ONLY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://www.paypal.com https://www.paypalobjects.com",
+  "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "img-src 'self' data: https://www.paypalobjects.com https://*.paypal.com",
-  "connect-src 'self' https://www.paypal.com https://api.paypal.com",
-  "frame-src https://www.paypal.com https://www.sandbox.paypal.com",
+  "img-src 'self' data:",
+  "connect-src 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://www.paypal.com",
+  "form-action 'self'",
   "object-src 'none'"
 ].join('; ');
 
@@ -154,8 +152,7 @@ const server = createServer((req, res) => {
   }
 
   if (publicPages.has(path)) {
-    const html = path === '/booking' ? BOOKING_HTML : PUBLIC_SITE_HTML;
-    respond(res, 200, 'text/html; charset=utf-8', req.method === 'HEAD' ? '' : html);
+    respond(res, 200, 'text/html; charset=utf-8', req.method === 'HEAD' ? '' : PUBLIC_SITE_HTML);
     return;
   }
 
