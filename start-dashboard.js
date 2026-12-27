@@ -1060,7 +1060,7 @@ function platformBanks() {
   <div class="card">
     <div class="card-header">
       <div><div class="card-title">Bank Directory</div><div class="card-sub">Saved bank metadata; this demo does not connect to banks or provide funding rails</div></div>
-      <button class="btn btn-ghost btn-sm" onclick="loadBanks()">? Refresh</button>
+      <button class="btn btn-ghost btn-sm" onclick="loadBanks()">Refresh</button>
     </div>
     <div class="table-wrap"><table><thead><tr><th>Bank Name</th><th>BIC/SWIFT</th><th>Currency</th><th>Connection Type</th><th>Status</th><th>Actions</th></tr></thead>
     <tbody id="banks-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div>
@@ -1505,7 +1505,7 @@ function loadApprovals(){
   }).catch(function(error){body.replaceChildren();var row=document.createElement('tr');var td=document.createElement('td');td.colSpan=8;td.textContent=error.message;row.appendChild(td);body.appendChild(row);toast(error.message,'err');});
 }
 function approveTransfer(reference){
-  if(!window.confirm('Approve '+reference+'? Funds will be released and the 30% commission booked to your bank account.'))return;
+  if(!window.confirm('Approve '+reference+'Funds will be released and the 30% commission booked to your bank account.'))return;
   api('POST','/transfers/'+encodeURIComponent(reference)+'/approve').then(function(r){
     showResult('appr-result',r.data,r.ok&&r.data&&r.data.success!==false);
     if(!r.ok||!r.data||r.data.success===false){toast(apprApiError(r),'err');return;}
@@ -2605,7 +2605,7 @@ function merchantPaymentLink() {
 
     <!-- Generated link display -->
     <div class="card" id="pl-output-card" style="display:none">
-      <div class="card-title" style="margin-bottom:12px;color:var(--green)">? Payment Link Created</div>
+      <div class="card-title" style="margin-bottom:12px;color:var(--green)">Payment Link Created</div>
 
       <div class="form-group">
         <label>Shareable Link</label>
@@ -5436,7 +5436,7 @@ function adminSwitchcore() {
     <div style="display:flex;gap:8px">
       <input id="sc-txref" class="input-mono" placeholder="PS2026102600..." style="width:200px;padding:5px 10px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-size:.82rem">
       <button class="btn btn-ghost btn-sm" onclick="lookupTx()">Lookup</button>
-      <button class="btn btn-ghost btn-sm" onclick="loadTxList()">? List</button>
+      <button class="btn btn-ghost btn-sm" onclick="loadTxList()">List</button>
     </div>
   </div>
   <div id="sc-tx-lookup-result" class="result" style="margin-bottom:12px"></div>
@@ -5574,7 +5574,7 @@ function sepaCollectionInfoPage() {
   return page('SEPA Collection', '/platform/sepa', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>SEPA Collection</div>
-  <h1>?? SEPA Direct Debit Collection</h1>
+  <h1>SEPA Direct Debit Collection</h1>
   <p>Collect EUR payments from any EU/EEA bank account directly into your Louis Calten Banking Circle account via Stripe.</p>
 </div>
 
@@ -5583,7 +5583,7 @@ function sepaCollectionInfoPage() {
   <div>
     <!-- Collection page link -->
     <div class="card" style="margin-bottom:12px;border-color:var(--accent-border);background:var(--accent-bg)">
-      <div class="card-title" style="color:var(--accent);margin-bottom:8px">?? Public Collection Page</div>
+      <div class="card-title" style="color:var(--accent);margin-bottom:8px">Public Collection Page</div>
       <div class="card-sub" style="margin-bottom:12px">Share this URL with senders. They enter their IBAN and authorise the debit.</div>
       <div style="display:flex;gap:8px;align-items:center">
         <code style="flex:1;padding:10px 12px;background:#060d1a;border:1px solid var(--border);border-radius:7px;font-size:.8rem;color:var(--accent)" id="sepa-url">/stripe/sepa</code>
@@ -5594,7 +5594,7 @@ function sepaCollectionInfoPage() {
 
     <!-- Receiving account -->
     <div class="card" style="margin-bottom:12px">
-      <div class="card-title" style="margin-bottom:10px">?? Receiving Bank Account</div>
+      <div class="card-title" style="margin-bottom:10px">Receiving Bank Account</div>
       <div style="font-size:.8rem;line-height:2.2">
         <div><strong>Account Holder:</strong> LOUIS CALTEN INTERNATIONAL LLP</div>
         <div><strong>IBAN:</strong> <code class="input-mono">DE96 2022 0800 0029 3844 95</code></div>
@@ -5607,9 +5607,9 @@ function sepaCollectionInfoPage() {
 
     <!-- Stripe config status -->
     <div class="card">
-      <div class="card-title" style="margin-bottom:10px">? Stripe Configuration</div>
+      <div class="card-title" style="margin-bottom:10px">Stripe Configuration</div>
       <div id="stripe-config-status"><div style="color:var(--muted);font-size:.8rem">Loading...</div></div>
-      <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="loadStripeConfig()">? Refresh</button>
+      <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="loadStripeConfig()">Refresh</button>
     </div>
   </div>
 
@@ -5638,7 +5638,7 @@ function sepaCollectionInfoPage() {
           <tbody id="sepa-payments-tbody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody>
         </table>
       </div>
-      <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="loadSepaPayments()">? Refresh</button>
+      <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="loadSepaPayments()">Refresh</button>
     </div>
   </div>
 </div>
@@ -5696,7 +5696,7 @@ function vaultServerPage() {
   return page('Vault Server', '/platform/vault-server', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Vault Server</div>
-  <h1>?? Vault Server</h1>
+  <h1>Vault Server</h1>
   <p>Your private secure receiving server. Connect any bank account to the vault ... when funds arrive, the vault server auto-credits your ledger. From here you send payouts to multiple banks, private servers, or wallets.</p>
 </div>
 
@@ -5720,10 +5720,10 @@ function vaultServerPage() {
 </div>
 
 <div class="tabs">
-  <div class="tab active" data-g="vsn" data-t="vsn-connectors">?? Bank Connectors</div>
-  <div class="tab" data-g="vsn" data-t="vsn-payout">? Send Payout</div>
-  <div class="tab" data-g="vsn" data-t="vsn-spec">?? Integration Spec</div>
-  <div class="tab" data-g="vsn" data-t="vsn-history">?? History</div>
+  <div class="tab active" data-g="vsn" data-t="vsn-connectors">Bank Connectors</div>
+  <div class="tab" data-g="vsn" data-t="vsn-payout">Send Payout</div>
+  <div class="tab" data-g="vsn" data-t="vsn-spec">Integration Spec</div>
+  <div class="tab" data-g="vsn" data-t="vsn-history">History</div>
 </div>
 
 <!-- -- TAB 1: Bank Connectors -- -->
@@ -5732,7 +5732,7 @@ function vaultServerPage() {
 
   <!-- Add Connector Form -->
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">?? Add Bank Connector</div>
+    <div class="card-title" style="margin-bottom:4px">Add Bank Connector</div>
     <div class="card-sub" style="margin-bottom:16px">Connect a real bank account to the vault server. When funds arrive, the vault auto-credits your ledger.</div>
 
     <div class="form-group">
@@ -5744,12 +5744,12 @@ function vaultServerPage() {
       <div class="form-group">
         <label>Vault Account to Credit *</label>
         <select id="vsn-c-vault-account">
-          <option value="VAULT:LOUIS-CALTEN:USD">???? VAULT:LOUIS-CALTEN:USD</option>
-          <option value="VAULT:LOUIS-CALTEN:GBP">???? VAULT:LOUIS-CALTEN:GBP</option>
-          <option value="VAULT:LOUIS-CALTEN:EUR">???? VAULT:LOUIS-CALTEN:EUR</option>
-          <option value="VAULT:LOUIS-CALTEN:SGD">???? VAULT:LOUIS-CALTEN:SGD</option>
-          <option value="VAULT:LOUIS-CALTEN:INR">???? VAULT:LOUIS-CALTEN:INR</option>
-          <option value="TERMINAL-EP022162-USD">? TERMINAL-EP022162-USD</option>
+          <option value="VAULT:LOUIS-CALTEN:USD">VAULT:LOUIS-CALTEN:USD</option>
+          <option value="VAULT:LOUIS-CALTEN:GBP">VAULT:LOUIS-CALTEN:GBP</option>
+          <option value="VAULT:LOUIS-CALTEN:EUR">VAULT:LOUIS-CALTEN:EUR</option>
+          <option value="VAULT:LOUIS-CALTEN:SGD">VAULT:LOUIS-CALTEN:SGD</option>
+          <option value="VAULT:LOUIS-CALTEN:INR">VAULT:LOUIS-CALTEN:INR</option>
+          <option value="TERMINAL-EP022162-USD">TERMINAL-EP022162-USD</option>
         </select>
       </div>
       <div class="form-group">
@@ -5819,7 +5819,7 @@ function vaultServerPage() {
     </div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px;margin-top:8px" onclick="vsnAddConnector()">
-      ?? Add Bank Connector
+Add Bank Connector
     </button>
     <div id="vsn-c-result" class="result"></div>
   </div>
@@ -5828,7 +5828,7 @@ function vaultServerPage() {
   <div class="card">
     <div class="card-title" style="margin-bottom:12px">Active Bank Connectors</div>
     <div id="vsn-connectors-list"><div style="color:var(--muted);font-size:.8rem;text-align:center;padding:20px">Loading...</div></div>
-    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="vsnLoadConnectors()">? Refresh</button>
+    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="vsnLoadConnectors()">Refresh</button>
   </div>
 
 </div>
@@ -5838,19 +5838,19 @@ function vaultServerPage() {
 <div id="vsn-payout" class="tab-pane" data-g="vsn">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">? Send Vault Payout</div>
+    <div class="card-title" style="margin-bottom:4px">Send Vault Payout</div>
     <div class="card-sub" style="margin-bottom:16px">Move funds from any vault account to a bank account, another private server, merchant wallet, or terminal.</div>
 
     <div class="form-row">
       <div class="form-group">
         <label>Source Vault Account *</label>
         <select id="vsn-p-source">
-          <option value="VAULT:LOUIS-CALTEN:USD">???? LOUIS CALTEN USA (USD)</option>
-          <option value="VAULT:LOUIS-CALTEN:GBP">???? LOUIS CALTEN UK (GBP)</option>
-          <option value="VAULT:LOUIS-CALTEN:EUR">???? LOUIS CALTEN GERMANY (EUR)</option>
-          <option value="VAULT:LOUIS-CALTEN:SGD">???? LOUIS CALTEN SINGAPORE (SGD)</option>
-          <option value="VAULT:LOUIS-CALTEN:INR">???? LOUIS CALTEN INDIA (INR)</option>
-          <option value="TERMINAL-EP022162-USD">? PLATFORM TERMINAL EP022162 (USD)</option>
+          <option value="VAULT:LOUIS-CALTEN:USD">LOUIS CALTEN USA (USD)</option>
+          <option value="VAULT:LOUIS-CALTEN:GBP">LOUIS CALTEN UK (GBP)</option>
+          <option value="VAULT:LOUIS-CALTEN:EUR">LOUIS CALTEN GERMANY (EUR)</option>
+          <option value="VAULT:LOUIS-CALTEN:SGD">LOUIS CALTEN SINGAPORE (SGD)</option>
+          <option value="VAULT:LOUIS-CALTEN:INR">LOUIS CALTEN INDIA (INR)</option>
+          <option value="TERMINAL-EP022162-USD">PLATFORM TERMINAL EP022162 (USD)</option>
         </select>
       </div>
       <div class="form-group">
@@ -5871,11 +5871,11 @@ function vaultServerPage() {
       <div class="form-group">
         <label>Destination Type *</label>
         <select id="vsn-p-dest-type" onchange="vsnToggleDestFields(this.value)">
-          <option value="BANK_ACCOUNT">?? External Bank Account</option>
-          <option value="VAULT_ACCOUNT">?? Another Vault Account</option>
-          <option value="S2S_SERVER">? Private S2S Server</option>
-          <option value="TERMINAL">? Terminal</option>
-          <option value="WALLET">? Merchant Wallet</option>
+          <option value="BANK_ACCOUNT">External Bank Account</option>
+          <option value="VAULT_ACCOUNT">Another Vault Account</option>
+          <option value="S2S_SERVER">Private S2S Server</option>
+          <option value="TERMINAL">Terminal</option>
+          <option value="WALLET">Merchant Wallet</option>
         </select>
       </div>
     </div>
@@ -5907,7 +5907,7 @@ function vaultServerPage() {
     <!-- ICICI quick preset -->
     <div style="margin-bottom:12px">
       <button class="btn btn-ghost btn-sm" onclick="vsnApplyPayoutPreset('icici')">
-        ?? Use ICICI (029905003783)
+Use ICICI (029905003783)
       </button>
     </div>
 
@@ -5928,7 +5928,7 @@ function vaultServerPage() {
     </div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="vsnPayout()">
-      ? Execute Vault Payout
+Execute Vault Payout
     </button>
     <div id="vsn-p-result" class="result"></div>
   </div>
@@ -5937,20 +5937,20 @@ function vaultServerPage() {
     <div class="card" style="margin-bottom:12px">
       <div class="card-title" style="margin-bottom:8px">Payout Destinations</div>
       <div style="font-size:.78rem;line-height:2.2">
-        <div>?? <strong>Bank Account</strong> ... wire to any bank worldwide</div>
-        <div>?? <strong>Vault Account</strong> ... move between Louis Calten accounts</div>
-        <div>? <strong>S2S Server</strong> ... push to another private server</div>
-        <div>? <strong>Terminal</strong> ... credit platform terminal EP022162</div>
-        <div>? <strong>Wallet</strong> ... credit any merchant wallet</div>
+        <div><strong>Bank Account</strong> ... wire to any bank worldwide</div>
+        <div><strong>Vault Account</strong> ... move between Louis Calten accounts</div>
+        <div><strong>S2S Server</strong> ... push to another private server</div>
+        <div><strong>Terminal</strong> ... credit platform terminal EP022162</div>
+        <div><strong>Wallet</strong> ... credit any merchant wallet</div>
       </div>
     </div>
     <div class="card">
       <div class="card-title" style="margin-bottom:8px">Quick Presets</div>
       <button class="btn btn-ghost btn-sm" style="width:100%;text-align:left;margin-bottom:6px" onclick="vsnApplyPayoutPreset('icici')">
-        ?? ICICI ... M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES
+ICICI ... M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES
       </button>
       <button class="btn btn-ghost btn-sm" style="width:100%;text-align:left;margin-bottom:6px" onclick="vsnApplyPayoutPreset('terminal')">
-        ? Platform Terminal EP022162
+Platform Terminal EP022162
       </button>
     </div>
   </div>
@@ -5960,7 +5960,7 @@ function vaultServerPage() {
 <!-- -- TAB 3: Integration Spec -- -->
 <div id="vsn-spec" class="tab-pane" data-g="vsn">
 <div class="card" style="margin-top:16px">
-  <div class="card-title" style="margin-bottom:16px">?? Vault Server Integration Specification</div>
+  <div class="card-title" style="margin-bottom:16px">Vault Server Integration Specification</div>
   <div class="card-sub" style="margin-bottom:20px">Share this with your bank or any external system that needs to send funds to your vault server.</div>
 
   <div style="margin-bottom:20px;padding:16px;background:#0a0f1e;border:1px solid var(--border);border-radius:9px">
@@ -6023,7 +6023,7 @@ function vaultServerPage() {
       <tbody id="vsn-hist-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody>
     </table>
   </div>
-  <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="vsnLoadHistory()">? Refresh</button>
+  <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="vsnLoadHistory()">Refresh</button>
 </div>
 </div>
 
@@ -6109,11 +6109,11 @@ function vsnLoadConnectors() {
         + '<span>' + c.bankName + ' ... ' + c.accountNumber + ' ... ' + c.currency + '</span><br>'
         + '<span>Vault: <code>' + c.vaultAccountCode + '</code></span><br>'
         + (c.bankApiEndpoint ? '<span>API: <code>' + c.bankApiEndpoint + '</code></span><br>' : '')
-        + (c.apiKeyId ? '<span>Key ID: <code>' + c.apiKeyId + '</code></span><br>' : '<span style="color:#fbbf24">? No API key ... generate one</span><br>')
+        + (c.apiKeyId ? '<span>Key ID: <code>' + c.apiKeyId + '</code></span><br>' : '<span style="color:#fbbf24">No API key ... generate one</span><br>')
         + '</div>'
         + '<div style="display:flex;gap:7px;margin-top:10px">'
-        + '<button class="btn btn-primary btn-sm" onclick="vsnGenerateKey(\'' + c.id + '\',\'' + c.label + '\')">?? Generate Key</button>'
-        + '<button class="btn btn-ghost btn-sm" onclick="vsnPollBalance(\'' + c.id + '\')">?? Poll Balance</button>'
+        + '<button class="btn btn-primary btn-sm" onclick="vsnGenerateKey(\'' + c.id + '\',\'' + c.label + '\')">Generate Key</button>'
+        + '<button class="btn btn-ghost btn-sm" onclick="vsnPollBalance(\'' + c.id + '\')">Poll Balance</button>'
         + '</div>'
         + '</div>';
     }).join('');
@@ -6123,7 +6123,7 @@ function vsnLoadConnectors() {
 
 // -- Generate API key -----------------------------
 function vsnGenerateKey(connectorId, label) {
-  if (!window.confirm('Generate a new API key for "' + label + '"? The old key will be replaced and shown ONCE.')) return;
+  if (!window.confirm('Generate a new API key for "' + label + '"The old key will be replaced and shown ONCE.')) return;
   api('POST', '/admin/vault/connectors/' + connectorId + '/generate-key').then(function(r) {
     if (r.ok) {
       var d = r.data.data || r.data;
@@ -6282,7 +6282,7 @@ function vaultBankPage() {
   return page('Vault Bank', '/platform/vault-bank', `
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Vault Bank</div>
-  <h1>?? Vault Bank</h1>
+  <h1>Vault Bank</h1>
   <p>Your private server vault ... a secured ledger of all real bank accounts across currencies. Funds arriving at any vault account are credited to the platform server. From here you disburse to multiple destinations.</p>
 </div>
 
@@ -6309,16 +6309,16 @@ function vaultBankPage() {
     <div class="stat-lbl">Total Vault (INR)</div>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
-    <button class="btn btn-ghost btn-sm" onclick="vbRefresh()">? Refresh</button>
+    <button class="btn btn-ghost btn-sm" onclick="vbRefresh()">Refresh</button>
     <button class="btn btn-primary btn-sm" onclick="vbOpenCredit()">+ Credit Vault</button>
   </div>
 </div>
 
 <div class="tabs">
-  <div class="tab active" data-g="vb" data-t="vb-accounts">?? Vault Accounts</div>
-  <div class="tab" data-g="vb" data-t="vb-credit">? Credit Vault</div>
-  <div class="tab" data-g="vb" data-t="vb-move">? Move Funds</div>
-  <div class="tab" data-g="vb" data-t="vb-history">?? History</div>
+  <div class="tab active" data-g="vb" data-t="vb-accounts">Vault Accounts</div>
+  <div class="tab" data-g="vb" data-t="vb-credit">Credit Vault</div>
+  <div class="tab" data-g="vb" data-t="vb-move">Move Funds</div>
+  <div class="tab" data-g="vb" data-t="vb-history">History</div>
 </div>
 
 <!-- -- TAB 1: Vault Accounts -- -->
@@ -6329,7 +6329,7 @@ function vaultBankPage() {
   <div class="card" style="margin-bottom:12px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0">???? LOUIS CALTEN ... USA (USD)</div>
+        <div class="card-title" style="margin:0">LOUIS CALTEN ... USA (USD)</div>
         <div class="card-sub" style="margin:2px 0 0">JPMorgan Chase Bank ... Primary USD Vault</div>
       </div>
       <div style="text-align:right">
@@ -6346,9 +6346,9 @@ function vaultBankPage() {
       <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">SWIFT / BIC</div><div style="margin-top:3px"><code class="input-mono" id="vb-usa-swift">[ see PDF ]</code></div></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
-      <button class="btn btn-ghost btn-sm" onclick="vbCreditAccount('VAULT:LOUIS-CALTEN:USD','USD','LOUIS CALTEN USA')">? Credit</button>
-      <button class="btn btn-ghost btn-sm" onclick="vbMoveFrom('VAULT:LOUIS-CALTEN:USD','USD')">? Move Out</button>
-      <button class="btn btn-ghost btn-sm" onclick="vbEditAccount('usa')">? Edit Details</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbCreditAccount('VAULT:LOUIS-CALTEN:USD','USD','LOUIS CALTEN USA')">Credit</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbMoveFrom('VAULT:LOUIS-CALTEN:USD','USD')">Move Out</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbEditAccount('usa')">Edit Details</button>
     </div>
   </div>
 
@@ -6356,7 +6356,7 @@ function vaultBankPage() {
   <div class="card" style="margin-bottom:12px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0">???? LOUIS CALTEN ... UK (GBP)</div>
+        <div class="card-title" style="margin:0">LOUIS CALTEN ... UK (GBP)</div>
         <div class="card-sub" style="margin:2px 0 0">Barclays / NatWest ... GBP Vault</div>
       </div>
       <div style="text-align:right">
@@ -6373,9 +6373,9 @@ function vaultBankPage() {
       <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">SWIFT / BIC</div><div style="margin-top:3px"><code class="input-mono" id="vb-uk-swift">[ see PDF ]</code></div></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
-      <button class="btn btn-ghost btn-sm" onclick="vbCreditAccount('VAULT:LOUIS-CALTEN:GBP','GBP','LOUIS CALTEN UK')">? Credit</button>
-      <button class="btn btn-ghost btn-sm" onclick="vbMoveFrom('VAULT:LOUIS-CALTEN:GBP','GBP')">? Move Out</button>
-      <button class="btn btn-ghost btn-sm" onclick="vbEditAccount('uk')">? Edit Details</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbCreditAccount('VAULT:LOUIS-CALTEN:GBP','GBP','LOUIS CALTEN UK')">Credit</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbMoveFrom('VAULT:LOUIS-CALTEN:GBP','GBP')">Move Out</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbEditAccount('uk')">Edit Details</button>
     </div>
   </div>
 
@@ -6383,7 +6383,7 @@ function vaultBankPage() {
   <div class="card" style="margin-bottom:12px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0">???? LOUIS CALTEN ... GERMANY (EUR)</div>
+        <div class="card-title" style="margin:0">LOUIS CALTEN ... GERMANY (EUR)</div>
         <div class="card-sub" style="margin:2px 0 0">Deutsche Bank / Commerzbank ... EUR Vault</div>
       </div>
       <div style="text-align:right">
@@ -6400,9 +6400,9 @@ function vaultBankPage() {
       <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">SEPA</div><div style="margin-top:3px"><code class="input-mono">SEPA Enabled</code></div></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
-      <button class="btn btn-ghost btn-sm" onclick="vbCreditAccount('VAULT:LOUIS-CALTEN:EUR','EUR','LOUIS CALTEN GERMANY')">? Credit</button>
-      <button class="btn btn-ghost btn-sm" onclick="vbMoveFrom('VAULT:LOUIS-CALTEN:EUR','EUR')">? Move Out</button>
-      <button class="btn btn-ghost btn-sm" onclick="vbEditAccount('eur')">? Edit Details</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbCreditAccount('VAULT:LOUIS-CALTEN:EUR','EUR','LOUIS CALTEN GERMANY')">Credit</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbMoveFrom('VAULT:LOUIS-CALTEN:EUR','EUR')">Move Out</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbEditAccount('eur')">Edit Details</button>
     </div>
   </div>
 
@@ -6410,7 +6410,7 @@ function vaultBankPage() {
   <div class="card" style="margin-bottom:12px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0">???? LOUIS CALTEN ... SINGAPORE (SGD)</div>
+        <div class="card-title" style="margin:0">LOUIS CALTEN ... SINGAPORE (SGD)</div>
         <div class="card-sub" style="margin:2px 0 0">DBS / OCBC ... SGD Vault</div>
       </div>
       <div style="text-align:right">
@@ -6427,9 +6427,9 @@ function vaultBankPage() {
       <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">FAST Enabled</div><div style="margin-top:3px"><code class="input-mono">Yes</code></div></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
-      <button class="btn btn-ghost btn-sm" onclick="vbCreditAccount('VAULT:LOUIS-CALTEN:SGD','SGD','LOUIS CALTEN SINGAPORE')">? Credit</button>
-      <button class="btn btn-ghost btn-sm" onclick="vbMoveFrom('VAULT:LOUIS-CALTEN:SGD','SGD')">? Move Out</button>
-      <button class="btn btn-ghost btn-sm" onclick="vbEditAccount('sgd')">? Edit Details</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbCreditAccount('VAULT:LOUIS-CALTEN:SGD','SGD','LOUIS CALTEN SINGAPORE')">Credit</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbMoveFrom('VAULT:LOUIS-CALTEN:SGD','SGD')">Move Out</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbEditAccount('sgd')">Edit Details</button>
     </div>
   </div>
 
@@ -6437,7 +6437,7 @@ function vaultBankPage() {
   <div class="card" style="margin-bottom:12px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0">???? LOUIS CALTEN ... INDIA (INR)</div>
+        <div class="card-title" style="margin:0">LOUIS CALTEN ... INDIA (INR)</div>
         <div class="card-sub" style="margin:2px 0 0">ICICI / HDFC ... INR Vault</div>
       </div>
       <div style="text-align:right">
@@ -6454,9 +6454,9 @@ function vaultBankPage() {
       <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">UPI / VPA</div><div style="margin-top:3px"><code class="input-mono" id="vb-inr-upi">[ see PDF ]</code></div></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
-      <button class="btn btn-ghost btn-sm" onclick="vbCreditAccount('VAULT:LOUIS-CALTEN:INR','INR','LOUIS CALTEN INDIA')">? Credit</button>
-      <button class="btn btn-ghost btn-sm" onclick="vbMoveFrom('VAULT:LOUIS-CALTEN:INR','INR')">? Move Out</button>
-      <button class="btn btn-ghost btn-sm" onclick="vbEditAccount('inr')">? Edit Details</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbCreditAccount('VAULT:LOUIS-CALTEN:INR','INR','LOUIS CALTEN INDIA')">Credit</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbMoveFrom('VAULT:LOUIS-CALTEN:INR','INR')">Move Out</button>
+      <button class="btn btn-ghost btn-sm" onclick="vbEditAccount('inr')">Edit Details</button>
     </div>
   </div>
 
@@ -6464,7 +6464,7 @@ function vaultBankPage() {
   <div class="card" style="margin-bottom:12px;border-color:var(--accent-border);background:var(--accent-bg)">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0;color:var(--accent)">? PLATFORM TERMINAL ... EP022162</div>
+        <div class="card-title" style="margin:0;color:var(--accent)">PLATFORM TERMINAL ... EP022162</div>
         <div class="card-sub" style="margin:2px 0 0">M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES ... Primary Receiving Terminal</div>
       </div>
       <div style="text-align:right">
@@ -6481,8 +6481,8 @@ function vaultBankPage() {
       <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Server IPs</div><div style="margin-top:3px"><code class="input-mono">217.165.17.194</code></div></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
-      <button class="btn btn-primary btn-sm" onclick="vbMoveFrom('TERMINAL-EP022162-USD','USD')">? Move Out to Vault</button>
-      <a class="btn btn-ghost btn-sm" href="/platform/disburse">? Full Disburse Panel</a>
+      <button class="btn btn-primary btn-sm" onclick="vbMoveFrom('TERMINAL-EP022162-USD','USD')">Move Out to Vault</button>
+      <a class="btn btn-ghost btn-sm" href="/platform/disburse">Full Disburse Panel</a>
     </div>
   </div>
 
@@ -6490,7 +6490,7 @@ function vaultBankPage() {
   <div class="card" style="margin-bottom:12px;border-color:var(--accent-border);background:var(--accent-bg)">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div>
-        <div class="card-title" style="margin:0;color:var(--accent)">?? WISE VIRTUAL BANK ... USD</div>
+        <div class="card-title" style="margin:0;color:var(--accent)">WISE VIRTUAL BANK ... USD</div>
         <div class="card-sub" style="margin:2px 0 0">Wise Virtual Account (Real-time Balance)</div>
       </div>
       <div style="text-align:right">
@@ -6504,7 +6504,7 @@ function vaultBankPage() {
       <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Last Sync</div><div style="margin-top:3px" id="vb-wise-sync">...</div></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:12px">
-      <button class="btn btn-primary btn-sm" onclick="vbRefresh()">? Refresh Balance</button>
+      <button class="btn btn-primary btn-sm" onclick="vbRefresh()">Refresh Balance</button>
     </div>
   </div>
 
@@ -6515,19 +6515,19 @@ function vaultBankPage() {
 <div id="vb-credit" class="tab-pane" data-g="vb">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">? Credit Vault Account</div>
+    <div class="card-title" style="margin-bottom:4px">Credit Vault Account</div>
     <div class="card-sub" style="margin-bottom:16px">Record funds that have arrived in one of your vault bank accounts. Verify on the bank statement before submitting.</div>
 
     <div class="form-row">
       <div class="form-group">
         <label>Vault Account *</label>
         <select id="vb-c-account">
-          <option value="VAULT:LOUIS-CALTEN:USD">???? LOUIS CALTEN ... USA (USD)</option>
-          <option value="VAULT:LOUIS-CALTEN:GBP">???? LOUIS CALTEN ... UK (GBP)</option>
-          <option value="VAULT:LOUIS-CALTEN:EUR">???? LOUIS CALTEN ... GERMANY (EUR)</option>
-          <option value="VAULT:LOUIS-CALTEN:SGD">???? LOUIS CALTEN ... SINGAPORE (SGD)</option>
-          <option value="VAULT:LOUIS-CALTEN:INR">???? LOUIS CALTEN ... INDIA (INR)</option>
-          <option value="TERMINAL-EP022162-USD">? PLATFORM TERMINAL EP022162 (USD)</option>
+          <option value="VAULT:LOUIS-CALTEN:USD">LOUIS CALTEN ... USA (USD)</option>
+          <option value="VAULT:LOUIS-CALTEN:GBP">LOUIS CALTEN ... UK (GBP)</option>
+          <option value="VAULT:LOUIS-CALTEN:EUR">LOUIS CALTEN ... GERMANY (EUR)</option>
+          <option value="VAULT:LOUIS-CALTEN:SGD">LOUIS CALTEN ... SINGAPORE (SGD)</option>
+          <option value="VAULT:LOUIS-CALTEN:INR">LOUIS CALTEN ... INDIA (INR)</option>
+          <option value="TERMINAL-EP022162-USD">PLATFORM TERMINAL EP022162 (USD)</option>
         </select>
       </div>
       <div class="form-group">
@@ -6590,7 +6590,7 @@ function vaultBankPage() {
     </div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="vbCredit()">
-      ? Confirm &amp; Credit Vault
+Confirm &amp; Credit Vault
     </button>
     <div id="vb-c-result" class="result"></div>
   </div>
@@ -6611,19 +6611,19 @@ function vaultBankPage() {
 <div id="vb-move" class="tab-pane" data-g="vb">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">? Move Funds from Vault</div>
+    <div class="card-title" style="margin-bottom:4px">Move Funds from Vault</div>
     <div class="card-sub" style="margin-bottom:16px">Transfer from any vault account to another vault account, the platform terminal, a merchant wallet, or an external bank.</div>
 
     <div class="form-row">
       <div class="form-group">
         <label>From (Source) *</label>
         <select id="vb-m-from">
-          <option value="VAULT:LOUIS-CALTEN:USD">???? LOUIS CALTEN USA (USD)</option>
-          <option value="VAULT:LOUIS-CALTEN:GBP">???? LOUIS CALTEN UK (GBP)</option>
-          <option value="VAULT:LOUIS-CALTEN:EUR">???? LOUIS CALTEN GERMANY (EUR)</option>
-          <option value="VAULT:LOUIS-CALTEN:SGD">???? LOUIS CALTEN SINGAPORE (SGD)</option>
-          <option value="VAULT:LOUIS-CALTEN:INR">???? LOUIS CALTEN INDIA (INR)</option>
-          <option value="TERMINAL-EP022162-USD">? PLATFORM TERMINAL EP022162 (USD)</option>
+          <option value="VAULT:LOUIS-CALTEN:USD">LOUIS CALTEN USA (USD)</option>
+          <option value="VAULT:LOUIS-CALTEN:GBP">LOUIS CALTEN UK (GBP)</option>
+          <option value="VAULT:LOUIS-CALTEN:EUR">LOUIS CALTEN GERMANY (EUR)</option>
+          <option value="VAULT:LOUIS-CALTEN:SGD">LOUIS CALTEN SINGAPORE (SGD)</option>
+          <option value="VAULT:LOUIS-CALTEN:INR">LOUIS CALTEN INDIA (INR)</option>
+          <option value="TERMINAL-EP022162-USD">PLATFORM TERMINAL EP022162 (USD)</option>
         </select>
       </div>
       <div class="form-group">
@@ -6635,12 +6635,12 @@ function vaultBankPage() {
     <div class="form-group">
       <label>To (Destination) *</label>
       <select id="vb-m-to" onchange="vbToggleCustomDest(this.value)">
-        <option value="TERMINAL-EP022162-USD">? PLATFORM TERMINAL EP022162 (USD)</option>
-        <option value="VAULT:LOUIS-CALTEN:USD">???? LOUIS CALTEN USA (USD)</option>
-        <option value="VAULT:LOUIS-CALTEN:GBP">???? LOUIS CALTEN UK (GBP)</option>
-        <option value="VAULT:LOUIS-CALTEN:EUR">???? LOUIS CALTEN GERMANY (EUR)</option>
-        <option value="VAULT:LOUIS-CALTEN:SGD">???? LOUIS CALTEN SINGAPORE (SGD)</option>
-        <option value="VAULT:LOUIS-CALTEN:INR">???? LOUIS CALTEN INDIA (INR)</option>
+        <option value="TERMINAL-EP022162-USD">PLATFORM TERMINAL EP022162 (USD)</option>
+        <option value="VAULT:LOUIS-CALTEN:USD">LOUIS CALTEN USA (USD)</option>
+        <option value="VAULT:LOUIS-CALTEN:GBP">LOUIS CALTEN UK (GBP)</option>
+        <option value="VAULT:LOUIS-CALTEN:EUR">LOUIS CALTEN GERMANY (EUR)</option>
+        <option value="VAULT:LOUIS-CALTEN:SGD">LOUIS CALTEN SINGAPORE (SGD)</option>
+        <option value="VAULT:LOUIS-CALTEN:INR">LOUIS CALTEN INDIA (INR)</option>
         <option value="PLATFORM:RESERVE:USD">Platform Reserve (USD)</option>
         <option value="BANK:OUTGOING:USD">External Bank (USD)</option>
         <option value="CUSTOM">Custom account code...</option>
@@ -6675,7 +6675,7 @@ function vaultBankPage() {
     </div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="vbMove()">
-      ? Execute Vault Movement
+Execute Vault Movement
     </button>
     <div id="vb-m-result" class="result"></div>
   </div>
@@ -6683,9 +6683,9 @@ function vaultBankPage() {
   <div class="card">
     <div class="card-title" style="margin-bottom:8px">Movement Flow</div>
     <div style="font-size:.8rem;line-height:2.2">
-      <div>? <strong>Credit</strong> ... funds arrive from external sender</div>
-      <div>? <strong>Move</strong> ... funds move between vault accounts</div>
-      <div>? <strong>Disburse</strong> ... funds leave to external destination</div>
+      <div><strong>Credit</strong> ... funds arrive from external sender</div>
+      <div><strong>Move</strong> ... funds move between vault accounts</div>
+      <div><strong>Disburse</strong> ... funds leave to external destination</div>
     </div>
     <div style="margin-top:14px;padding:12px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:8px;font-size:.78rem">
       <strong style="color:var(--accent)">Vault ledger codes:</strong>
@@ -6712,7 +6712,7 @@ function vaultBankPage() {
       <tbody id="vb-hist-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody>
     </table>
   </div>
-  <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="vbLoadHistory()">? Refresh</button>
+  <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="vbLoadHistory()">Refresh</button>
 </div>
 </div>
 
@@ -6952,23 +6952,23 @@ function disbursePage() {
     <div class="stat-lbl">Total Disbursed (USD)</div>
   </div>
   <div style="display:flex;align-items:center">
-    <button class="btn btn-ghost btn-sm" onclick="dsbRefreshBalances()">? Refresh</button>
+    <button class="btn btn-ghost btn-sm" onclick="dsbRefreshBalances()">Refresh</button>
   </div>
 </div>
 
 <div class="tabs">
-  <div class="tab active" data-g="dsb" data-t="dsb-bank">?? To Bank Account</div>
-  <div class="tab" data-g="dsb" data-t="dsb-wallet">? To Merchant Wallet</div>
-  <div class="tab" data-g="dsb" data-t="dsb-terminal">? To Terminal</div>
-  <div class="tab" data-g="dsb" data-t="dsb-multi">?? Bulk Disburse</div>
-  <div class="tab" data-g="dsb" data-t="dsb-history">?? History</div>
+  <div class="tab active" data-g="dsb" data-t="dsb-bank">To Bank Account</div>
+  <div class="tab" data-g="dsb" data-t="dsb-wallet">To Merchant Wallet</div>
+  <div class="tab" data-g="dsb" data-t="dsb-terminal">To Terminal</div>
+  <div class="tab" data-g="dsb" data-t="dsb-multi">Bulk Disburse</div>
+  <div class="tab" data-g="dsb" data-t="dsb-history">History</div>
 </div>
 
 <!-- -- TAB 1: To Bank Account -- -->
 <div id="dsb-bank" class="tab-pane" data-g="dsb">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">?? Disburse to Bank Account</div>
+    <div class="card-title" style="margin-bottom:4px">Disburse to Bank Account</div>
     <div class="card-sub" style="margin-bottom:16px">Move funds from the platform terminal to your ICICI bank account or any external bank.</div>
 
     <div class="form-row">
@@ -7064,7 +7064,7 @@ function disbursePage() {
     </div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="dsbToBank()">
-      ?? Disburse to Bank Account
+Disburse to Bank Account
     </button>
     <div id="dsb-b-result" class="result"></div>
   </div>
@@ -7074,7 +7074,7 @@ function disbursePage() {
     <div class="card" style="margin-bottom:12px">
       <div class="card-title" style="margin-bottom:8px">Quick Destinations</div>
       <button class="btn btn-ghost btn-sm" style="width:100%;text-align:left;margin-bottom:6px" onclick="dsbApplyBankPreset('icici')">
-        ?? ICICI ... M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES (029905003783)
+ICICI ... M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES (029905003783)
       </button>
     </div>
 
@@ -7109,7 +7109,7 @@ function disbursePage() {
 <div id="dsb-wallet" class="tab-pane" data-g="dsb">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">? Disburse to Merchant Wallet</div>
+    <div class="card-title" style="margin-bottom:4px">Disburse to Merchant Wallet</div>
     <div class="card-sub" style="margin-bottom:16px">Credit any merchant wallet directly from the platform terminal balance.</div>
 
     <div class="form-row">
@@ -7146,7 +7146,7 @@ function disbursePage() {
 
     <div class="form-group"><label>Notes</label><input id="dsb-w-notes" placeholder="Merchant credit, settlement advance..."></div>
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="dsbToWallet()">
-      ? Disburse to Wallet
+Disburse to Wallet
     </button>
     <div id="dsb-w-result" class="result"></div>
   </div>
@@ -7156,7 +7156,7 @@ function disbursePage() {
       <table><thead><tr><th>Address</th><th>Balance</th><th>Currency</th><th></th></tr></thead>
       <tbody id="dsb-wallets-tbody"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table>
     </div>
-    <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="dsbLoadWallets()">? Refresh</button>
+    <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="dsbLoadWallets()">Refresh</button>
   </div>
 </div>
 </div>
@@ -7164,7 +7164,7 @@ function disbursePage() {
 <!-- -- TAB 3: To Terminal -- -->
 <div id="dsb-terminal" class="tab-pane" data-g="dsb">
 <div class="card" style="max-width:600px;margin-top:16px">
-  <div class="card-title" style="margin-bottom:4px">? Disburse to Terminal</div>
+  <div class="card-title" style="margin-bottom:4px">Disburse to Terminal</div>
   <div class="card-sub" style="margin-bottom:16px">Move funds from EP022162 to any other registered terminal.</div>
 
   <div class="form-row">
@@ -7181,7 +7181,7 @@ function disbursePage() {
   <div class="form-group"><label>Reference *</label><input id="dsb-t-ref" placeholder="T2T-DSB-001"></div>
   <div class="form-group"><label>Notes</label><input id="dsb-t-notes" placeholder="Purpose of terminal transfer"></div>
   <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="dsbToTerminal()">
-    ? Disburse to Terminal
+Disburse to Terminal
   </button>
   <div id="dsb-t-result" class="result"></div>
 </div>
@@ -7190,7 +7190,7 @@ function disbursePage() {
 <!-- -- TAB 4: Bulk Disburse -- -->
 <div id="dsb-multi" class="tab-pane" data-g="dsb">
 <div class="card" style="margin-top:16px">
-  <div class="card-title" style="margin-bottom:4px">?? Bulk Disbursement</div>
+  <div class="card-title" style="margin-bottom:4px">Bulk Disbursement</div>
   <div class="card-sub" style="margin-bottom:16px">Disburse to multiple destinations from one source in a single operation.</div>
 
   <div class="form-row" style="margin-bottom:12px">
@@ -7223,7 +7223,7 @@ function disbursePage() {
   <div class="form-group"><label>Authorized By *</label><input id="dsb-m-auth" placeholder="Your name" value="PRIMESTACK TECHNOLOGIES"></div>
 
   <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="dsbBulk()">
-    ?? Execute Bulk Disbursement
+Execute Bulk Disbursement
   </button>
   <div id="dsb-m-result" class="result"></div>
 </div>
@@ -7239,7 +7239,7 @@ function disbursePage() {
       <tbody id="dsb-hist-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody>
     </table>
   </div>
-  <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="dsbLoadHistory()">? Refresh</button>
+  <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="dsbLoadHistory()">Refresh</button>
 </div>
 </div>
 
@@ -7395,7 +7395,7 @@ function dsbAddRow() {
   row.innerHTML = '<div class="form-group" style="flex:2"><input class="dsb-m-dest input-mono" placeholder="Destination account"></div>'
     + '<div class="form-group" style="flex:1"><input class="dsb-m-amt" type="number" placeholder="Amount" step="0.01"></div>'
     + '<div class="form-group" style="flex:2"><input class="dsb-m-ref" placeholder="Reference"></div>'
-    + '<button class="btn btn-ghost btn-sm" onclick="this.closest(\'.dsb-multi-row\').remove()" style="flex:none;margin-bottom:0">?</button>';
+    + '<button class="btn btn-ghost btn-sm" onclick="this.closest(\'.dsb-multi-row\').remove()" style="flex:none;margin-bottom:0">Remove</button>';
   container.appendChild(row);
 }
 
@@ -7409,7 +7409,7 @@ function dsbAddPreset(key) {
   row.innerHTML = '<div class="form-group" style="flex:2"><input class="dsb-m-dest input-mono" value="BANK:OUTGOING:USD" readonly></div>'
     + '<div class="form-group" style="flex:1"><input class="dsb-m-amt" type="number" placeholder="Amount" step="0.01"></div>'
     + '<div class="form-group" style="flex:2"><input class="dsb-m-ref" placeholder="' + p.acctName + '"></div>'
-    + '<button class="btn btn-ghost btn-sm" onclick="this.closest(\'.dsb-multi-row\').remove()" style="flex:none;margin-bottom:0">?</button>';
+    + '<button class="btn btn-ghost btn-sm" onclick="this.closest(\'.dsb-multi-row\').remove()" style="flex:none;margin-bottom:0">Remove</button>';
   container.appendChild(row);
 }
 
@@ -7566,7 +7566,7 @@ function receiveFundsPage() {
       <div>7. Audit event logged for compliance</div>
     </div>
     <div style="margin-top:14px;padding:12px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;font-size:.78rem">
-      <strong style="color:var(--success)">?</strong> Funds are available immediately in the destination account after approval. Settlement runs at EOD.
+      <strong style="color:var(--success)">Note:</strong> Funds are available immediately in the destination account after approval. Settlement runs at EOD.
     </div>
   </div>
 </div>
@@ -7611,7 +7611,7 @@ function receiveFundsPage() {
     <div class="card-sub" style="margin-bottom:12px">Hosts configured in the ISO 8583 gateway service.</div>
     <div class="table-wrap"><table><thead><tr><th>Host Name</th><th>Type</th><th>Status</th></tr></thead>
     <tbody id="rc-bs-hosts-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody></table></div>
-    <div style="margin-top:12px"><a href="/admin/svc/iso8583" class="btn btn-ghost btn-sm">? Manage ISO 8583 Hosts</a></div>
+    <div style="margin-top:12px"><a href="/admin/svc/iso8583" class="btn btn-ghost btn-sm">Manage ISO 8583 Hosts</a></div>
   </div>
 </div>
 </div>
@@ -7625,7 +7625,7 @@ function receiveFundsPage() {
 
     <!-- Pending receipt notice ... shown when fields are pre-filled -->
     <div id="rc-ba-pending-notice" style="margin-bottom:16px;padding:12px 14px;background:#fefce8;border:1px solid #fde047;border-radius:8px;font-size:.8rem;color:#713f12;display:none">
-      <strong>? Awaiting confirmation</strong> ... These details are pre-filled and ready. Submit this form only after the funds appear on your ICICI bank statement (account 029905003783).
+      <strong>Awaiting confirmation</strong> ... These details are pre-filled and ready. Submit this form only after the funds appear on your ICICI bank statement (account 029905003783).
     </div>
 
     <div class="form-row">
@@ -7738,14 +7738,14 @@ function receiveFundsPage() {
 
     <!-- Pending receipts panel -->
     <div class="card" style="margin-bottom:12px">
-      <div class="card-title" style="margin-bottom:4px">? Pending Receipts</div>
+      <div class="card-title" style="margin-bottom:4px">Pending Receipts</div>
       <div class="card-sub" style="margin-bottom:12px">Counterparties who have confirmed they are sending. Click to pre-fill the form ... submit only after verifying on your bank statement.</div>
       <div id="rc-ba-pending-list">Loading...</div>
     </div>
 
     <!-- Receiving bank details card -->
     <div class="card" style="margin-bottom:12px">
-      <div class="card-title" style="margin-bottom:10px">?? Your Receiving Bank Details</div>
+      <div class="card-title" style="margin-bottom:10px">Your Receiving Bank Details</div>
       <div style="font-size:.78rem;line-height:2.1">
         <div><strong>Bank:</strong> ICICI Bank, Jayanagar 9th Block</div>
         <div><strong>Account Name:</strong> M/S.UNITED SOLAR AND WIND POWER TECHNOLOGIES</div>
@@ -7837,13 +7837,13 @@ function receiveFundsPage() {
   <div class="card">
     <div class="card-title">Supported Sources</div>
     <div style="font-size:.82rem;line-height:2.2">
-      <div>? <strong>Crypto</strong> ... BTC, ETH, USDT, USDC, BNB, SOL</div>
+      <div><strong>Crypto</strong> ... BTC, ETH, USDT, USDC, BNB, SOL</div>
       <div>${svgIcon("send")} <strong>Mobile Money</strong> ... M-Pesa, Airtel, MTN, Orange</div>
       <div>${svgIcon("grid")} <strong>Platform</strong> ... Other PrimeStack accounts</div>
       <div>${svgIcon("wallet")} <strong>Cash</strong> ... Physical cash deposits</div>
     </div>
     <div style="margin-top:12px;padding:12px;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:8px;font-size:.78rem;color:#92400e">
-      <strong>?</strong> For crypto receipts, verify the on-chain transaction hash before crediting. The platform does NOT auto-confirm blockchain transactions ... manual verification is required.
+      <strong>Note:</strong> For crypto receipts, verify the on-chain transaction hash before crediting. The platform does NOT auto-confirm blockchain transactions ... manual verification is required.
     </div>
   </div>
 </div>
@@ -7899,7 +7899,7 @@ function receiveCard(){
     var approved=r.ok&&(r.data.data&&r.data.data.approved||r.data.success);
     showResult('rc-card-result',r.data,approved);
     if(approved){
-      toast(network+' payment APPROVED ? Auth: '+(r.data.data.authCode||'...'),'ok');
+      toast(network+' payment APPROVED / Auth: '+(r.data.data.authCode||'...'),'ok');
       // Also post a ledger entry
       postLedgerEntry(ref,'CARD_NETWORK',amount,currency,'PLATFORM:RESERVE:'+currency,
         {source:'card_network',network:network,cardBin:bin,terminalId:tid,txRef:r.data.data.txRef,cardholderName:document.getElementById('rc-card-name').value||undefined},
@@ -8023,7 +8023,7 @@ function loadPendingReceiptButtons(){
   }
   container.innerHTML = PENDING_RECEIPTS.map(function(r, i){
     return '<button class="btn btn-ghost btn-sm" style="width:100%;text-align:left;margin-bottom:6px" onclick="prefillBankReceipt(PENDING_RECEIPTS['+i+'])">'
-      + '? ' + r.label
+      + '' + r.label
       + '</button>';
   }).join('');
 }
@@ -8254,7 +8254,7 @@ function adminRisk() {
     <div class="form-group"><label>Type</label><select id="rb-type"><option>card</option><option>ip</option><option>merchant</option><option>account</option></select></div>
     <div class="form-group"><label>Reason</label><input id="rb-reason" placeholder="Fraud confirmed"></div>
     <button class="btn btn-danger" onclick="addRskBlacklist()">Blacklist</button><div id="rb-result" class="result"></div></div>
-    <div class="card"><div class="card-header"><div class="card-title">Blacklist</div><button class="btn btn-ghost btn-sm" onclick="loadRskBlacklist()">?</button></div>
+    <div class="card"><div class="card-header"><div class="card-title">Blacklist</div><button class="btn btn-ghost btn-sm" onclick="loadRskBlacklist()">Refresh</button></div>
     <div class="table-wrap"><table><thead><tr><th>Identifier</th><th>Type</th><th>Reason</th></tr></thead><tbody id="rb-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted)">Click refresh</td></tr></tbody></table></div></div>
   </div>
 </div>
@@ -8269,11 +8269,11 @@ function adminRisk() {
   <button class="btn btn-primary" onclick="doAml()">Screen</button><div id="aml-result" class="result"></div></div>
 </div>
 <div id="rsk-ctry" class="tab-pane" data-g="rsksvc">
-  <div class="card"><div class="card-header"><div class="card-title">Country Config</div><button class="btn btn-ghost btn-sm" onclick="loadRskCtry()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Country Config</div><button class="btn btn-ghost btn-sm" onclick="loadRskCtry()">Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>Country</th><th>Risk Level</th><th>Restricted</th></tr></thead><tbody id="rc-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted)">Click refresh</td></tr></tbody></table></div></div>
 </div>
 <div id="rsk-dec" class="tab-pane" data-g="rsksvc">
-  <div class="card"><div class="card-header"><div class="card-title">Decisions</div><button class="btn btn-ghost btn-sm" onclick="loadRskDec()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Decisions</div><button class="btn btn-ghost btn-sm" onclick="loadRskDec()">Refresh</button></div>
   <div id="rsk-dec-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <script>
@@ -8353,19 +8353,19 @@ function adminSettlement() {
   <div class="table-wrap"><table><thead><tr><th>ID</th><th>Date</th><th>Amount</th><th>Count</th><th>Status</th></tr></thead><tbody id="stlb-tbody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">Click refresh</td></tr></tbody></table></div></div>
 </div>
 <div id="stl-rev" class="tab-pane" data-g="stlsvc">
-  <div class="card"><div class="card-header"><div class="card-title">Reversals</div><button class="btn btn-ghost btn-sm" onclick="loadStlReversals()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Reversals</div><button class="btn btn-ghost btn-sm" onclick="loadStlReversals()">Refresh</button></div>
   <div id="stl-rev-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <div id="stl-cb" class="tab-pane" data-g="stlsvc">
-  <div class="card"><div class="card-header"><div class="card-title">Chargebacks</div><button class="btn btn-ghost btn-sm" onclick="loadStlCb()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Chargebacks</div><button class="btn btn-ghost btn-sm" onclick="loadStlCb()">Refresh</button></div>
   <div id="stl-cb-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <div id="stl-recon" class="tab-pane" data-g="stlsvc">
-  <div class="card"><div class="card-header"><div class="card-title">Reconciliation</div><button class="btn btn-ghost btn-sm" onclick="loadStlRecon()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Reconciliation</div><button class="btn btn-ghost btn-sm" onclick="loadStlRecon()">Refresh</button></div>
   <div id="stl-recon-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <div id="stl-treas" class="tab-pane" data-g="stlsvc">
-  <div class="card"><div class="card-header"><div class="card-title">Treasury Positions</div><button class="btn btn-ghost btn-sm" onclick="loadStlTreasury()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Treasury Positions</div><button class="btn btn-ghost btn-sm" onclick="loadStlTreasury()">Refresh</button></div>
   <div id="stl-treas-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <script>
@@ -8406,7 +8406,7 @@ function adminNotification() {
     <div class="form-group"><label>Events</label><input id="wh-events" placeholder="payment.success,payment.failed"></div>
     <div class="form-group"><label>Secret</label><input id="wh-secret" type="password" placeholder="........................"></div>
     <button class="btn btn-primary" onclick="regWebhook()">Register</button><div id="wh-result" class="result"></div></div>
-    <div class="card"><div class="card-header"><div class="card-title">Webhooks</div><button class="btn btn-ghost btn-sm" onclick="loadWebhooks()">?</button></div>
+    <div class="card"><div class="card-header"><div class="card-title">Webhooks</div><button class="btn btn-ghost btn-sm" onclick="loadWebhooks()">Refresh</button></div>
     <div id="wh-list-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
   </div>
 </div>
@@ -8446,7 +8446,7 @@ function adminSecurity() {
     <div class="form-group"><label>Label</label><input id="sh-label" placeholder="Integration key"></div>
     <div class="form-group"><label>Algorithm</label><select id="sh-algo"><option>SHA256</option><option>SHA512</option></select></div>
     <button class="btn btn-primary" onclick="createSecHmac()">Create</button><div id="sh-result" class="result"></div></div>
-    <div class="card"><div class="card-header"><div class="card-title">HMAC Keys</div><button class="btn btn-ghost btn-sm" onclick="loadSecHmac()">?</button></div>
+    <div class="card"><div class="card-header"><div class="card-title">HMAC Keys</div><button class="btn btn-ghost btn-sm" onclick="loadSecHmac()">Refresh</button></div>
     <div class="table-wrap"><table><thead><tr><th>Key ID</th><th>Label</th><th>Algorithm</th><th>Created</th></tr></thead>
     <tbody id="sh-tbody"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Click refresh</td></tr></tbody></table></div></div>
   </div>
@@ -8502,23 +8502,23 @@ function adminRouting() {
   <tbody id="rt-tbody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">Click refresh</td></tr></tbody></table></div></div>
 </div>
 <div id="rt-conn" class="tab-pane" data-g="rtsvc">
-  <div class="card"><div class="card-header"><div class="card-title">Connections</div><button class="btn btn-ghost btn-sm" onclick="loadConnections()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Connections</div><button class="btn btn-ghost btn-sm" onclick="loadConnections()">Refresh</button></div>
   <div id="rt-conn-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <div id="rt-rules" class="tab-pane" data-g="rtsvc">
-  <div class="card"><div class="card-header"><div class="card-title">Routing Rules</div><button class="btn btn-ghost btn-sm" onclick="loadRtRules()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Routing Rules</div><button class="btn btn-ghost btn-sm" onclick="loadRtRules()">Refresh</button></div>
   <div id="rt-rules-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <div id="rt-health" class="tab-pane" data-g="rtsvc">
-  <div class="card"><div class="card-header"><div class="card-title">Health Summary</div><button class="btn btn-ghost btn-sm" onclick="loadRtHealth()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Health Summary</div><button class="btn btn-ghost btn-sm" onclick="loadRtHealth()">Refresh</button></div>
   <div id="rt-health-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <div id="rt-traffic" class="tab-pane" data-g="rtsvc">
-  <div class="card"><div class="card-header"><div class="card-title">Traffic</div><button class="btn btn-ghost btn-sm" onclick="loadRtTraffic()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Traffic</div><button class="btn btn-ghost btn-sm" onclick="loadRtTraffic()">Refresh</button></div>
   <div id="rt-traffic-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <div id="rt-log" class="tab-pane" data-g="rtsvc">
-  <div class="card"><div class="card-header"><div class="card-title">Route Log</div><button class="btn btn-ghost btn-sm" onclick="loadRtLog()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Route Log</div><button class="btn btn-ghost btn-sm" onclick="loadRtLog()">Refresh</button></div>
   <div id="rt-log-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <script>
@@ -8566,21 +8566,21 @@ function adminIso8583() {
   </div>
 </div>
 <div id="isosvc-hosts" class="tab-pane" data-g="isosvc">
-  <div class="card"><div class="card-header"><div class="card-title">ISO Hosts</div><button class="btn btn-ghost btn-sm" onclick="loadIsoHosts()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">ISO Hosts</div><button class="btn btn-ghost btn-sm" onclick="loadIsoHosts()">Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>Host ID</th><th>Name</th><th>Endpoint</th><th>Status</th></tr></thead>
   <tbody id="isoh-tbody"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Click refresh</td></tr></tbody></table></div></div>
 </div>
 <div id="isosvc-fail" class="tab-pane" data-g="isosvc">
-  <div class="card"><div class="card-header"><div class="card-title">Failover Config</div><button class="btn btn-ghost btn-sm" onclick="loadIsoFailover()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Failover Config</div><button class="btn btn-ghost btn-sm" onclick="loadIsoFailover()">Refresh</button></div>
   <div id="isof-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <div id="isosvc-msgs" class="tab-pane" data-g="isosvc">
-  <div class="card"><div class="card-header"><div class="card-title">Message Journal</div><button class="btn btn-ghost btn-sm" onclick="loadIsoMsgs()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Message Journal</div><button class="btn btn-ghost btn-sm" onclick="loadIsoMsgs()">Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>ID</th><th>MTI</th><th>Amount</th><th>Status</th><th>Time</th></tr></thead>
   <tbody id="isom-tbody"><tr><td colspan="5" style="text-align:center;color:var(--muted)">Click refresh</td></tr></tbody></table></div></div>
 </div>
 <div id="isosvc-metrics" class="tab-pane" data-g="isosvc">
-  <div class="card"><div class="card-header"><div class="card-title">Metrics</div><button class="btn btn-ghost btn-sm" onclick="loadIsoMetrics()">?</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">Metrics</div><button class="btn btn-ghost btn-sm" onclick="loadIsoMetrics()">Refresh</button></div>
   <div id="isomet-content" style="color:var(--muted);padding:12px;font-size:.85rem">Click refresh</div></div>
 </div>
 <script>
@@ -8607,27 +8607,27 @@ function adminGateway() {
   <div class="card-title" style="margin-bottom:16px">Proxy Route Table</div>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Dashboard Path</th><th>?</th><th>Target</th><th>Host:Port</th><th>Upstream Path</th></tr></thead>
+      <thead><tr><th>Dashboard Path</th><th>Auth</th><th>Target</th><th>Host:Port</th><th>Upstream Path</th></tr></thead>
       <tbody>
-        <tr><td><code>/api/rails/*</code></td><td>?</td><td>Payment Rails</td><td>${RAILS_ORIGIN.replace(/^https?:\/\//, '')}</td><td><code>/rails/*</code></td></tr>
-        <tr><td><code>/api/wallets/accounts</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/ledger/accounts</code></td></tr>
-        <tr><td><code>/api/wallets/entries</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/ledger/entries</code></td></tr>
-        <tr><td><code>/api/wallets/:id/balance</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/ledger/accounts/:id/balance</code></td></tr>
-        <tr><td><code>/api/wallets/holds/*</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/admin/wallet-holds/*</code></td></tr>
-        <tr><td><code>/api/wallets/list</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/admin/wallets</code></td></tr>
-        <tr><td><code>/api/transactions/*</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/transactions/*</code></td></tr>
-        <tr><td><code>/api/transfers/*</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/admin/transfers/*</code></td></tr>
-        <tr><td><code>/api/wallets/:address/*</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/admin/wallets/:address/*</code></td></tr>
-        <tr><td><code>/api/merchants/*</code>, <code>/api/escrows/*</code>, <code>/api/fee-rules</code>, <code>/api/pricing-plans</code>, <code>/api/agents</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td>same path under <code>/admin/*</code></td></tr>
-        <tr><td><code>/api/settlement/*</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/settlement/*</code></td></tr>
-        <tr><td><code>/api/routing-rules/*</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/routes</code></td></tr>
-        <tr><td><code>/api/risk/*</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/fraud/*</code></td></tr>
-        <tr><td><code>/api/auth/*</code>, <code>/api/security/*</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/network/*</code></td></tr>
-        <tr><td><code>/api/ipwhitelist/*</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/network/ip-whitelist/*</code></td></tr>
-        <tr><td><code>/api/audit/*</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td><code>/admin/audit-logs</code></td></tr>
-        <tr><td><code>/api/&lt;any other&gt;</code></td><td>?</td><td>API</td><td>${apiAddr}</td><td>pass-through, <code>/api</code> prefix stripped</td></tr>
-        <tr><td><code>/api/platform/banks/*</code></td><td>?</td><td>Console</td><td>${PORT}</td><td>in-memory bank store</td></tr>
-        <tr><td><code>/api/health-all</code></td><td>?</td><td>Console</td><td>${PORT}</td><td>internal health check</td></tr>
+        <tr><td><code>/api/rails/*</code></td><td>OK</td><td>Payment Rails</td><td>${RAILS_ORIGIN.replace(/^https?:\/\//, '')}</td><td><code>/rails/*</code></td></tr>
+        <tr><td><code>/api/wallets/accounts</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/ledger/accounts</code></td></tr>
+        <tr><td><code>/api/wallets/entries</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/ledger/entries</code></td></tr>
+        <tr><td><code>/api/wallets/:id/balance</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/ledger/accounts/:id/balance</code></td></tr>
+        <tr><td><code>/api/wallets/holds/*</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/admin/wallet-holds/*</code></td></tr>
+        <tr><td><code>/api/wallets/list</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/admin/wallets</code></td></tr>
+        <tr><td><code>/api/transactions/*</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/transactions/*</code></td></tr>
+        <tr><td><code>/api/transfers/*</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/admin/transfers/*</code></td></tr>
+        <tr><td><code>/api/wallets/:address/*</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/admin/wallets/:address/*</code></td></tr>
+        <tr><td><code>/api/merchants/*</code>, <code>/api/escrows/*</code>, <code>/api/fee-rules</code>, <code>/api/pricing-plans</code>, <code>/api/agents</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td>same path under <code>/admin/*</code></td></tr>
+        <tr><td><code>/api/settlement/*</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/settlement/*</code></td></tr>
+        <tr><td><code>/api/routing-rules/*</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/routes</code></td></tr>
+        <tr><td><code>/api/risk/*</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/fraud/*</code></td></tr>
+        <tr><td><code>/api/auth/*</code>, <code>/api/security/*</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/network/*</code></td></tr>
+        <tr><td><code>/api/ipwhitelist/*</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/network/ip-whitelist/*</code></td></tr>
+        <tr><td><code>/api/audit/*</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td><code>/admin/audit-logs</code></td></tr>
+        <tr><td><code>/api/&lt;any other&gt;</code></td><td>OK</td><td>API</td><td>${apiAddr}</td><td>pass-through, <code>/api</code> prefix stripped</td></tr>
+        <tr><td><code>/api/platform/banks/*</code></td><td>OK</td><td>Console</td><td>${PORT}</td><td>in-memory bank store</td></tr>
+        <tr><td><code>/api/health-all</code></td><td>OK</td><td>Console</td><td>${PORT}</td><td>internal health check</td></tr>
       </tbody>
     </table>
   </div>
@@ -9325,6 +9325,17 @@ function apiConnectivityPage() {
   </div>
 </div>
 </div>
+<script>
+function aciTab(id,el){document.querySelectorAll('[data-g="apicon"].tab').forEach(function(t){t.classList.remove('active');});document.querySelectorAll('[data-g="apicon"].tab-pane').forEach(function(p){p.classList.remove('active');});if(el)el.classList.add('active');var pane=document.getElementById(id);if(pane)pane.classList.add('active');if(id==='apicon-keys')acLoadKeys();if(id==='apicon-connections')acRenderConns();}
+function acGenerateKey(){var label=document.getElementById('ac-key-label').value.trim();var scope=document.getElementById('ac-key-scope').value;var exp=document.getElementById('ac-key-exp').value;if(!label){toast('Enter a key label','err');return;}var body={label:label,scope:scope};if(exp)body.expiryDays=parseInt(exp);api('POST','/security/hmac/keys',body).then(function(r){var el=document.getElementById('ac-key-result');if(r.ok){var d=r.data.data||r.data;el.className='result show ok';el.textContent='KEY CREATED\n\nKey ID: '+(d.clientId||d.client_id||d.id||'')+'\nSecret: '+(d.secret||d.hmacSecret||'see key list')+'\n\nSave the secret - shown once only.';toast('Key created','ok');acLoadKeys();}else{el.className='result show err';el.textContent='Error: '+(r.data&&r.data.error&&r.data.error.message||'Failed');}});}
+function acLoadKeys(){api('GET','/security/hmac/keys').then(function(r){var rows=(r.data.data||r.data||[]).map(function(k){return '<tr><td><code>'+(k.clientId||k.client_id||k.id||'')+'</code></td><td>'+(k.label||'')+'</td><td>'+(k.createdAt?new Date(k.createdAt).toLocaleDateString():'')+'</td><td><button class="btn btn-danger btn-sm" onclick="acRevokeKey(\''+k.id+'\')">Revoke</button></td></tr>';}).join('');var el=document.getElementById('ac-keys-tbody');if(el)el.innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px">No keys yet</td></tr>';});}
+function acRevokeKey(id){if(!confirm('Revoke this key?'))return;api('DELETE','/security/hmac/keys/'+id).then(function(r){toast(r.ok?'Revoked':'Failed',r.ok?'ok':'err');if(r.ok)acLoadKeys();});}
+function acShowAddConn(){var f=document.getElementById('ac-add-conn-form');if(f)f.style.display=f.style.display==='none'?'block':'none';}
+function acSaveConn(){var name=document.getElementById('ac-conn-name').value.trim();var url=document.getElementById('ac-conn-url').value.trim();if(!name||!url){toast('Name and URL required','err');return;}var conns=JSON.parse(localStorage.getItem('ac_connections')||'[]');conns.push({id:Date.now(),name:name,type:document.getElementById('ac-conn-type').value,url:url,ip:document.getElementById('ac-conn-ip').value.trim(),keyId:document.getElementById('ac-conn-our-key').value.trim(),notes:document.getElementById('ac-conn-notes').value.trim(),createdAt:new Date().toISOString()});localStorage.setItem('ac_connections',JSON.stringify(conns));acRenderConns();document.getElementById('ac-add-conn-form').style.display='none';toast('Connection saved','ok');}
+function acRenderConns(){var conns=JSON.parse(localStorage.getItem('ac_connections')||'[]');var rows=conns.map(function(c){var b=c.type==='bank'?'badge-blue':c.type==='private'?'badge-yellow':'badge-gray';return '<tr><td><strong>'+c.name+'</strong></td><td><span class="badge '+b+'">'+c.type.toUpperCase()+'</span></td><td><code style="font-size:.75rem">'+c.url+'</code></td><td><code>'+(c.ip||'&mdash;')+'</code></td><td><code>'+(c.keyId||'&mdash;')+'</code></td><td><span class="badge badge-green">ACTIVE</span></td><td><button class="btn btn-danger btn-sm" onclick="acDelConn('+c.id+')">Remove</button></td></tr>';}).join('');var el=document.getElementById('ac-conn-tbody');if(el)el.innerHTML=rows||'<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:16px">No connections yet</td></tr>';}
+function acDelConn(id){var conns=JSON.parse(localStorage.getItem('ac_connections')||'[]').filter(function(c){return c.id!==id;});localStorage.setItem('ac_connections',JSON.stringify(conns));acRenderConns();toast('Removed','ok');}
+function acTest(){var kid=document.getElementById('ac-test-kid').value.trim();var sec=document.getElementById('ac-test-sec').value.trim();var meth=document.getElementById('ac-test-meth').value;var path=document.getElementById('ac-test-path').value.trim()||'/health';var body=document.getElementById('ac-test-body').value.trim();var el=document.getElementById('ac-test-result');if(!kid||!sec){toast('Enter Key ID and Secret','err');return;}el.className='result show';el.textContent='Signing and sending...';var ts=Math.floor(Date.now()/1000).toString();var enc=new TextEncoder();crypto.subtle.digest('SHA-256',enc.encode(body)).then(function(buf){var bh=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');var ss=meth+'\n'+path+'\n'+ts+'\n'+bh;return crypto.subtle.importKey('raw',enc.encode(sec),{name:'HMAC',hash:'SHA-256'},false,['sign']).then(function(k){return crypto.subtle.sign('HMAC',k,enc.encode(ss));}).then(function(sig){var signature=Array.from(new Uint8Array(sig)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');var base=window.__API_URL__||'http://localhost:9009';var opts={method:meth,headers:{'Content-Type':'application/json','x-primestack-key-id':kid,'x-primestack-timestamp':ts,'x-primestack-signature':signature}};if(meth!=='GET'&&body)opts.body=body;return fetch(base+path,opts);}).then(function(resp){return resp.text().then(function(txt){el.className='result show '+(resp.ok?'ok':'err');el.textContent='HTTP '+resp.status+'\n\n'+txt;});});}).catch(function(e){el.className='result show err';el.textContent='Error: '+e.message;});}
+</script>
 `);
 }
 function aciTab(id,el){document.querySelectorAll('[data-g="apicon"].tab').forEach(function(t){t.classList.remove('active');});document.querySelectorAll('[data-g="apicon"].tab-pane').forEach(function(p){p.classList.remove('active');});if(el)el.classList.add('active');var pane=document.getElementById(id);if(pane)pane.classList.add('active');}
@@ -9790,7 +9801,7 @@ function wiseVirtualBankPage() {
 <div class="card" style="margin-bottom:20px;border-color:var(--accent-border);background:var(--accent-bg)">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
     <div>
-      <div class="card-title" style="margin:0;color:var(--accent)">?? WISE VIRTUAL BALANCE - REAL TIME</div>
+      <div class="card-title" style="margin:0;color:var(--accent)">WISE VIRTUAL BALANCE - REAL TIME</div>
       <div class="card-sub" style="margin:2px 0 0">Live balance from Wise API</div>
     </div>
     <div style="text-align:right">
@@ -9801,7 +9812,7 @@ function wiseVirtualBankPage() {
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:.78rem">
     <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Source</div><div style="margin-top:3px;font-weight:600">Wise API (Real-time)</div></div>
     <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Last Updated</div><div style="margin-top:3px" id="wise-balance-time">...</div></div>
-    <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Refresh</div><button class="btn btn-primary btn-xs" style="margin-top:3px" onclick="wiseLoadBalance()">? Refresh</button></div>
+    <div><div style="color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em">Refresh</div><button class="btn btn-primary btn-xs" style="margin-top:3px" onclick="wiseLoadBalance()">Refresh</button></div>
   </div>
 </div>
 
@@ -9828,14 +9839,14 @@ function wiseVirtualBankPage() {
   <div class="tab active" data-g="wise" data-t="wise-status" onclick="wiseTab('wise-status',this)">Status &amp; Subscription</div>
   <div class="tab" data-g="wise" data-t="wise-provision" onclick="wiseTab('wise-provision',this)">Provision Account</div>
   <div class="tab" data-g="wise" data-t="wise-list" onclick="wiseTab('wise-list',this)">My Accounts</div>
-  <div class="tab" data-g="wise" data-t="wise-payout" onclick="wiseTab('wise-payout',this)">?? Send Payout</div>
+  <div class="tab" data-g="wise" data-t="wise-payout" onclick="wiseTab('wise-payout',this)">Send Payout</div>
 </div>
 
 <div id="wise-status" class="tab-pane active" data-g="wise">
   <div class="card">
     <div class="card-header">
       <div><div class="card-title">Wise Configuration</div><div class="card-sub">Live status of the Wise integration on this server</div></div>
-      <button class="btn btn-ghost btn-sm" onclick="wiseLoadConfig()">? Refresh</button>
+      <button class="btn btn-ghost btn-sm" onclick="wiseLoadConfig()">Refresh</button>
     </div>
     <div id="wise-config-body" class="card-body"><div style="color:var(--muted)">Loading...</div></div>
   </div>
@@ -9868,7 +9879,7 @@ function wiseVirtualBankPage() {
   <div class="card">
     <div class="card-header">
       <div><div class="card-title">Provisioned Virtual Accounts</div><div class="card-sub">Receiving accounts created via Wise</div></div>
-      <button class="btn btn-ghost btn-sm" onclick="wiseLoadList()">? Refresh</button>
+      <button class="btn btn-ghost btn-sm" onclick="wiseLoadList()">Refresh</button>
     </div>
     <div id="wise-list-body" class="card-body"><div style="color:var(--muted)">Enter a wallet address above and provision an account, then list it here.</div></div>
   </div>
@@ -9960,7 +9971,7 @@ wiseLoadConfig();
 
 <div id="wise-payout" class="tab-pane" data-g="wise">
   <div class="card" style="max-width:600px">
-    <div class="card-title" style="margin-bottom:16px">?? Send Wise Payout</div>
+    <div class="card-title" style="margin-bottom:16px">Send Wise Payout</div>
     <div class="card-sub" style="margin-bottom:16px">Send funds from your Wise balance to an external bank account.</div>
     
     <div class="form-row">
@@ -9980,7 +9991,7 @@ wiseLoadConfig();
     <div class="form-group"><label>Bank Name</label><input id="wise-p-bank-name" placeholder="ICICI Bank"></div>
     
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="wisePayout()">
-      ?? Send Payout
+Send Payout
     </button>
     <div id="wise-payout-result" class="result"></div>
   </div>
@@ -10009,7 +10020,7 @@ function wiseLoadBalance() {
     document.getElementById('wise-balance-display').textContent = '...';
     wiseToast('Failed: ' + e.message, 'err');
   }).finally(function() {
-    if(btn) { btn.disabled = false; btn.textContent = '? Refresh'; }
+    if(btn) { btn.disabled = false; btn.textContent = 'Refresh'; }
   });
 }
 
@@ -10082,7 +10093,7 @@ function wisePayout() {
     res.textContent = 'Error: ' + e.message;
     wiseToast('Error: ' + e.message, 'err');
   }).finally(function() {
-    if(btn) { btn.disabled = false; btn.textContent = '?? Send Payout'; }
+    if(btn) { btn.disabled = false; btn.textContent = 'Send Payout'; }
   });
 }
 </script>`);
@@ -10119,18 +10130,18 @@ function serverFundsPage() {
     <div class="stat-lbl">M1 Server</div>
   </div>
   <div style="display:flex;align-items:center">
-    <button class="btn btn-ghost btn-sm" onclick="sfRefreshAll()">? Refresh All</button>
+    <button class="btn btn-ghost btn-sm" onclick="sfRefreshAll()">Refresh All</button>
   </div>
 </div>
 
 <!-- Server fund source tabs -->
 <div class="tabs">
-  <div class="tab active"   data-g="sf" data-t="sf-global">?? Global Server</div>
-  <div class="tab"          data-g="sf" data-t="sf-visa">?? Visa Server Funds</div>
-  <div class="tab"          data-g="sf" data-t="sf-m1">?? M1 Server</div>
-  <div class="tab"          data-g="sf" data-t="sf-m1funds">?? M1 Funds</div>
-  <div class="tab"          data-g="sf" data-t="sf-globalbal">?? Global Server Balance</div>
-  <div class="tab"          data-g="sf" data-t="sf-history">?? History</div>
+  <div class="tab active"   data-g="sf" data-t="sf-global">Global Server</div>
+  <div class="tab"          data-g="sf" data-t="sf-visa">Visa Server Funds</div>
+  <div class="tab"          data-g="sf" data-t="sf-m1">M1 Server</div>
+  <div class="tab"          data-g="sf" data-t="sf-m1funds">M1 Funds</div>
+  <div class="tab"          data-g="sf" data-t="sf-globalbal">Global Server Balance</div>
+  <div class="tab"          data-g="sf" data-t="sf-history">History</div>
 </div>
 
 <!-- +----------------------------------------------------------+
@@ -10139,7 +10150,7 @@ function serverFundsPage() {
 <div id="sf-global" class="tab-pane active" data-g="sf">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">?? Global Server Fund Load</div>
+    <div class="card-title" style="margin-bottom:4px">Global Server Fund Load</div>
     <div class="card-sub" style="margin-bottom:16px">Load funds from the global settlement server into your platform reserve. Requires Global Server credentials.</div>
 
     <div class="form-row">
@@ -10194,7 +10205,7 @@ function serverFundsPage() {
     </div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="sfGlobalLoad()">
-      ?? Load from Global Server
+Load from Global Server
     </button>
     <div id="gs-result" class="result"></div>
   </div>
@@ -10231,7 +10242,7 @@ function serverFundsPage() {
 <div id="sf-visa" class="tab-pane" data-g="sf">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">?? Visa Server Fund Load</div>
+    <div class="card-title" style="margin-bottom:4px">Visa Server Fund Load</div>
     <div class="card-sub" style="margin-bottom:16px">Receive clearing and settlement funds from the Visa network. Requires Visa Settlement Service (VSS) credentials.</div>
 
     <div class="form-row">
@@ -10295,18 +10306,18 @@ function serverFundsPage() {
     <div class="form-group"><label>Notes</label><input id="vs-notes" placeholder="Daily Visa clearing settlement..."></div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px;background:#1d4ed8" onclick="sfVisaLoad()">
-      ?? Load Visa Settlement Funds
+Load Visa Settlement Funds
     </button>
     <div id="vs-result" class="result"></div>
   </div>
   <div class="card">
     <div class="card-title">Visa Network Settlement Info</div>
     <div style="font-size:.82rem;line-height:2.2;margin-bottom:16px">
-      <div>?? <strong>VSS File</strong> ... Visa Settlement Service batch file</div>
-      <div>?? <strong>VMID</strong> ... Your 12-digit Visa Merchant ID</div>
-      <div>?? <strong>Auth</strong> ... Visa API OAuth2 + mTLS certificate</div>
-      <div>? <strong>T+0</strong> ... Funds available same business day</div>
-      <div>?? <strong>Via</strong> ... Fed Settlement Bank ? Platform</div>
+      <div><strong>VSS File</strong> ... Visa Settlement Service batch file</div>
+      <div><strong>VMID</strong> ... Your 12-digit Visa Merchant ID</div>
+      <div><strong>Auth</strong> ... Visa API OAuth2 + mTLS certificate</div>
+      <div><strong>T+0</strong> ... Funds available same business day</div>
+      <div><strong>Via</strong> ... Fed Settlement Bank to Platform</div>
     </div>
     <div style="padding:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-size:.78rem;color:#1e40af">
       <strong>Visa Settlement Flow:</strong><br>
@@ -10331,11 +10342,11 @@ function serverFundsPage() {
 <div id="sf-m1" class="tab-pane" data-g="sf">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">?? M1 Server Fund Receipt</div>
+    <div class="card-title" style="margin-bottom:4px">M1 Server Fund Receipt</div>
     <div class="card-sub" style="margin-bottom:16px">Record funds received from an external private banking M1 server into the platform ledger. The external M1 server initiates the transfer ... your treasury officer verifies receipt and records it here.</div>
 
     <div style="padding:10px 14px;background:#fef9c3;border:1px solid #fde047;border-radius:8px;font-size:.78rem;color:#713f12;margin-bottom:16px">
-      ?? <strong>Important:</strong> These funds come FROM an external private banking server (not PrimeStack). Only record after the external M1 server confirms the transfer and your treasury team independently verifies it.
+<strong>Important:</strong> These funds come FROM an external private banking server (not PrimeStack). Only record after the external M1 server confirms the transfer and your treasury team independently verifies it.
     </div>
 
     <div class="form-row">
@@ -10393,7 +10404,7 @@ function serverFundsPage() {
     <div class="form-group"><label>Verification Notes *</label><input id="m1s-notes" placeholder="Verified via: bank statement / SWIFT confirmation / banker call..."></div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px;background:#0891b2" onclick="sfM1Load()">
-      ?? Record M1 Fund Receipt
+Record M1 Fund Receipt
     </button>
     <div id="m1s-result" class="result"></div>
   </div>
@@ -10413,15 +10424,15 @@ function serverFundsPage() {
 
     <div style="padding:12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;font-size:.78rem;color:#0c4a6e;margin-bottom:12px">
       <strong>M1 External Server Details:</strong><br>
-      ?? Auth: API Key + Secret Token (HMAC-SHA512) ... provided by sender<br>
-      ?? Protocol: ISO 20022 over mTLS<br>
-      ? Settlement: Real-time gross settlement (RTGS)<br>
-      ?? Min Transfer: $10,000 USD equivalent<br>
-      ?? Max per Tx: $50,000,000 USD
+Auth: API Key + Secret Token (HMAC-SHA512) ... provided by sender<br>
+Protocol: ISO 20022 over mTLS<br>
+Settlement: Real-time gross settlement (RTGS)<br>
+Min Transfer: $10,000 USD equivalent<br>
+Max per Tx: $50,000,000 USD
     </div>
 
     <div style="padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:.78rem;color:#7f1d1d;margin-bottom:12px">
-      <strong>?? This is NOT PrimeStack's M1 server</strong><br>
+      <strong>This is NOT PrimeStack's M1 server</strong><br>
       The funds originate from an external private banking server operated by the sender's institution. PrimeStack records the receipt ... it does not hold the sender's server credentials.
     </div>
 
@@ -10451,7 +10462,7 @@ function serverFundsPage() {
 <div id="sf-m1funds" class="tab-pane" data-g="sf">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">?? M1 Funds ... Direct Transfer</div>
+    <div class="card-title" style="margin-bottom:4px">M1 Funds ... Direct Transfer</div>
     <div class="card-sub" style="margin-bottom:16px">Direct M1 wallet-to-platform transfer. Use when a banker or institution sends funds directly from their M1 wallet to the platform. No server auth required ... provide the M1 transaction confirmation.</div>
 
     <div class="form-row">
@@ -10502,21 +10513,21 @@ function serverFundsPage() {
     <div class="form-group"><label>Notes</label><input id="m1f-notes" placeholder="Additional context, ticket number..."></div>
 
     <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px;background:#0891b2" onclick="sfM1Funds()">
-      ?? Receive M1 Funds
+Receive M1 Funds
     </button>
     <div id="m1f-result" class="result"></div>
   </div>
   <div class="card">
     <div class="card-title">M1 Funds ... What to Collect</div>
     <div style="font-size:.82rem;line-height:2.4;margin-bottom:16px">
-      <div>?? <strong>M1 Wallet ID</strong> ... starts with <code>M1W-</code></div>
-      <div>?? <strong>Confirmation #</strong> ... M1 sends via email/SMS</div>
-      <div>#?? <strong>Tx Hash</strong> ... for on-chain M1 transfers</div>
-      <div>?? <strong>Account Holder</strong> ... full legal name on M1</div>
-      <div>?? <strong>Date + Time</strong> ... when M1 confirms the send</div>
+      <div><strong>M1 Wallet ID</strong> ... starts with <code>M1W-</code></div>
+      <div><strong>Confirmation #</strong> ... M1 sends via email/SMS</div>
+      <div><strong>Tx Hash</strong> ... for on-chain M1 transfers</div>
+      <div><strong>Account Holder</strong> ... full legal name on M1</div>
+      <div><strong>Date + Time</strong> ... when M1 confirms the send</div>
     </div>
     <div style="padding:12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;font-size:.78rem;color:#0c4a6e;margin-bottom:12px">
-      <strong>? Verification Required</strong><br>
+      <strong>Verification Required</strong><br>
       Before crediting, verify the M1 confirmation number matches the actual M1 transaction. Platform does NOT auto-pull ... this is a manual confirmation step.
     </div>
     <div style="padding:12px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;font-size:.78rem">
@@ -10534,15 +10545,15 @@ function serverFundsPage() {
 <div id="sf-globalbal" class="tab-pane" data-g="sf">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title" style="margin-bottom:4px">?? Global Server Balance</div>
+    <div class="card-title" style="margin-bottom:4px">Global Server Balance</div>
     <div class="card-sub" style="margin-bottom:16px">Query the live balance on the global server for any account or currency. Also check Visa and M1 server balances.</div>
 
     <div class="form-row">
       <div class="form-group"><label>Server</label>
         <select id="gb-server">
-          <option value="global">?? Global Server</option>
-          <option value="visa">?? Visa VSS</option>
-          <option value="m1">?? M1 Server</option>
+          <option value="global">Global Server</option>
+          <option value="visa">Visa VSS</option>
+          <option value="m1">M1 Server</option>
         </select>
       </div>
       <div class="form-group"><label>Currency</label>
@@ -10558,7 +10569,7 @@ function serverFundsPage() {
     </div>
 
     <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px" onclick="sfCheckBalance()">
-      ?? Check Server Balance
+Check Server Balance
     </button>
     <div id="gb-result" class="result" style="max-height:none;margin-top:12px"></div>
   </div>
@@ -10572,7 +10583,7 @@ function serverFundsPage() {
           <tbody id="gb-platform-tbody"><tr><td colspan="3" style="text-align:center;color:var(--muted)">Loading...</td></tr></tbody>
         </table>
       </div>
-      <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="sfLoadPlatformBalances()">? Refresh</button>
+      <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="sfLoadPlatformBalances()">Refresh</button>
     </div>
 
     <div class="card" style="margin-top:12px">
@@ -10594,7 +10605,7 @@ function serverFundsPage() {
 <div class="card" style="margin-top:16px">
   <div class="card-header">
     <div class="card-title">Server Fund Load History</div>
-    <button class="btn btn-ghost btn-sm" onclick="sfLoadHistory()">? Refresh</button>
+    <button class="btn btn-ghost btn-sm" onclick="sfLoadHistory()">Refresh</button>
   </div>
   <div class="table-wrap">
     <table>
@@ -10739,7 +10750,7 @@ function sfGlobalLoad() {
     el.className = 'result show '+(r.ok?'ok':'err');
     el.textContent = JSON.stringify(r.data, null, 2);
     if (r.ok) {
-      sfToast('? Loaded '+currency+' '+parseFloat(amount).toLocaleString()+' from Global Server '+node,'ok');
+      sfToast('Loaded '+currency+' '+parseFloat(amount).toLocaleString()+' from Global Server '+node,'ok');
       api('POST','/audit/events',{actorType:'ADMIN',eventType:'GLOBAL_SERVER_LOAD',
         description:'Global server load ref:'+ref, actorId:auth,
         metadata:meta}).catch(function(){});
@@ -10749,10 +10760,10 @@ function sfGlobalLoad() {
     } else {
       sfToast('Load failed: '+((r.data.error&&r.data.error.message)||'check fields'),'err');
     }
-    if (btn) { btn.disabled=false; btn.textContent='?? Load from Global Server'; }
+    if (btn) { btn.disabled=false; btn.textContent='Load from Global Server'; }
   }).catch(function(e) {
     sfToast('Network error: '+e.message,'err');
-    if (btn) { btn.disabled=false; btn.textContent='?? Load from Global Server'; }
+    if (btn) { btn.disabled=false; btn.textContent='Load from Global Server'; }
   });
 }
 
@@ -10795,17 +10806,17 @@ function sfVisaLoad() {
     el.className = 'result show '+(r.ok?'ok':'err');
     el.textContent = JSON.stringify(r.data, null, 2);
     if (r.ok) {
-      sfToast('? Visa settlement loaded: '+currency+' '+parseFloat(amount).toLocaleString(),'ok');
+      sfToast('Visa settlement loaded: '+currency+' '+parseFloat(amount).toLocaleString(),'ok');
       api('POST','/audit/events',{actorType:'ADMIN',eventType:'VISA_SETTLEMENT_LOAD',
         description:'Visa settlement ref:'+ref, actorId:auth, metadata:meta}).catch(function(){});
       sfRefreshAll(); sfLoadHistory();
     } else {
       sfToast('Failed: '+((r.data.error&&r.data.error.message)||'check fields'),'err');
     }
-    if (btn) { btn.disabled=false; btn.textContent='?? Load Visa Settlement Funds'; }
+    if (btn) { btn.disabled=false; btn.textContent='Load Visa Settlement Funds'; }
   }).catch(function(e) {
     sfToast('Network error: '+e.message,'err');
-    if (btn) { btn.disabled=false; btn.textContent='?? Load Visa Settlement Funds'; }
+    if (btn) { btn.disabled=false; btn.textContent='Load Visa Settlement Funds'; }
   });
 }
 
@@ -10847,17 +10858,17 @@ function sfM1Load() {
     el.className = 'result show '+(r.ok?'ok':'err');
     el.textContent = JSON.stringify(r.data, null, 2);
     if (r.ok) {
-      sfToast('? M1 load complete: '+currency+' '+parseFloat(amount).toLocaleString(),'ok');
+      sfToast('M1 load complete: '+currency+' '+parseFloat(amount).toLocaleString(),'ok');
       api('POST','/audit/events',{actorType:'ADMIN',eventType:'M1_SERVER_LOAD',
         description:'M1 server load ref:'+ref, actorId:auth, metadata:meta}).catch(function(){});
       sfRefreshAll(); sfLoadHistory();
     } else {
       sfToast('Failed: '+((r.data.error&&r.data.error.message)||'check fields'),'err');
     }
-    if (btn) { btn.disabled=false; btn.textContent='?? Load from M1 Server'; }
+    if (btn) { btn.disabled=false; btn.textContent='Load from M1 Server'; }
   }).catch(function(e) {
     sfToast('Network error: '+e.message,'err');
-    if (btn) { btn.disabled=false; btn.textContent='?? Load from M1 Server'; }
+    if (btn) { btn.disabled=false; btn.textContent='Load from M1 Server'; }
   });
 }
 
@@ -10901,7 +10912,7 @@ function sfM1Funds() {
     el.className = 'result show '+(r.ok?'ok':'err');
     el.textContent = JSON.stringify(r.data, null, 2);
     if (r.ok) {
-      sfToast('? M1 funds received: '+currency+' '+parseFloat(amount).toLocaleString()+' from '+name,'ok');
+      sfToast('M1 funds received: '+currency+' '+parseFloat(amount).toLocaleString()+' from '+name,'ok');
       api('POST','/audit/events',{actorType:'ADMIN',eventType:'M1_FUNDS_RECEIVED',
         description:'M1 direct fund receipt from '+wallet, actorId:auth, metadata:meta}).catch(function(){});
       document.getElementById('m1f-conf').value='';
@@ -10909,10 +10920,10 @@ function sfM1Funds() {
     } else {
       sfToast('Failed: '+((r.data.error&&r.data.error.message)||'check fields'),'err');
     }
-    if (btn) { btn.disabled=false; btn.textContent='?? Receive M1 Funds'; }
+    if (btn) { btn.disabled=false; btn.textContent='Receive M1 Funds'; }
   }).catch(function(e) {
     sfToast('Network error: '+e.message,'err');
-    if (btn) { btn.disabled=false; btn.textContent='?? Receive M1 Funds'; }
+    if (btn) { btn.disabled=false; btn.textContent='Receive M1 Funds'; }
   });
 }
 
@@ -10981,10 +10992,10 @@ function sfLoadHistory() {
       var d = typeof e.details === 'string' ? JSON.parse(e.details||'{}') : e.details||{};
       var meta = Object.assign({}, m, d);
       var source = {
-        'GLOBAL_SERVER_LOAD': '?? Global Server',
-        'VISA_SETTLEMENT_LOAD': '?? Visa Server',
-        'M1_SERVER_LOAD': '?? M1 Server',
-        'M1_FUNDS_RECEIVED': '?? M1 Funds'
+        'GLOBAL_SERVER_LOAD': 'Global Server',
+        'VISA_SETTLEMENT_LOAD': 'Visa Server',
+        'M1_SERVER_LOAD': 'M1 Server',
+        'M1_FUNDS_RECEIVED': 'M1 Funds'
       }[e.event_type] || e.event_type;
       return '<tr>'
         +'<td style="font-size:.72rem">'+new Date(e.created_at||Date.now()).toLocaleString()+'</td>'
@@ -11190,7 +11201,7 @@ async function _doPing(inputId,outId){const ip=document.getElementById(inputId).
 function _renderIpPing(el,d){if(!d||!d.results){el.innerHTML=err(d||{});return;}const rows=d.results;const s=d.summary||{};const head='<div style="font-size:.78rem;color:var(--muted);margin-bottom:8px">'+s.total+' sender(s) probed on port(s) '+(s.ports||[]).join('/')+' ... '+s.reachable+' reachable, '+s.unreachable+' unreachable'+(s.avgLatencyMs!=null?' ... avg '+(s.avgLatencyMs)+' ms':'')+(s.callbacksConfigured!=null?' ... '+s.notified+' notice(s) delivered to '+s.callbacksConfigured+' callback(s)':'')+'</div>';const body=rows.map(function(x){var ok=x.reachable;var badge=ok?'<span class="badge badge-green">REACHABLE</span>':'<span class="badge badge-red">UNREACHABLE</span>';var detail=ok?('port '+x.port+' ... '+x.latencyMs+' ms'):(x.error||'unreachable');var notice=x.notified?'<span class="badge badge-green">DELIVERED'+(x.notifyStatus!=null?' '+x.notifyStatus:'')+'</span>':'<span class="badge badge-red">'+(x.notifyError==='NO_CALLBACK_URL'?'NO CALLBACK':'NOT DELIVERED')+'</span>';var noticeDetail=x.callbackUrl?escapeHtml(x.callbackUrl)+(x.notifyError&&x.notifyError!=='NO_CALLBACK_URL'?' ... '+escapeHtml(x.notifyError):''):'No callback URL on this entry';return '<tr><td style="padding:7px 8px;font-family:monospace">'+escapeHtml(x.ip)+'</td><td style="padding:7px 8px">'+badge+'</td><td style="padding:7px 8px;font-size:.74rem;color:var(--muted)">'+escapeHtml(detail)+'</td><td style="padding:7px 8px;font-size:.72rem">'+notice+'<div style="color:var(--muted);font-size:.68rem;word-break:break-all">'+noticeDetail+'</div></td><td style="padding:7px 8px;font-size:.72rem;color:var(--muted)">'+escapeHtml(x.note||'')+'</td></tr>';}).join('');el.innerHTML=head+'<div class="card" style="padding:0;overflow:hidden"><table style="width:100%;border-collapse:collapse;font-size:.8rem"><thead><tr style="background:var(--surf2)"><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">IP</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Status</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Detail</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Sender notice</th><th style="padding:7px 8px;text-align:left;font-size:.65rem;text-transform:uppercase;color:var(--muted)">Note</th></tr></thead><tbody>'+body+'</tbody></table></div>';}
 window.t2ePingIp=async function(){const ip=document.getElementById('t2e-ip-ping-in').value.trim();if(!ip){toast('Enter a sender IP','err');return;}const el=document.getElementById('t2e-ip-ping-out');el.innerHTML='<div style="color:var(--muted);font-size:.8rem;padding:8px 0">Pinging '+ip+'...</div>';const r=await go('POST','/t2t/whitelist/ping',{ip});if(r.ok)_renderIpPing(el,r.d.data);else el.innerHTML=err(r.d);};
 window.t2ePingSenders=async function(){const el=document.getElementById('t2e-ip-ping-out');el.innerHTML='<div style="color:var(--muted);font-size:.8rem;padding:8px 0">Pinging all whitelisted senders...</div>';const r=await go('POST','/t2t/whitelist/ping',{});if(r.ok)_renderIpPing(el,r.d.data);else el.innerHTML=err(r.d);};
-window.t2eTx=async function(){const src=document.getElementById('t2e-src').value.trim(),dst=document.getElementById('t2e-dst').value.trim(),amt=document.getElementById('t2e-amt').value.trim(),cur=document.getElementById('t2e-cur').value,desc=document.getElementById('t2e-desc').value.trim();if(!src||!amt){toast('Source terminal and amount required','err');return;}const r=await go('POST','/t2t/transfer',{sourceId:src,destId:dst,amount:amt,currency:cur,description:desc||undefined});const el=document.getElementById('t2e-tx-out');if(r.ok&&r.d.data){const d=r.d.data;el.innerHTML='<div style="margin-top:12px;padding:16px;background:var(--success-bg,rgba(24,116,58,.1));border:1px solid var(--success);border-radius:8px"><strong style="font-size:.95rem">? '+d.reference+' ... COMPLETED</strong><br><br><table style="font-size:.82rem;border-collapse:collapse"><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Amount</td><td><strong>'+d.amount+' '+d.currency+'</strong></td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">From</td><td>'+d.sourceId+'</td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">To</td><td>'+d.destId+'</td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Your balance</td><td><strong>'+d.destBalance+' '+d.currency+'</strong></td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Journal</td><td style="font-family:monospace;font-size:.72rem">'+d.journalEntryRef+'</td></tr></table></div>';toast('Transfer completed','ok');}else{el.innerHTML='<div style="margin-top:8px;padding:12px;background:rgba(181,9,9,.08);border:1px solid var(--danger);border-radius:8px;font-size:.82rem">'+JSON.stringify(r.d.error||r.d)+'</div>';}};
+window.t2eTx=async function(){const src=document.getElementById('t2e-src').value.trim(),dst=document.getElementById('t2e-dst').value.trim(),amt=document.getElementById('t2e-amt').value.trim(),cur=document.getElementById('t2e-cur').value,desc=document.getElementById('t2e-desc').value.trim();if(!src||!amt){toast('Source terminal and amount required','err');return;}const r=await go('POST','/t2t/transfer',{sourceId:src,destId:dst,amount:amt,currency:cur,description:desc||undefined});const el=document.getElementById('t2e-tx-out');if(r.ok&&r.d.data){const d=r.d.data;el.innerHTML='<div style="margin-top:12px;padding:16px;background:var(--success-bg,rgba(24,116,58,.1));border:1px solid var(--success);border-radius:8px"><strong style="font-size:.95rem">'+d.reference+' ... COMPLETED</strong><br><br><table style="font-size:.82rem;border-collapse:collapse"><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Amount</td><td><strong>'+d.amount+' '+d.currency+'</strong></td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">From</td><td>'+d.sourceId+'</td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">To</td><td>'+d.destId+'</td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Your balance</td><td><strong>'+d.destBalance+' '+d.currency+'</strong></td></tr><tr><td style="color:var(--muted);padding:3px 16px 3px 0">Journal</td><td style="font-family:monospace;font-size:.72rem">'+d.journalEntryRef+'</td></tr></table></div>';toast('Transfer completed','ok');}else{el.innerHTML='<div style="margin-top:8px;padding:12px;background:rgba(181,9,9,.08);border:1px solid var(--danger);border-radius:8px;font-size:.82rem">'+JSON.stringify(r.d.error||r.d)+'</div>';}};
 window.t2eHistLoad=async function(){const tid=document.getElementById('t2e-hist-in').value.trim();const count=document.getElementById('t2e-hist-n'),body=document.getElementById('t2e-hist-body');count.textContent='Loading...';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">Loading transfers...</td></tr>';const r=await go('GET','/t2t/transfers'+(tid?'?tid='+encodeURIComponent(tid):''),null);if(!r.ok){count.textContent='Unable to load transfers';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--danger)"></td></tr>';body.querySelector('td').textContent=apiErrorMessage(r.d,'Request failed');return;}const rows=r.d&&Array.isArray(r.d.data)?r.d.data:null;if(!rows){count.textContent='Unable to load transfers';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--danger)">The server returned an unexpected response.</td></tr>';return;}count.textContent=rows.length+' transfers';body.innerHTML=rows.length?rows.map(t=>'<tr><td style="padding:8px;font-family:monospace;font-size:.7rem">'+escapeHtml(t.reference)+'</td><td style="padding:8px">'+escapeHtml(t.sourceId)+'</td><td style="padding:8px">'+escapeHtml(t.destId)+'</td><td style="padding:8px;font-weight:600">'+escapeHtml(t.amount)+' '+escapeHtml(t.currency)+'</td><td style="padding:8px"><span class="badge badge-green">'+escapeHtml(t.status)+'</span></td><td style="padding:8px;font-size:.72rem;color:var(--muted)">'+(t.completedAt?new Date(t.completedAt).toLocaleString():'-')+'</td></tr>').join(''):'<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">No transfers yet</td></tr>';};
 window.t2eBalCheck=async function(){const tid=document.getElementById('t2e-bal-in').value.trim();const el=document.getElementById('t2e-bal-out');if(!tid){el.textContent='Enter a terminal ID. Open this tab to load your terminals.';return;}el.textContent='Loading balance...';const r=await go('GET','/t2t/balance/'+encodeURIComponent(tid),null);if(r.ok&&r.d&&r.d.data){const d=r.d.data;el.innerHTML='<div style="padding:16px;background:var(--surf2);border:1px solid var(--border);border-radius:8px;display:inline-block"><div style="font-size:.78rem;color:var(--muted)">'+escapeHtml(d.terminalId)+'</div><div style="font-size:2rem;font-weight:700;letter-spacing:-.04em">'+escapeHtml(d.balance)+' '+escapeHtml(d.currency)+'</div></div>';}else{el.textContent=apiErrorMessage(r.d,'Unable to load balance.');}};
 window.t2eTerminals=async function(){const el=document.getElementById('t2e-term-list');el.textContent='Loading terminals...';const r=await go('GET','/t2t/terminals',null);if(!r.ok){el.textContent=apiErrorMessage(r.d,'Unable to load terminals.');return;}const rows=r.d&&Array.isArray(r.d.data)?r.d.data:null;if(!rows){el.textContent='The server returned an unexpected terminals response.';return;}el.innerHTML=rows.length?'<div class="card" style="padding:0;overflow:hidden;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:.82rem"><thead><tr style="background:var(--surf2)"><th style="padding:8px;text-align:left;border-bottom:1px solid var(--border)">Terminal ID</th><th style="padding:8px;text-align:left;border-bottom:1px solid var(--border)">Model</th><th style="padding:8px;text-align:left;border-bottom:1px solid var(--border)">Location</th></tr></thead><tbody>'+rows.map(t=>'<tr><td style="padding:8px;font-family:monospace">'+escapeHtml(t.tid)+'</td><td style="padding:8px">'+escapeHtml(t.model||'External')+'</td><td style="padding:8px">'+escapeHtml(t.location||'-')+'</td></tr>').join('')+'</tbody></table></div>':'<div style="color:var(--muted);padding:12px">No terminals are registered for this account.</div>';const input=document.getElementById('t2e-bal-in');if(rows.length&&!input.value)input.value=rows[0].tid;if(input.value)await t2eBalCheck();};
@@ -11239,7 +11250,7 @@ function supePage() {
 </style>
 <div class="page-header">
   <div class="breadcrumb"><a href="/merchant">Merchant</a><span>/</span>SUPE</div>
-  <h1>?? Secure Upload Processing Engine</h1>
+  <h1>Secure Upload Processing Engine</h1>
   <p>Upload SWIFT MT103, ISO 20022 XML, or JSON fund files. Two-phase: the engine parses and validates the file and records the payment as <strong>PENDING</strong>. Your wallet is credited automatically only when the funding rail (Wise) confirms the real funds have arrived.</p>
 </div>
 <div class="page-body">
@@ -11248,11 +11259,11 @@ function supePage() {
     <!-- Upload Panel -->
     <div>
       <div class="card">
-        <div class="card-header"><div class="card-title">?? Upload Fund File</div></div>
+        <div class="card-header"><div class="card-title">Upload Fund File</div></div>
 
         <div class="supe-drop" id="supeDrop" onclick="document.getElementById('supeFile').click()">
           <input type="file" id="supeFile" accept=".txt,.fin,.mt103,.xml,.json,.pdf" onchange="supeHandleFile(this.files[0])">
-          <div class="supe-drop-icon" id="supeDropIcon">??</div>
+          <div class="supe-drop-icon" id="supeDropIcon">Drop fund file here</div>
           <div class="supe-drop-text" id="supeDropText">Drop file here or click to browse</div>
           <div class="supe-drop-sub" id="supeDropSub">SWIFT MT103 ... ISO 20022 XML ... JSON ... PDF ... max 5MB</div>
         </div>
@@ -11271,11 +11282,11 @@ function supePage() {
           </div>
 
           <div class="alert alert-warn" style="margin-top:8px;font-size:.78rem">
-            ? Verify the amount and reference match the sender's transfer. Submitting records this payment as <strong>PENDING</strong> ... your wallet is credited only after the funding rail (Wise) confirms the funds have arrived.
+Verify the amount and reference match the sender's transfer. Submitting records this payment as <strong>PENDING</strong> ... your wallet is credited only after the funding rail (Wise) confirms the funds have arrived.
           </div>
 
           <button class="btn btn-success supe-credit-btn" style="width:100%;margin-top:12px;justify-content:center" id="supeCreditBtn" onclick="supeCredit()">
-            ? Submit XML for Verification
+Submit XML for Verification
           </button>
         </div>
       </div>
@@ -11284,7 +11295,7 @@ function supePage() {
     <!-- Info + History Panel -->
     <div>
       <div class="card" style="margin-bottom:14px">
-        <div class="card-header"><div class="card-title">?? Supported File Types</div></div>
+        <div class="card-header"><div class="card-title">Supported File Types</div></div>
         <table style="font-size:.8rem;width:100%;border-collapse:collapse">
           <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;font-weight:600">SWIFT MT103</td><td style="padding:7px 0;color:var(--muted)">.txt ... .fin ... .mt103</td><td style="padding:7px 0"><span class="badge badge-green">Auto-parse</span></td></tr>
           <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 0;font-weight:600">ISO 20022 XML</td><td style="padding:7px 0;color:var(--muted)">pain.001 ... pacs.008 ... camt.054</td><td style="padding:7px 0"><span class="badge badge-green">Auto-parse</span></td></tr>
@@ -11295,8 +11306,8 @@ function supePage() {
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">?? Upload History</div>
-          <button class="btn btn-ghost btn-sm" onclick="supeLoadHistory()">? Refresh</button>
+          <div class="card-title">Upload History</div>
+          <button class="btn btn-ghost btn-sm" onclick="supeLoadHistory()">Refresh</button>
         </div>
         <div id="supeHistory" class="supe-history">
           <div style="color:var(--muted);font-size:.8rem;padding:8px 0">Click Refresh to load history</div>
@@ -11308,7 +11319,7 @@ function supePage() {
 
 <div class="supe-modal" id="supeModal">
   <div class="supe-modal-box">
-    <div class="supe-modal-icon" id="supeModalIcon">?</div>
+    <div class="supe-modal-icon" id="supeModalIcon">!</div>
     <div class="supe-modal-title" id="supeModalTitle"></div>
     <div class="supe-modal-body" id="supeModalBody"></div>
     <div class="supe-modal-actions" id="supeModalActions"></div>
@@ -11354,7 +11365,7 @@ function supePage() {
     drop.classList.toggle('busy', state === 'busy');
     drop.classList.toggle('has-file', state === 'file');
     document.getElementById('supeDropIcon').textContent =
-      state === 'busy' ? '?' : state === 'file' ? '??' : '??';
+      state === 'busy' ? 'Busy' : state === 'file' ? 'File' : 'Ready';
     document.getElementById('supeDropText').textContent =
       name || 'Drop file here or click to browse';
     document.getElementById('supeDropSub').textContent =
@@ -11386,19 +11397,19 @@ function supePage() {
     if (file.size > 5 * 1024 * 1024) {
       supeSetDropState('idle');
       toast('File too large (max 5MB)', 'err');
-      supeStatus('err', '? ' + escapeHtml(name) + ' is larger than the 5MB limit.');
+      supeStatus('err', '' + escapeHtml(name) + ' is larger than the 5MB limit.');
       supePopup('err', 'Upload failed',
         '<b>' + escapeHtml(name) + '</b> is ' + (file.size / 1048576).toFixed(2) +
         'MB, which exceeds the 5MB limit.', [{ label: 'OK', cls: 'btn-primary' }]);
       return;
     }
     supeSetDropState('busy', name, 'Reading file...');
-    supeStatus('info', '? Reading ' + escapeHtml(name) + '...');
+    supeStatus('info', 'Reading ' + escapeHtml(name) + '...');
     var reader = new FileReader();
     reader.onerror = function() {
       supeSetDropState('idle');
       toast('Could not read file', 'err');
-      supeStatus('err', '? Could not read ' + escapeHtml(name) + '. The file may be locked or unreadable.');
+      supeStatus('err', 'Could not read ' + escapeHtml(name) + '. The file may be locked or unreadable.');
       supePopup('err', 'Upload failed', 'The file could not be read from disk.', [{ label: 'OK', cls: 'btn-primary' }]);
     };
     reader.onload = function(e) {
@@ -11523,7 +11534,7 @@ function supePage() {
 
     if (p.error) {
       el.style.display = 'none';
-      supeStatus('err', '? Could not parse ' + escapeHtml(p.fileName || 'file') + ': ' + escapeHtml(p.error));
+      supeStatus('err', 'Could not parse ' + escapeHtml(p.fileName || 'file') + ': ' + escapeHtml(p.error));
       toast('Parse failed', 'err');
       supePopup('err', 'Upload failed',
         '<b>' + escapeHtml(p.fileName || 'file') + '</b> could not be parsed:<br>' + escapeHtml(p.error),
@@ -11547,13 +11558,13 @@ function supePage() {
 
     var complete = p.amount && !isNaN(parseFloat(p.amount)) && p.reference;
     if (!complete) {
-      supeStatus('warn', '? ' + escapeHtml(p.fileName || 'File') + ' parsed, but the amount and/or reference are missing ... fill them in below, then credit.');
+      supeStatus('warn', '' + escapeHtml(p.fileName || 'File') + ' parsed, but the amount and/or reference are missing ... fill them in below, then credit.');
       toast('File parsed ... review the fields', 'warning');
     } else if (p.requiresManual) {
-      supeStatus('warn', '? File parsed. Verify the extracted fields below before crediting.');
+      supeStatus('warn', 'File parsed. Verify the extracted fields below before crediting.');
       toast('File parsed ... verify before crediting', 'warning');
     } else {
-      supeStatus('ok', '? ' + escapeHtml(p.fileName || 'File') + ' parsed successfully. Review the fields, then submit for verification.');
+      supeStatus('ok', '' + escapeHtml(p.fileName || 'File') + ' parsed successfully. Review the fields, then submit for verification.');
       toast('File parsed successfully', 'ok');
     }
     el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -11573,26 +11584,26 @@ function supePage() {
 
     if (!amount || isNaN(parseFloat(amount)) || parseFloat(amount) <= 0) {
       toast('Enter a valid amount', 'err');
-      supeStatus('err', '? Amount must be a number greater than zero.');
+      supeStatus('err', 'Amount must be a number greater than zero.');
       document.getElementById('supeAmount').focus();
       return;
     }
     if (!/^[A-Z]{3}$/.test(currency)) {
       toast('Enter a 3-letter currency code', 'err');
-      supeStatus('err', '? Currency must be a three-letter code, e.g. USD.');
+      supeStatus('err', 'Currency must be a three-letter code, e.g. USD.');
       document.getElementById('supeCurrency').focus();
       return;
     }
     if (!reference) {
       toast('Reference is required', 'err');
-      supeStatus('err', '? A payment reference is required.');
+      supeStatus('err', 'A payment reference is required.');
       document.getElementById('supeReference').focus();
       return;
     }
 
     var btn = document.getElementById('supeCreditBtn');
     if (btn) { btn.disabled = true; btn.textContent = 'Processing...'; }
-    supeStatus('info', '? Submitting ' + amount + ' ' + currency + '...');
+    supeStatus('info', 'Submitting ' + amount + ' ' + currency + '...');
 
     try {
       var r = await api('POST', '/supe/process', {
@@ -11612,7 +11623,7 @@ function supePage() {
         var d = r.data;
         var ref = escapeHtml(d.reference || reference);
         if (d.status === 'PENDING') {
-          supeStatus('ok', '?? ' + escapeHtml(d.amount) + ' ' + escapeHtml(d.currency) +
+          supeStatus('ok', '' + escapeHtml(d.amount) + ' ' + escapeHtml(d.currency) +
             ' recorded as PENDING ... awaiting rail confirmation for reference <code>' + ref + '</code>');
           toast('XML submitted ... pending rail confirmation', 'ok');
           supePopup('info', 'Submitted for verification',
@@ -11625,7 +11636,7 @@ function supePage() {
             ]);
         } else {
           var journal = escapeHtml(d.journalEntryRef || '');
-          supeStatus('ok', '? Credited ' + escapeHtml(d.amount) + ' ' + escapeHtml(d.currency) +
+          supeStatus('ok', 'Credited ' + escapeHtml(d.amount) + ' ' + escapeHtml(d.currency) +
             ' ... journal <code>' + journal + '</code>');
           toast('File uploaded ... funds credited', 'ok');
           supePopup('ok', 'File uploaded successfully',
@@ -11634,7 +11645,7 @@ function supePage() {
             'Reference: <code>' + ref + '</code><br>' +
             'Journal entry: <code>' + journal + '</code>',
             [
-              { label: '? Download receipt (PDF)', cls: 'btn-primary', onClick: function() {
+              { label: 'Download receipt (PDF)', cls: 'btn-primary', onClick: function() {
                   window.open('/api/supe/uploads/' + encodeURIComponent(d.journalEntryRef) + '/pdf', '_blank');
                 } },
               { label: 'Upload another', cls: 'btn-ghost', onClick: function() { supeResetForm(); _parsed = null; } },
@@ -11644,18 +11655,18 @@ function supePage() {
         supeLoadHistory();
       } else {
         var msg = apiErrorMessage(r.data, 'The upload could not be processed.');
-        supeStatus('err', '? ' + escapeHtml(msg));
+        supeStatus('err', '' + escapeHtml(msg));
         toast(msg, 'err');
         supePopup('err', 'Upload failed', escapeHtml(msg) +
           '<br><br>Reference: <code>' + escapeHtml(reference) + '</code>',
           [{ label: 'OK', cls: 'btn-primary' }]);
       }
     } catch (e) {
-      supeStatus('err', '? ' + escapeHtml(e.message));
+      supeStatus('err', '' + escapeHtml(e.message));
       toast(e.message, 'err');
       supePopup('err', 'Upload failed', escapeHtml(e.message), [{ label: 'OK', cls: 'btn-primary' }]);
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '? Submit XML for Verification'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'Submit XML for Verification'; }
     }
   };
 
@@ -11850,18 +11861,18 @@ function t2tSend() {
     el.textContent=JSON.stringify(d,null,2);
 
     if(approved){
-      toast('? APPROVED ... Auth: '+d.authCode+' | RRN: '+d.rrn,'ok');
+      toast('APPROVED ... Auth: '+d.authCode+' | RRN: '+d.rrn,'ok');
       // Clear ref so next tx gets auto-generated
       document.getElementById('t-ref').value='';
       t2tLoadStats();
     } else {
-      toast('? DECLINED ... RC '+d.responseCode+': '+d.responseMessage,'err');
+      toast('DECLINED ... RC '+d.responseCode+': '+d.responseMessage,'err');
     }
     t2tLoadHistory();
-    btn.disabled=false;btn.textContent='? Process Transaction';
+    btn.disabled=false;btn.textContent='Process Transaction';
   }).catch(function(e){
     toast('Network error: '+e.message,'err');
-    btn.disabled=false;btn.textContent='? Process Transaction';
+    btn.disabled=false;btn.textContent='Process Transaction';
   });
 }
 
@@ -12131,16 +12142,16 @@ function railsPage() {
     <div class="stat-val" id="rl-stat-svc" style="color:var(--muted)">...</div>
     <div class="stat-lbl">Rails Service</div>
   </div>
-  <div style="display:flex;align-items:center"><button class="btn btn-ghost btn-sm" onclick="rlLoadStats()">?</button></div>
+  <div style="display:flex;align-items:center"><button class="btn btn-ghost btn-sm" onclick="rlLoadStats()">Refresh</button></div>
 </div>
 
 <div class="tabs">
-  <div class="tab active" data-g="rl" data-t="rl-how">?? How It Works</div>
-  <div class="tab"         data-g="rl" data-t="rl-customers">?? Customers</div>
-  <div class="tab"         data-g="rl" data-t="rl-register">? Register Customer</div>
-  <div class="tab"         data-g="rl" data-t="rl-transactions">?? Transactions</div>
-  <div class="tab"         data-g="rl" data-t="rl-simulate">?? Simulate</div>
-  <div class="tab"         data-g="rl" data-t="rl-setup">?? Setup</div>
+  <div class="tab active" data-g="rl" data-t="rl-how">How It Works</div>
+  <div class="tab"         data-g="rl" data-t="rl-customers">Customers</div>
+  <div class="tab"         data-g="rl" data-t="rl-register">Register Customer</div>
+  <div class="tab"         data-g="rl" data-t="rl-transactions">Transactions</div>
+  <div class="tab"         data-g="rl" data-t="rl-simulate">Simulate</div>
+  <div class="tab"         data-g="rl" data-t="rl-setup">Setup</div>
 </div>
 
 <div id="rl-how" class="tab-pane active" data-g="rl">
@@ -12165,11 +12176,11 @@ function railsPage() {
       <div class="card-title">You ARE vs You Are NOT</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.82rem">
         <div style="padding:12px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px">
-          <div style="font-weight:700;color:var(--success);margin-bottom:6px">? You ARE</div>
+          <div style="font-weight:700;color:var(--success);margin-bottom:6px">You ARE</div>
           <div style="line-height:2">Payment rails<br>Routing layer<br>Instant settlement<br>Compliance engine<br>Audit trail</div>
         </div>
         <div style="padding:12px;background:var(--danger-bg);border:1px solid var(--danger-border);border-radius:8px">
-          <div style="font-weight:700;color:var(--danger);margin-bottom:6px">? You Are NOT</div>
+          <div style="font-weight:700;color:var(--danger);margin-bottom:6px">You Are NOT</div>
           <div style="line-height:2">A bank<br>A custodian<br>Holding funds<br>A wallet provider<br>Money transmitter</div>
         </div>
       </div>
@@ -12177,11 +12188,11 @@ function railsPage() {
     <div class="card" style="margin-top:12px">
       <div class="card-title">Supported Payout Methods</div>
       <div style="font-size:.82rem;line-height:2.2">
-        <div>?? <strong>ACH</strong> ... US routing + account (1-2 days)</div>
-        <div>???? <strong>Faster Payments</strong> ... UK sort code + account (seconds)</div>
-        <div>???? <strong>SEPA</strong> ... EU IBAN (same day)</div>
-        <div>?? <strong>SWIFT</strong> ... International IBAN/SWIFT (1-5 days)</div>
-        <div>?? <strong>Mobile Money</strong> ... M-Pesa, MTN, Airtel, Orange</div>
+        <div><strong>ACH</strong> ... US routing + account (1-2 days)</div>
+        <div><strong>Faster Payments</strong> ... UK sort code + account (seconds)</div>
+        <div><strong>SEPA</strong> ... EU IBAN (same day)</div>
+        <div><strong>SWIFT</strong> ... International IBAN/SWIFT (1-5 days)</div>
+        <div><strong>Mobile Money</strong> ... M-Pesa, MTN, Airtel, Orange</div>
       </div>
     </div>
   </div>
@@ -12190,7 +12201,7 @@ function railsPage() {
 
 <div id="rl-customers" class="tab-pane" data-g="rl">
 <div class="card" style="margin-top:16px">
-  <div class="card-header"><div><div class="card-title">Registered Customers</div><div class="card-sub">Each customer's received funds are automatically routed to their bank account</div></div><button class="btn btn-ghost btn-sm" onclick="rlLoadCustomers()">? Refresh</button></div>
+  <div class="card-header"><div><div class="card-title">Registered Customers</div><div class="card-sub">Each customer's received funds are automatically routed to their bank account</div></div><button class="btn btn-ghost btn-sm" onclick="rlLoadCustomers()">Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Payout Method</th><th>Bank Account</th><th>Total Received</th><th>Txns</th><th>Registered</th><th>Action</th></tr></thead>
   <tbody id="rl-customers-tbody"><tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted)">Loading...</td></tr></tbody></table></div>
 </div>
@@ -12209,7 +12220,7 @@ function railsPage() {
     </div>
     <div style="border-top:1px solid var(--border);margin:12px 0;padding-top:12px">
       <div style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Payout Destination ... Customer's Real Bank</div>
-      <div class="form-group"><label>Payout Method *</label><select id="rc-bank-type" onchange="rlToggleBankFields()"><option value="ACH">?? ACH ... US Bank (routing + account)</option><option value="FASTER_PAYMENTS">???? Faster Payments ... UK (sort code + account)</option><option value="SEPA">???? SEPA ... EU (IBAN)</option><option value="BANK_ACCOUNT">?? International SWIFT/IBAN</option><option value="MOBILE_MONEY">?? Mobile Money (M-Pesa, MTN, Airtel)</option></select></div>
+      <div class="form-group"><label>Payout Method *</label><select id="rc-bank-type" onchange="rlToggleBankFields()"><option value="ACH">ACH ... US Bank (routing + account)</option><option value="FASTER_PAYMENTS">Faster Payments ... UK (sort code + account)</option><option value="SEPA">SEPA ... EU (IBAN)</option><option value="BANK_ACCOUNT">International SWIFT/IBAN</option><option value="MOBILE_MONEY">Mobile Money (M-Pesa, MTN, Airtel)</option></select></div>
       <div class="form-group"><label>Account Holder Name *</label><input id="rc-holder" placeholder="Full legal name on bank account"></div>
       <div class="form-group"><label>Payout Currency *</label><select id="rc-bank-currency"><option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="AED">AED</option><option value="NGN">NGN</option><option value="KES">KES</option></select></div>
       <div id="rc-ach-fields">
@@ -12221,12 +12232,12 @@ function railsPage() {
       <div id="rc-swift-fields" style="display:none"><div class="form-row"><div class="form-group"><label>SWIFT / BIC *</label><input id="rc-swift" class="input-mono" placeholder="CHASUS33XXX"></div><div class="form-group"><label>IBAN / Account *</label><input id="rc-swift-iban" class="input-mono" type="password" placeholder="IBAN or account"></div></div><div class="form-group"><label>Bank Name</label><input id="rc-swift-bank" placeholder="Bank name"></div></div>
       <div id="rc-mm-fields" style="display:none"><div class="form-row"><div class="form-group"><label>Phone Number *</label><input id="rc-mm-phone" placeholder="+254700000000"></div><div class="form-group"><label>Provider *</label><select id="rc-mm-provider"><option value="M-PESA">M-Pesa</option><option value="MTN">MTN MoMo</option><option value="AIRTEL">Airtel Money</option><option value="ORANGE">Orange Money</option></select></div></div></div>
     </div>
-    <button class="btn btn-success" style="width:100%;justify-content:center;padding:12px;font-size:.88rem" onclick="rlRegisterCustomer()">? Register Customer</button>
+    <button class="btn btn-success" style="width:100%;justify-content:center;padding:12px;font-size:.88rem" onclick="rlRegisterCustomer()">Register Customer</button>
     <pre class="result" id="rc-result"></pre>
   </div>
   <div class="card">
     <div class="card-title">After Registration</div>
-    <div style="font-size:.82rem;line-height:2.2;margin-bottom:14px">? Customer saved in rails database<br>? All future transfers matched to their account<br>? Payouts auto-routed to their bank on arrival<br>? Full audit trail for every transaction<br>? Customer can update their bank anytime</div>
+    <div style="font-size:.82rem;line-height:2.2;margin-bottom:14px">Customer saved in rails database<br>All future transfers matched to their account<br>Payouts auto-routed to their bank on arrival<br>Full audit trail for every transaction<br>Customer can update their bank anytime</div>
     <div style="padding:12px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:8px;font-size:.78rem;color:var(--accent);margin-bottom:10px"><strong>How matching works:</strong><br>When Wise receives a transfer, the platform checks the destination Wise IBAN/account against registered customers. You can also instruct senders to put the customer email or ID in the reference field.</div>
     <div style="padding:12px;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:8px;font-size:.78rem;color:#92400e"><strong>Collect KYC before registering.</strong><br>Verify customer identity (passport/ID) before adding their bank account to your platform.</div>
   </div>
@@ -12235,7 +12246,7 @@ function railsPage() {
 
 <div id="rl-transactions" class="tab-pane" data-g="rl">
 <div class="card" style="margin-top:16px">
-  <div class="card-header"><div><div class="card-title">Rails Transactions</div><div class="card-sub">Every transfer received + payout dispatched</div></div><button class="btn btn-ghost btn-sm" onclick="rlLoadTransactions()">? Refresh</button></div>
+  <div class="card-header"><div><div class="card-title">Rails Transactions</div><div class="card-sub">Every transfer received + payout dispatched</div></div><button class="btn btn-ghost btn-sm" onclick="rlLoadTransactions()">Refresh</button></div>
   <div class="table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Amount</th><th>Currency</th><th>From</th><th>Payout Ref</th><th>Status</th><th>Time</th></tr></thead>
   <tbody id="rl-tx-tbody"><tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">Loading...</td></tr></tbody></table></div>
 </div>
@@ -12244,13 +12255,13 @@ function railsPage() {
 <div id="rl-simulate" class="tab-pane" data-g="rl">
 <div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
   <div class="card">
-    <div class="card-title">?? Simulate Incoming Transfer</div>
+    <div class="card-title">Simulate Incoming Transfer</div>
     <div class="alert alert-warn" style="margin-bottom:14px">Simulates the full rails pipeline. Register a customer first, then simulate a transfer to their Wise IBAN.</div>
     <div class="form-row"><div class="form-group"><label>Amount *</label><input id="sim-amount" type="number" placeholder="500.00" step="0.01" value="500.00"></div><div class="form-group"><label>Currency</label><select id="sim-currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option></select></div></div>
     <div class="form-group"><label>Sender Name</label><input id="sim-sender" value="Test Sender"></div>
     <div class="form-group"><label>Destination (Customer Wise IBAN)</label><select id="sim-wise-iban"><option value="">Loading customers...</option></select></div>
     <div class="form-group"><label>Payment Reference</label><input id="sim-ref" placeholder="INV-001"></div>
-    <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="rlSimulate()">?? Run Simulation</button>
+    <button class="btn btn-success" style="width:100%;justify-content:center;padding:11px" onclick="rlSimulate()">Run Simulation</button>
     <pre class="result" id="sim-result" style="max-height:400px"></pre>
   </div>
   <div class="card">
@@ -12282,7 +12293,7 @@ function initRailsPage() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRailsPage, {once:true});
 else window.setTimeout(initRailsPage, 0);
-function rlLoadStats(){fetch(RAILS+'/rails/stats').then(function(r){return r.json();}).then(function(d){if(!d.data)return;document.getElementById('rl-stat-customers').textContent=d.data.customers;document.getElementById('rl-stat-completed').textContent=d.data.completed;document.getElementById('rl-stat-failed').textContent=d.data.failed;document.getElementById('rl-stat-volume').textContent='$'+parseFloat(d.data.totalVolume||0).toLocaleString('en-US',{minimumFractionDigits:2});document.getElementById('rl-stat-svc').textContent=d.data.configured?'? Live':'? Sim';document.getElementById('rl-stat-svc').style.color=d.data.configured?'var(--success)':'var(--warn)';}).catch(function(){document.getElementById('rl-stat-svc').textContent='? Offline';document.getElementById('rl-stat-svc').style.color='var(--danger)';});}
+function rlLoadStats(){fetch(RAILS+'/rails/stats').then(function(r){return r.json();}).then(function(d){if(!d.data)return;document.getElementById('rl-stat-customers').textContent=d.data.customers;document.getElementById('rl-stat-completed').textContent=d.data.completed;document.getElementById('rl-stat-failed').textContent=d.data.failed;document.getElementById('rl-stat-volume').textContent='$'+parseFloat(d.data.totalVolume||0).toLocaleString('en-US',{minimumFractionDigits:2});document.getElementById('rl-stat-svc').textContent=d.data.configured?'Live':'Sim';document.getElementById('rl-stat-svc').style.color=d.data.configured?'var(--success)':'var(--warn)';}).catch(function(){document.getElementById('rl-stat-svc').textContent='Offline';document.getElementById('rl-stat-svc').style.color='var(--danger)';});}
 function rlToggleBankFields(){var t=document.getElementById('rc-bank-type').value;['ach','fp','sepa','swift','mm'].forEach(function(f){document.getElementById('rc-'+f+'-fields').style.display='none';});var map={ACH:'ach',FASTER_PAYMENTS:'fp',SEPA:'sepa',BANK_ACCOUNT:'swift',MOBILE_MONEY:'mm'};if(map[t])document.getElementById('rc-'+map[t]+'-fields').style.display='block';}
 function rlRegisterCustomer(){
   var name=document.getElementById('rc-name').value.trim();var email=document.getElementById('rc-email').value.trim();var phone=document.getElementById('rc-phone').value.trim();var country=document.getElementById('rc-country').value;var wiseIBAN=document.getElementById('rc-wise-iban').value.trim();var wiseAcct=document.getElementById('rc-wise-acct').value.trim();var bankType=document.getElementById('rc-bank-type').value;var holder=document.getElementById('rc-holder').value.trim();var currency=document.getElementById('rc-bank-currency').value;
@@ -12298,8 +12309,8 @@ function rlRegisterCustomer(){
     var el=document.getElementById('rc-result');el.className='result show '+(d.success?'ok':'err');el.textContent=JSON.stringify(d,null,2);
     if(d.success){toast('Customer registered: '+name+' ('+d.data.id+')','ok');['rc-name','rc-email','rc-phone','rc-wise-iban','rc-wise-acct','rc-holder','rc-routing','rc-acct-num','rc-sort','rc-fp-acct','rc-iban','rc-swift','rc-swift-iban','rc-swift-bank','rc-mm-phone'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});rlLoadCustomers();rlLoadStats();}
     else toast('Failed: '+(d.error&&d.error.message||JSON.stringify(d)),'err');
-    if(btn){btn.disabled=false;btn.textContent='? Register Customer';}
-  }).catch(function(e){var el=document.getElementById('rc-result');el.className='result show err';el.textContent='Rails service not running:\\n'+e.message+'\\n\\nStart: node rails-service.js';if(btn){btn.disabled=false;btn.textContent='? Register Customer';}});
+    if(btn){btn.disabled=false;btn.textContent='Register Customer';}
+  }).catch(function(e){var el=document.getElementById('rc-result');el.className='result show err';el.textContent='Rails service not running:\\n'+e.message+'\\n\\nStart: node rails-service.js';if(btn){btn.disabled=false;btn.textContent='Register Customer';}});
 }
 function rlLoadCustomers(){
   fetch(RAILS+'/rails/customers').then(function(r){return r.json();}).then(function(d){
@@ -12324,8 +12335,8 @@ function rlSimulate(){
   fetch(RAILS+'/rails/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(d){
     var el=document.getElementById('sim-result');el.className='result show '+(d.success?'ok':'err');el.textContent=JSON.stringify(d,null,2);
     if(d.success){toast('Simulation: '+d.data.status,'ok');rlLoadTransactions();rlLoadCustomers();rlLoadStats();}else toast('Failed','err');
-    if(btn){btn.disabled=false;btn.textContent='?? Run Simulation';}
-  }).catch(function(e){var el=document.getElementById('sim-result');el.className='result show err';el.textContent='Offline: '+e.message;if(btn){btn.disabled=false;btn.textContent='?? Run Simulation';}});}
+    if(btn){btn.disabled=false;btn.textContent='Run Simulation';}
+  }).catch(function(e){var el=document.getElementById('sim-result');el.className='result show err';el.textContent='Offline: '+e.message;if(btn){btn.disabled=false;btn.textContent='Run Simulation';}});}
 function rlCheckService(){fetch(RAILS+'/rails/health').then(function(r){return r.json();}).then(function(d){var el=document.getElementById('rl-svc-result');el.className='result show ok';el.textContent=JSON.stringify(d,null,2);}).catch(function(e){var el=document.getElementById('rl-svc-result');el.className='result show err';el.textContent='Rails service unavailable: '+e.message;});}
 <\/script>
 `);
