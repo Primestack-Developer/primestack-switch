@@ -8765,6 +8765,87 @@ function resolveProxy(reqPath) {
   return { origin: API_ORIGIN, path: mapApiPath(reqPath) };
 }
 
+// Outbound authorized-funds call to an external server the operator registered.
+// Reads { name, url, secret, keyId?, method?, body? } and performs the HTTPS call
+// using the counterparty's API secret, returning their raw response to the console.
+function handleOutboundFundsCall(req, res) {
+  const chunks = [];
+  req.on('data', c => chunks.push(c));
+  req.on('end', () => {
+    let input = {};
+    try { input = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { input = {}; }
+    const name = String(input.name || '').trim();
+    const url = String(input.url || '').trim();
+    const secret = String(input.secret || '').trim();
+    const keyId = String(input.keyId || '').trim();
+    const method = String(input.method || 'POST').toUpperCase();
+    const extraBody = input.body && typeof input.body === 'object' ? input.body : {};
+    if (!url || !secret) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Endpoint URL and API secret are required.' }));
+      return;
+    }
+    let target;
+    try { target = new URL(url); } catch {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Invalid endpoint URL.' }));
+      return;
+    }
+    if (target.protocol !== 'https:') {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: 'Only HTTPS endpoints are allowed for authorized funds calls.' }));
+      return;
+    }
+    const payload = JSON.stringify({
+      action: 'authorized_funds',
+      source: 'primestack-console',
+      connection: name,
+      keyId: keyId || undefined,
+      requestedAt: new Date().toISOString(),
+      ...extraBody,
+    });
+    const options = {
+      hostname: target.hostname,
+      port: target.port || 443,
+      path: target.pathname + target.search,
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload),
+        Authorization: `Bearer ${secret}`,
+        'X-API-Key': secret,
+        'User-Agent': 'PrimeStack-Console/2.0',
+      },
+      timeout: 20000,
+    };
+    if (keyId) options.headers['x-primestack-key-id'] = keyId;
+    const upstreamReq = httpsRequest(options, (upstream) => {
+      const body = [];
+      upstream.on('data', c => body.push(c));
+      upstream.on('end', () => {
+        const text = Buffer.concat(body).toString('utf8').slice(0, 4096);
+        const okStatus = (upstream.statusCode || 0) >= 200 && (upstream.statusCode || 0) < 300;
+        console.log(`[outbound-funds] ${name || url} -> HTTP ${upstream.statusCode}`);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: okStatus,
+          httpStatus: upstream.statusCode,
+          endpoint: url,
+          body: text,
+        }));
+      });
+    });
+    upstreamReq.on('timeout', () => upstreamReq.destroy(new Error('timeout')));
+    upstreamReq.on('error', (err) => {
+      console.error(`[outbound-funds] ${url} failed: ${err.message}`);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, httpStatus: 0, endpoint: url, body: `Connection failed: ${err.message}` }));
+    });
+    if (method !== 'GET' && method !== 'HEAD') upstreamReq.write(payload);
+    upstreamReq.end();
+  });
+}
+
 function isAdministratorRole(role) {
   return role === 'ADMIN' || role === 'SUPER_ADMIN';
 }
@@ -9281,13 +9362,18 @@ function apiConnectivityPage() {
       <div class="form-group"><label>Their IP / Range</label><input id="ac-conn-ip" class="input-mono" placeholder="203.0.113.0/24"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label>Our Key ID</label><input id="ac-conn-our-key" class="input-mono" placeholder="psk_ep022162_001"></div>
       <div class="form-group"><label>Notes</label><input id="ac-conn-notes" placeholder="Agreement ref, contact"></div>
     </div>
+    <div class="form-row">
+      <div class="form-group"><label>Their API Secret / Token (for authorized funds)</label><input id="ac-conn-their-secret" class="input-mono" type="password" placeholder="secret or token issued by the sender server"></div>
+      <div class="form-group"><label>Our Key ID (optional)</label><input id="ac-conn-our-key" class="input-mono" placeholder="psk_ep022162_001"></div>
+    </div>
     <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn btn-primary" onclick="acConnectNow()">Call Authorized Funds</button>
       <button class="btn btn-success" onclick="acSaveConn()">Save</button>
       <button class="btn btn-ghost" onclick="document.getElementById('ac-add-conn-form').style.display='none'">Cancel</button>
     </div>
+    <div id="ac-conn-call-result" class="result"></div>
   </div>
   <div class="table-wrap"><table>
     <thead><tr><th>Server</th><th>Type</th><th>Endpoint</th><th>IP</th><th>Key</th><th>Status</th><th></th></tr></thead>
@@ -9327,6 +9413,7 @@ function apiConnectivityPage() {
 </div>
 <script>
 function aciTab(id,el){document.querySelectorAll('[data-g="apicon"].tab').forEach(function(t){t.classList.remove('active');});document.querySelectorAll('[data-g="apicon"].tab-pane').forEach(function(p){p.classList.remove('active');});if(el)el.classList.add('active');var pane=document.getElementById(id);if(pane)pane.classList.add('active');if(id==='apicon-keys')acLoadKeys();if(id==='apicon-connections')acRenderConns();}
+function acConnectNow(){var url=document.getElementById('ac-conn-url').value.trim();var sec=document.getElementById('ac-conn-their-secret').value.trim();var kid=document.getElementById('ac-conn-our-key').value.trim();var nm=document.getElementById('ac-conn-name').value.trim();var el=document.getElementById('ac-conn-call-result');if(!url||!sec){toast('Endpoint URL and their API secret are required','err');return;}el.className='result show';el.textContent='Calling authorized funds at '+url+' ...';fetch('/api/platform/outbound-call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,url:url,secret:sec,keyId:kid||undefined})}).then(function(r){return r.text().then(function(t){el.className='result show '+(r.ok?'ok':'err');el.textContent='HTTP '+r.status+'\n\n'+t;toast(r.ok?'Authorized funds call completed — integration live':'Call failed',r.ok?'ok':'err');if(r.ok){try{acSaveConn();}catch(e){}}});}).catch(function(e){el.className='result show err';el.textContent='Error: '+e.message;});}
 function acGenerateKey(){var label=document.getElementById('ac-key-label').value.trim();var scope=document.getElementById('ac-key-scope').value;var exp=document.getElementById('ac-key-exp').value;if(!label){toast('Enter a key label','err');return;}var body={label:label,scope:scope};if(exp)body.expiryDays=parseInt(exp);api('POST','/security/hmac/keys',body).then(function(r){var el=document.getElementById('ac-key-result');if(r.ok){var d=r.data.data||r.data;el.className='result show ok';el.textContent='KEY CREATED\n\nKey ID: '+(d.clientId||d.client_id||d.id||'')+'\nSecret: '+(d.secret||d.hmacSecret||'see key list')+'\n\nSave the secret - shown once only.';toast('Key created','ok');acLoadKeys();}else{el.className='result show err';el.textContent='Error: '+(r.data&&r.data.error&&r.data.error.message||'Failed');}});}
 function acLoadKeys(){api('GET','/security/hmac/keys').then(function(r){var rows=(r.data.data||r.data||[]).map(function(k){return '<tr><td><code>'+(k.clientId||k.client_id||k.id||'')+'</code></td><td>'+(k.label||'')+'</td><td>'+(k.createdAt?new Date(k.createdAt).toLocaleDateString():'')+'</td><td><button class="btn btn-danger btn-sm" onclick="acRevokeKey(\''+k.id+'\')">Revoke</button></td></tr>';}).join('');var el=document.getElementById('ac-keys-tbody');if(el)el.innerHTML=rows||'<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px">No keys yet</td></tr>';});}
 function acRevokeKey(id){if(!confirm('Revoke this key?'))return;api('DELETE','/security/hmac/keys/'+id).then(function(r){toast(r.ok?'Revoked':'Failed',r.ok?'ok':'err');if(r.ok)acLoadKeys();});}
@@ -12968,6 +13055,16 @@ const server = createServer((req, res) => {
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(result));
       });
+      return;
+    }
+    // outbound authorized-funds call to a registered external server
+    if (path === '/api/platform/outbound-call') {
+      if (!isAdministratorRole(role)) {
+        res.writeHead(403, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Forbidden', message: 'Administrator access is required.' }));
+        return;
+      }
+      handleOutboundFundsCall(req, res);
       return;
     }
     // bank store
