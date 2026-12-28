@@ -224,7 +224,7 @@ The root `docker-compose.yml` and `services/docker-compose.yml` both define Post
 
 ### Windows launcher
 
-`start-primestack.bat` starts the Docker service stack and then starts `start-dashboard.js` on port 8081; it does **not** start `src/server.ts` or the root Fastify API. The launcher includes a machine-specific `D:\PrimeStack Global Server Network` path, so edit that path before using it elsewhere. It waits for a fixed number of containers, which is not a full readiness or production validation.
+`start-primestack.bat` starts the Docker service stack and then starts `start-dashboard.js` on port 9005; it does **not** start `src/server.ts` or the root Fastify API. The launcher includes a machine-specific `D:\PrimeStack Global Server Network` path, so edit that path before using it elsewhere. It waits for a fixed number of containers, which is not a full readiness or production validation.
 
 Review `stop-primestack.bat` before running it: in addition to stopping Compose stacks, it executes `docker system prune -f`, which removes unused Docker resources outside this project. Back up or preserve any Docker resources you need first.
 
@@ -374,7 +374,7 @@ The service stack has independent packages and tests. Use the per-service comman
 
 | Symptom | Checks |
 |---|---|
-| Port 8081 is already occupied | The standalone dashboard and root Fastify app both default to 8081. Stop the intended old process or configure a different port, then check `/health`. |
+| Port 9006 is already occupied | Another process holds the Fastify app port. Stop it or set `PORT`, then check `/health`. The standalone dashboard uses its own default port (9005). |
 | Port 5432 or 6379 is occupied | Check whether the root Compose stack or services Compose stack is already running. Do not start both without resolving shared ports/container names. |
 | Database connection fails / Prisma `P1001` | Check `docker compose ps`, `DATABASE_URL`, the PostgreSQL port, and database readiness. Ensure the root app is pointed at the intended database. |
 | Prisma client cannot be imported | Run `npm run prisma:generate` after dependencies are installed and confirm the generated client matches `prisma/schema.prisma`. |
