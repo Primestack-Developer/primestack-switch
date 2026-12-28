@@ -1278,6 +1278,12 @@ model SettlementBatch {
   openedAt        DateTime               @default(now())
   processedAt     DateTime?
   closedAt        DateTime?
+  // Reconciliation outcome tracked separately from processing status and from
+  // funds confirmation — a webhook alone can never imply available money.
+  reconciliationStatus String? // MATCHED | EXCEPTION | UNMATCHED
+  fundsStatus          FundsConfirmationStatus @default(UNCONFIRMED)
+  fundsConfirmedAt     DateTime?
+  fundsConfirmedBy     String?
   createdAt       DateTime               @default(now())
   updatedAt       DateTime               @updatedAt
 
@@ -1294,6 +1300,7 @@ model ReconciliationRecord {
   settlementBatch SettlementBatch?    @relation(fields: [settlementBatchId], references: [id])
   source          String // "INTERNAL", "PROCESSOR", "ACQUIRER"
   reference       String
+  currency        String?
   expectedAmount  Decimal             @default(0) @db.Decimal(20, 4)
   actualAmount    Decimal             @default(0) @db.Decimal(20, 4)
   difference      Decimal             @default(0) @db.Decimal(20, 4)
@@ -1307,6 +1314,34 @@ model ReconciliationRecord {
 
   @@index([settlementBatchId])
   @@index([status])
+}
+
+enum FundsConfirmationStatus {
+  UNCONFIRMED
+  CONFIRMED
+  AVAILABLE
+}
+
+/// Immutable record of every authenticated Wise webhook delivery.
+/// `dedupeKey` gives idempotency + replay protection: a re-delivered or
+/// replayed event collides on the unique constraint and is never re-processed.
+model WiseWebhookEvent {
+  id                   String   @id @default(uuid())
+  provider             String   @default("WISE")
+  eventType            String
+  subscriptionId       String?
+  settlementReference  String?
+  dedupeKey            String   @unique
+  signatureVerified    Boolean  @default(false)
+  processingStatus     String // PROCESSED | DUPLICATE | UNMATCHED | AMBIGUOUS | MISMATCH | UNSUPPORTED_SCHEMA | STALE
+  error                String?
+  payload              Json?
+  receivedAt           DateTime @default(now())
+  processedAt          DateTime?
+
+  @@index([provider, eventType])
+  @@index([processingStatus])
+  @@index([receivedAt])
 }
 
 model Chargeback {

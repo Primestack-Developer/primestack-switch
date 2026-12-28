@@ -169,10 +169,20 @@ export const config = {
      */
     webhookUrl: process.env.WISE_WEBHOOK_URL?.trim() ?? "",
     /**
+     * Platform receiving account. Override with WISE_PLATFORM_IBAN / WISE_PLATFORM_BIC.
+     * Spaces are stripped so route matching stays stable.
+     */
+    platformIban: (process.env.WISE_PLATFORM_IBAN ?? "BE19905861593312").replace(/\s/g, "").toUpperCase(),
+    platformBic: (process.env.WISE_PLATFORM_BIC ?? "TRWIBEB1XXX").replace(/\s/g, "").toUpperCase(),
+    /**
      * `delivery.version` sent when the webhook subscription is created. It sets
      * the `schema_version` Wise stamps on every delivered event.
      */
     webhookDeliveryVersion: process.env.WISE_WEBHOOK_DELIVERY_VERSION?.trim() || "4.0.0",
+    /** Reject webhook deliveries older than this (replay window, hours). */
+    webhookMaxAgeHours: Number(process.env.WISE_WEBHOOK_MAX_AGE_HOURS?.trim() || "24"),
+    /** Absolute Decimal tolerance used when reconciling settlement amounts. */
+    reconTolerance: process.env.WISE_RECON_TOLERANCE?.trim() || "0.01",
   },
   banks: {
     sg: {

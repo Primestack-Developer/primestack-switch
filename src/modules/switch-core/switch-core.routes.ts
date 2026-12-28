@@ -115,6 +115,14 @@ export function registerSwitchCoreRoutes(
     return sendSuccess(reply, batch);
   });
 
+  /** Independent funds confirmation — the only path to CONFIRMED / RECONCILED. */
+  app.post("/settlement/batches/:batchNumber/confirm-funds", async (request: FastifyRequest, reply: FastifyReply) => {
+    const { batchNumber } = request.params as { batchNumber: string };
+    const body = request.body as { confirmedBy?: string };
+    const result = await switchCoreService.confirmSettlementFunds(batchNumber, String(body?.confirmedBy ?? ""));
+    return sendSuccess(reply, result);
+  });
+
   // ── Reconciliation ──────────────────────────────
 
   app.post("/reconciliation", async (request: FastifyRequest, reply: FastifyReply) => {

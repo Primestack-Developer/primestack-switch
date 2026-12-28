@@ -124,3 +124,8 @@ Do not enable production traffic until all of the following are satisfied:
 3. Trace one end-to-end MVP payment path and record its API contracts, state transitions, ledger postings, risk decisions, settlement outcome, and audit events.
 4. Turn each Step 0-8 exit criterion into tracked issues with an owner, dependency, and test evidence; estimate them only after code and environment gaps are confirmed.
 5. Release behind a controlled pilot gate; do not treat the blueprint's target stack or layer count as a mandate to migrate working components.
+
+
+## Service inventory correction
+
+The services stack contains **15** servers, including crypto-payout-service. Earlier versions of this roadmap counted 14 and omitted that service; docs/adr/0001-money-runtime-ownership.md now records the corrected inventory and names the root Fastify app as the authoritative money runtime.

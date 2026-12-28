@@ -3,7 +3,6 @@ import { ValidationError } from "../../core/errors.js";
 import { parsePagination, sendCreated, sendNoContent, sendPaginated, sendSuccess } from "../../shared/utils/response.js";
 import { WebhookService } from "./webhooks.service.js";
 import type { WebhookEventName } from "./webhooks.types.js";
-import { logger } from "../../core/logger.js";
 
 /**
  * Webhook orchestration routes.
@@ -120,85 +119,6 @@ export function registerWebhookRoutes(app: FastifyInstance, service: WebhookServ
   app.post("/webhooks/deliveries/deliver-pending", async (_request: FastifyRequest, reply: FastifyReply) =>
     sendSuccess(reply, await service.deliverPending()),
   );
-
-  // ── Wise Bulk Settlement Webhook (Incoming from Wise) ──────────────────────────────────
-
-  /**
-   * Endpoint to receive Wise bulk settlement webhooks.
-   * 
-   * Wise sends bulk-settlement#payment-received webhooks to this endpoint.
-   * The request body contains Wise's webhook payload (v4.0.0).
-   * 
-   * You must verify the `X-Signature-SHA256` header using Wise's public key
-   * before processing the webhook.
-   */
-  app.post("/wise/bulk-settlement", async (request: FastifyRequest, reply: FastifyReply) => {
-    const body = request.body as Record<string, unknown>;
-
-    // Validate required fields
-    if (typeof body !== "object" || body === null) {
-      throw new ValidationError("Request body is required");
-    }
-
-    const data = body.data as Record<string, unknown>;
-    const resource = data?.resource as Record<string, unknown>;
-
-    if (typeof resource?.settlement_reference !== "string") {
-      throw new ValidationError("data.resource.settlement_reference is required");
-    }
-    if (typeof resource?.source_currency !== "string") {
-      throw new ValidationError("data.resource.source_currency is required");
-    }
-    if (typeof resource?.source_amount !== "number") {
-      throw new ValidationError("data.resource.source_amount is required");
-    }
-    if (typeof resource?.target_amount !== "number") {
-      throw new ValidationError("data.resource.target_amount is required");
-    }
-    if (typeof resource?.amount_matched !== "boolean") {
-      throw new ValidationError("data.resource.amount_matched is required");
-    }
-    if (typeof data?.occurred_at !== "string") {
-      throw new ValidationError("data.occurred_at is required");
-    }
-
-    // Verify Wise webhook signature (using Wise's public key)
-    // TODO: Configure Wise public key in your environment
-    const wisePublicKey = process.env.WISE_WEBHOOK_PUBLIC_KEY;
-    if (!wisePublicKey) {
-      logger.warn("WISE_WEBHOOK_PUBLIC_KEY not configured - webhook signature verification disabled");
-    }
-
-    const signature = request.headers["x-signature-sha256"];
-    if (!signature) {
-      logger.warn("Missing X-Signature-SHA256 header - webhook may be unauthenticated");
-      // Continue processing but log warning
-    }
-
-    // Here you would verify the signature using crypto.verifyWiseWebhookSignature()
-    // const rawBody = request.raw.body; // Get raw body string
-    // const isValid = verifyWiseWebhookSignature(wisePublicKey, String(signature), rawBody);
-    // if (!isValid) {
-    //   throw new ValidationError("Invalid Wise webhook signature");
-    // }
-
-    // For now, log the incoming webhook and return success
-    logger.info(
-      {
-        event_type: body.event_type,
-        schema_version: body.schema_version,
-        settlement_reference: resource.settlement_reference,
-        source_currency: resource.source_currency,
-        source_amount: resource.source_amount,
-        target_amount: resource.target_amount,
-        amount_matched: resource.amount_matched,
-      },
-      "Wise bulk settlement webhook received",
-    );
-
-    // Return success immediately to acknowledge receipt
-    return sendSuccess(reply, { status: "ok" });
-  });
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

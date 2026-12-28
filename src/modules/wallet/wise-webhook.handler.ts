@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@prisma/client";
 import { createHash } from "crypto";
+import { config } from "../../config/index.js";
 import { Decimal } from "../../core/decimal.js";
 import { ValidationError } from "../../core/errors.js";
 import { logger } from "../../core/logger.js";
@@ -8,16 +9,19 @@ import {
   verifyWiseWebhookSignature,
   fetchWiseIncomingTransfer,
 } from "./wise-virtual-account.js";
+import { processWiseBulkSettlement } from "./wise-bulk-settlement.js";
 
 /**
- * Platform's own Wise IBAN — PRIMESTACK TECHNOLOGIES LLC
- * BE19 9058 6159 3312 · TRWIBEB1XXX · Wise, Brussels
- *
- * Any inbound credit to this IBAN is automatically credited to
- * VAULT:LOUIS-CALTEN:EUR (or the appropriate vault account by currency).
+ * Platform receiving account from config (WISE_PLATFORM_IBAN / WISE_PLATFORM_BIC).
+ * Inbound credits to that IBAN are credited to the currency vault account.
  */
-const PLATFORM_WISE_IBAN = "BE19905861593312"; // stripped of spaces
-const PLATFORM_WISE_BIC  = "TRWIBEB1XXX";
+function platformWiseIban(): string {
+  return config.wise.platformIban;
+}
+
+function platformWiseBic(): string {
+  return config.wise.platformBic;
+}
 
 /**
  * Maps the currency of an inbound Wise payment to the vault account
@@ -26,7 +30,7 @@ const PLATFORM_WISE_BIC  = "TRWIBEB1XXX";
 function resolveVaultAccountByIban(iban: string, currency: string): string {
   // If it hits our platform IBAN, route by currency into the vault
   const normalizedIban = iban.replace(/\s/g, "").toUpperCase();
-  if (normalizedIban === PLATFORM_WISE_IBAN) {
+  if (normalizedIban === platformWiseIban()) {
     const vaultMap: Record<string, string> = {
       EUR: "VAULT:LOUIS-CALTEN:EUR",
       USD: "VAULT:LOUIS-CALTEN:USD",
@@ -131,7 +135,7 @@ export async function ensurePlatformReserve(prisma: PrismaClient, currency: stri
 export interface WiseWebhookResult {
   received: boolean;
   credited: boolean;
-  status: "CREDITED" | "IGNORED" | "DUPLICATE" | "NO_MATCHING_ACCOUNT";
+  status: string;
   journalEntryRef?: string;
   amount?: string;
   currency?: string;
@@ -533,8 +537,8 @@ export async function handleWiseIncomingTransferWebhook(
       reference:               transfer.reference,
       currency,
       destination:             destAccountCode,
-      platformIban:            PLATFORM_WISE_IBAN,
-      platformBic:             PLATFORM_WISE_BIC,
+      platformIban:            platformWiseIban(),
+      platformBic:             platformWiseBic(),
     },
     lines: [
       { accountCode: fundingCode,    debit: normalizedAmount, credit: "0" },
@@ -609,6 +613,17 @@ export async function handleWiseWebhook(
     throw new ValidationError("Wise webhook body is not valid JSON");
   }
 
+  if (eventType === "bulk-settlement#payment-received") {
+    const bulk = await processWiseBulkSettlement(prisma, rawBody, signature, ip);
+    return {
+      received: bulk.received,
+      credited: bulk.processed,
+      status: bulk.status,
+      amount: undefined,
+      currency: bulk.currency,
+      message: bulk.message,
+    };
+  }
   if (eventType === "incoming-transfer#credited") {
     return handleWiseIncomingTransferWebhook(prisma, rawBody, signature, ip);
   }

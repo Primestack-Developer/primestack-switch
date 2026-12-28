@@ -107,6 +107,11 @@ export async function hmacAuthPlugin(app: FastifyInstance): Promise<void> {
         return;
       }
 
+      // Settlement funds confirmation is an admin-level operation — JWT
+      if (path.match(/^\/settlement\/batches\/[^/]+\/confirm-funds$/)) {
+        return;
+      }
+
       const prefix = config.hmac.headerPrefix.toLowerCase();
       const normalizedHeaders = Object.fromEntries(
         Object.entries(request.headers).map(([name, value]) => [name.toLowerCase(), value]),
