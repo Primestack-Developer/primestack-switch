@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrimeStack — Sender T2T Transfer Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+:root{
+  --navy:#0b1f3a;--blue:#005ea2;--blue-lt:#dce9f5;
+  --green:#1a7a3c;--green-lt:#e4f3ec;
+  --red:#b50909;--red-lt:#fceaea;
+  --gold:#7a5c00;--gold-lt:#fef8e0;
+  --bg:#edf1f8;--surf:#ffffff;
+  --border:#d6dde8;--text:#1b1f27;--muted:#5a6478;
+  --radius:10px;--shadow:0 2px 16px rgba(11,31,58,.09)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-family:'Inter',sans-serif;font-size:15px;color:var(--text);background:var(--bg)}
+body{min-height:100vh}
+
+/* ── HEADER ── */
+.bar{height:5px;background:linear-gradient(90deg,#112e51 0 25%,#fff 25% 50%,#b50909 50% 75%,#061529 75%);position:fixed;top:0;left:0;right:0;z-index:999}
+.hdr{background:var(--navy);position:fixed;top:5px;left:0;right:0;z-index:998;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:1px solid #1e3458}
+.hdr-logo{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:1rem}
+.hdr-box{width:33px;height:33px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.hdr-box svg{fill:none;stroke:#fff;stroke-width:2;width:16px;height:16px}
+.hdr-tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#9ec5f0;font-size:.7rem;font-weight:700;padding:3px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+
+/* ── PAGE ── */
+.page{max-width:960px;margin:0 auto;padding:90px 24px 80px}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#0b1f3a 0%,#143569 100%);color:#fff;border-radius:var(--radius);padding:48px 48px 40px;margin-bottom:30px;position:relative;overflow:hidden}
+.hero::after{content:'SEND';position:absolute;right:-16px;bottom:-24px;font-size:150px;font-weight:900;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:4px 14px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#9ec5f0;margin-bottom:16px}
+.hero h1{font-size:2.4rem;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.hero h1 em{color:#60a5fa;font-style:normal}
+.hero p{font-size:.95rem;color:rgba(255,255,255,.75);line-height:1.75;max-width:640px;margin-bottom:22px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+.hpill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.85)}
+
+/* ── SECTION LABEL ── */
+.sec{display:flex;align-items:center;gap:12px;margin:36px 0 18px;font-size:.65rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.sec::after{content:'';flex:1;height:1px;background:var(--border)}
+.sd{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sdb{background:var(--blue)}.sdg{background:var(--green)}.sdgold{background:#c8960c}.sdr{background:var(--red)}
+
+/* ── STEP CARD ── */
+.step{background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.step-hdr{display:flex;align-items:flex-start;gap:14px;padding:16px 22px;background:var(--bg);border-bottom:1px solid var(--border)}
+.step-n{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;color:#fff;margin-top:1px}
+.nb{background:var(--blue)}.ng{background:var(--green)}.ngold{background:#c8960c}.nr{background:var(--red)}
+.step-title{font-weight:700;font-size:1rem;color:var(--navy);line-height:1.3}
+.step-sub{font-size:.78rem;color:var(--muted);margin-top:3px;line-height:1.5}
+.step-body{padding:20px 24px}
+
+/* ── BOXES ── */
+.box{border-radius:8px;padding:14px 18px;margin:12px 0;font-size:.86rem;line-height:1.75}
+.b-blue{background:var(--blue-lt);border:1px solid #aacae8;color:#0a3966}
+.b-green{background:var(--green-lt);border:1px solid #9fd0b5;color:#0d4824}
+.b-gold{background:var(--gold-lt);border:1px solid #e3cf85;color:var(--gold)}
+.b-red{background:var(--red-lt);border:1px solid #edaaaa;color:#7a0505}
+.b-navy{background:#e8ecf4;border:1px solid #aebbd0;color:var(--navy)}
+.wsee{border-left:3px solid var(--blue);background:#f7f9fc;border-radius:0 8px 8px 0;padding:11px 16px;margin:10px 0;font-size:.83rem;line-height:1.65}
+.wsee-title{font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:5px}
+.wg{border-left-color:var(--green)}.wr{border-left-color:var(--red)}.wgold{border-left-color:#c8960c}
+
+/* ── CODE ── */
+.code{background:#0d1a2e;color:#9ec5f0;border-radius:8px;padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.9;overflow-x:auto;margin:12px 0;border:1px solid #1a3458;position:relative}
+.code button{position:absolute;top:9px;right:10px;cursor:pointer;background:#1a3458;border:1px solid #2a5080;color:#90bfed;padding:3px 10px;border-radius:4px;font-size:.65rem;font-family:inherit}
+.code button:hover{background:#2a5080}
+.ck{color:#60a5fa}.cv{color:#4ade80}.cs{color:#fde68a}.cc{color:#384a60;font-style:italic}.chi{color:#f9a8d4;font-weight:700}
+code{font-family:'JetBrains Mono',monospace;font-size:.78rem;background:#edf1f8;padding:2px 6px;border-radius:4px;border:1px solid var(--border);color:var(--blue)}
+.cb{cursor:pointer;background:#e8ecf4;border:1px solid #aebbd0;color:var(--navy);padding:1px 7px;border-radius:4px;font-size:.65rem;font-family:inherit;vertical-align:middle;margin-left:5px}
+.cb:hover{background:var(--blue-lt)}
+
+/* ── TABLE ── */
+.tw{overflow-x:auto;border-radius:8px;border:1px solid var(--border);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+th{text-align:left;padding:9px 14px;background:var(--bg);color:var(--muted);font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;font-weight:700;border-bottom:2px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f6f8fb}
+
+/* ── FLOW ── */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:16px 0;justify-content:center}
+.fb{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;text-align:center;min-width:110px}
+.fb-t{font-size:.72rem;font-weight:700;color:var(--navy)}
+.fb-s{font-size:.62rem;color:var(--muted);margin-top:2px}
+.fa{font-size:1.1rem;color:var(--blue);padding:0 5px;font-weight:700}
+.fb.act{background:var(--blue-lt);border-color:var(--blue)}.fb.act .fb-t{color:var(--blue)}
+.fb.ok{background:var(--green-lt);border-color:var(--green)}.fb.ok .fb-t{color:var(--green)}
+.fb.money{background:#fef8e0;border-color:#c8960c}.fb.money .fb-t{color:var(--gold)}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ── CREDS BOX ── */
+.creds{background:linear-gradient(135deg,#0b1f3a,#143569);color:#fff;border-radius:var(--radius);padding:26px 30px;margin:12px 0}
+.cr-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#9ec5f0;margin-bottom:14px}
+.cr-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);gap:16px;align-items:flex-start}
+.cr-row:last-child{border-bottom:none}
+.cr-lbl{font-size:.7rem;color:rgba(255,255,255,.5);font-weight:600;min-width:170px;flex-shrink:0}
+.cr-val{font-family:'JetBrains Mono',monospace;font-size:.86rem;font-weight:700;color:#fff;word-break:break-all;text-align:right}
+.cr-val.accent{color:#60a5fa;font-size:.95rem}
+.cr-val.gold{color:#fbbf24}
+
+/* ── PROGRESS TRACKER ── */
+.tracker{background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;box-shadow:var(--shadow)}
+.tracker-title{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:14px}
+.tracker-steps{display:flex;gap:0;position:relative}
+.tracker-steps::before{content:'';position:absolute;top:14px;left:16px;right:16px;height:2px;background:var(--border);z-index:0}
+.ts{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:1}
+.ts-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:var(--muted)}
+.ts-dot.done{background:var(--green);border-color:var(--green);color:#fff}
+.ts-dot.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.ts-lbl{font-size:.6rem;font-weight:700;text-align:center;color:var(--muted);max-width:70px;line-height:1.3}
+.ts-lbl.active{color:var(--blue)}.ts-lbl.done{color:var(--green)}
+
+/* ── FOOTER ── */
+.footer{margin-top:50px;background:var(--navy);color:rgba(255,255,255,.65);border-radius:var(--radius);padding:24px 28px;text-align:center;font-size:.78rem;line-height:1.9}
+.footer strong{color:#fff}
+
+@media(max-width:768px){.g2{grid-template-columns:1fr}.hero{padding:28px 20px}.hero h1{font-size:1.6rem}.hdr{padding:0 16px}.page{padding:80px 14px 60px}.cr-row{flex-direction:column;gap:4px}.cr-val{text-align:left}.flow{flex-direction:column;gap:4px}.fa{transform:rotate(90deg)}.tracker-steps{flex-direction:column;gap:8px}.tracker-steps::before{display:none}}
+@media print{.bar,.hdr{display:none}.page{padding-top:20px}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header class="hdr">
+  <div class="hdr-logo">
+    <div class="hdr-box"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    PrimeStack Global Server Network
+  </div>
+  <span class="hdr-tag">Sender — T2T Transfer Guide</span>
+</header>
+
+<div class="page">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">For Sending Institution / Treasury Officer</div>
+  <h1>How to Send Funds<br><em>Terminal to Terminal</em></h1>
+  <p>This document is for the <strong style="color:#fff">sender only</strong>. It covers every step from registering your server's IP to pushing the funds and receiving confirmation. Follow in exact order. Do not skip any step.</p>
+  <div class="hero-pills">
+    <span class="hpill">Step 1 — Register your IP</span>
+    <span class="hpill">Step 2 — Open firewall</span>
+    <span class="hpill">Step 3 — Ping connection</span>
+    <span class="hpill">Step 4 — Sign &amp; send</span>
+    <span class="hpill">Step 5 — Confirm</span>
+  </div>
+</div>
+
+<!-- PROGRESS TRACKER -->
+<div class="tracker">
+  <div class="tracker-title">Your progress through the connection process</div>
+  <div class="tracker-steps">
+    <div class="ts"><div class="ts-dot active">1</div><div class="ts-lbl active">Know your IP</div></div>
+    <div class="ts"><div class="ts-dot">2</div><div class="ts-lbl">Register IP</div></div>
+    <div class="ts"><div class="ts-dot">3</div><div class="ts-lbl">Open firewall</div></div>
+    <div class="ts"><div class="ts-dot">4</div><div class="ts-lbl">Ping &amp; verify</div></div>
+    <div class="ts"><div class="ts-dot">5</div><div class="ts-lbl">Sign request</div></div>
+    <div class="ts"><div class="ts-dot">6</div><div class="ts-lbl">Send transfer</div></div>
+    <div class="ts"><div class="ts-dot">7</div><div class="ts-lbl">Confirm receipt</div></div>
+  </div>
+</div>
+
+<!-- PROCESS OVERVIEW -->
+<div style="background:var(--surf);border:1px solid var(--border);border-radius:var(--radius);padding:20px 26px;box-shadow:var(--shadow);margin-bottom:24px">
+  <div style="font-size:.88rem;font-weight:700;color:var(--navy);margin-bottom:12px">How the connection and money flow works</div>
+  <div class="flow">
+    <div class="fb act"><div class="fb-t">Your Server</div><div class="fb-s">Static IP required</div></div>
+    <div class="fa">→</div>
+    <div class="fb act"><div class="fb-t">Register IP</div><div class="fb-s">whitelist added</div></div>
+    <div class="fa">→</div>
+    <div class="fb act"><div class="fb-t">POST /t2t/ping</div><div class="fb-s">connection test</div></div>
+    <div class="fa">→</div>
+    <div class="fb act"><div class="fb-t">Platform pings back</div><div class="fb-s">TCP :443 to you</div></div>
+    <div class="fa">→</div>
+    <div class="fb ok"><div class="fb-t">POST /t2t/transfer</div><div class="fb-s">signed HMAC</div></div>
+    <div class="fa">→</div>
+    <div class="fb ok"><div class="fb-t">Ledger credited</div><div class="fb-s">EP022162</div></div>
+    <div class="fa">→</div>
+    <div class="fb money"><div class="fb-t">ICICI Bank</div><div class="fb-s">029905003783</div></div>
+  </div>
+  <div style="margin-top:12px;font-size:.82rem;color:var(--muted);line-height:1.75"><strong style="color:var(--navy)">Important:</strong> This is a software-to-software API connection. Your server makes HTTPS calls to the PrimeStack API. No bank branch visit, no SWIFT wire, no manual step — the API does everything.</div>
+</div>
+
+<!-- CREDENTIALS BOX -->
+<div class="sec"><span class="sd sdb"></span>Your Connection Credentials — Keep These Secret</div>
+<div class="creds">
+  <div class="cr-title">PrimeStack Receiver Credentials — issued to you</div>
+  <div class="cr-row"><div class="cr-lbl">API Hostname</div><div class="cr-val accent">primestack-switch-kui0.onrender.com <button class="cb" onclick="cp(this,'primestack-switch-kui0.onrender.com')">copy</button></div></div>
+  <div class="cr-row"><div class="cr-lbl">Port</div><div class="cr-val accent">443 (HTTPS / TLS 1.2+)</div></div>
+  <div class="cr-row"><div class="cr-lbl">Receiver Terminal ID</div><div class="cr-val accent">EP022162 <button class="cb" onclick="cp(this,'EP022162')">copy</button></div></div>
+  <div class="cr-row"><div class="cr-lbl">Account (USD)</div><div class="cr-val gold">EP022162 <button class="cb" onclick="cp(this,'EP022162')">copy</button></div></div>
+  <div class="cr-row"><div class="cr-lbl">Account (EUR / GBP / AED / INR)</div><div class="cr-val gold">EP022162 (same destId for all currencies)</div></div>
+  <div class="cr-row"><div class="cr-lbl">HMAC Key ID</div><div class="cr-val">psk_ep022162_001 <button class="cb" onclick="cp(this,'psk_ep022162_001')">copy</button></div></div>
+  <div class="cr-row"><div class="cr-lbl">HMAC Secret</div><div class="cr-val" style="font-size:.75rem">b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1 <button class="cb" onclick="cp(this,'b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1')">copy</button></div></div>
+  <div class="cr-row"><div class="cr-lbl">Platform Egress Ranges</div><div class="cr-val" style="font-size:.8rem">74.220.49.0/24 and 74.220.57.0/24 — allow in YOUR firewall</div></div>
+  <div class="cr-row"><div class="cr-lbl">Operations Contact</div><div class="cr-val">ops@primestack.io</div></div>
+</div>
+
+<!-- ═══ STEP 1 ═══ -->
+<div class="sec"><span class="sd sdb"></span>Step 1 — Find Your Server's Static Outbound IP</div>
+<div class="step">
+  <div class="step-hdr">
+    <div class="step-n nb">1</div>
+    <div>
+      <div class="step-title">Identify the IP address your server sends from</div>
+      <div class="step-sub">This must be a static IP — the IP that your server uses for outbound HTTPS connections</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="box b-blue">
+      <strong>Run this command on your server</strong> (not your laptop — on the actual machine that will make the transfer calls):
+    </div>
+    <div class="code" id="c1"><button onclick="cpb('c1')">copy</button>
+<span class="cc"># Linux / Mac — run on the server that will send transfers</span>
+curl https://api.ipify.org
+
+<span class="cc"># Windows Server PowerShell</span>
+Invoke-RestMethod 'https://api.ipify.org'
+
+<span class="cc"># The command prints your server's public outbound IP, e.g.:</span>
+203.0.113.42
+    </div>
+    <div class="g2" style="gap:12px">
+      <div class="wsee wg">
+        <div class="wsee-title">Static IP — ready to register</div>
+        If the IP is the same every time you run the command, it is static. Write it down and go to Step 2.
+      </div>
+      <div class="wsee wr">
+        <div class="wsee-title">Dynamic IP — you must fix this first</div>
+        If the IP changes between restarts or days, contact your cloud provider and assign an Elastic IP / Static IP to your server. Dynamic IPs mean every request will be blocked with HTTP 403.
+      </div>
+    </div>
+    <div class="box b-gold">
+      <strong>Behind a load balancer or NAT gateway?</strong> The IP you see must be the outbound NAT IP, not the private IP of your VM. Test from the actual machine, not from your laptop behind the same NAT.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STEP 2 ═══ -->
+<div class="sec"><span class="sd sdb"></span>Step 2 — Register Your IP with PrimeStack</div>
+<div class="step">
+  <div class="step-hdr">
+    <div class="step-n nb">2</div>
+    <div>
+      <div class="step-title">Add your IP to the PrimeStack whitelist — two ways</div>
+      <div class="step-sub">Your IP must be registered before the platform will accept any connection from you, including pings</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="box b-blue">
+      <strong>Option A — Email PrimeStack (easiest, fastest):</strong><br>
+      Email <strong>ops@primestack.io</strong> with subject: <strong>T2T IP Registration — [Your Company]</strong><br>
+      Include your static outbound IP. PrimeStack will add it within 10 minutes during business hours.
+    </div>
+    <div class="box b-blue" style="margin-top:0">
+      <strong>Option B — Self-register via API</strong> (requires the HMAC key from the credentials box above):
+    </div>
+    <div class="code" id="c2"><button onclick="cpb('c2')">copy</button>
+<span class="cc">// POST /t2t/whitelist — register your static IP</span>
+<span class="cc">// Include your HMAC-signed headers (see Step 4 for how to sign)</span>
+
+POST https://primestack-switch-kui0.onrender.com/t2t/whitelist
+Content-Type: application/json
+x-primestack-key-id: psk_ep022162_001
+x-primestack-timestamp: [unix seconds]
+x-primestack-signature: [hmac-sha256 hex]
+
+{
+  <span class="ck">"ip"</span>:          <span class="cs">"203.0.113.42"</span>,                      <span class="cc">// your static outbound IP</span>
+  <span class="ck">"action"</span>:      <span class="cs">"add"</span>,
+  <span class="ck">"note"</span>:        <span class="cs">"Production sender — YOURCOMPANY"</span>,
+  <span class="ck">"callbackUrl"</span>: <span class="cs">"https://your-server.com/t2t/notify"</span>  <span class="cc">// optional: receive callbacks from PrimeStack</span>
+}
+
+<span class="cc">// Success response:</span>
+{
+  <span class="ck">"success"</span>: <span class="cv">true</span>,
+  <span class="ck">"data"</span>: {
+    <span class="ck">"ip"</span>:      <span class="cs">"203.0.113.42"</span>,
+    <span class="ck">"action"</span>: <span class="cs">"added"</span>,
+    <span class="ck">"message"</span>:<span class="cs">"IP whitelisted successfully"</span>
+  }
+}
+    </div>
+    <div class="box b-gold">
+      <strong>callbackUrl</strong> — if you provide this, PrimeStack will POST a signed JSON notification to your server after the TCP probe in Step 4. Your server can verify the signature and use this as a "connection established" signal. It must be an <strong>https://</strong> URL reachable from the internet.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STEP 3 ═══ -->
+<div class="sec"><span class="sd sdb"></span>Step 3 — Open Your Firewall for PrimeStack</div>
+<div class="step">
+  <div class="step-hdr">
+    <div class="step-n nb">3</div>
+    <div>
+      <div class="step-title">Allow inbound TCP port 443 from PrimeStack's outbound IP ranges</div>
+      <div class="step-sub">PrimeStack will TCP-probe your server to confirm it can reach you — your firewall must allow this</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="box b-blue">
+      <strong>Allow inbound TCP connections on port 443 from:</strong><br><br>
+      ▸ <code>74.220.49.0/24</code> — PrimeStack platform egress range 1<br>
+      ▸ <code>74.220.57.0/24</code> — PrimeStack platform egress range 2<br><br>
+      Port 80 is also probed as a fallback. If your server only runs HTTPS, port 443 alone is enough.
+    </div>
+    <div class="g2" style="gap:12px">
+      <div>
+        <div class="code" id="c3a" style="margin:0"><button onclick="cpb('c3a')">copy</button>
+<span class="cc"># Linux iptables</span>
+iptables -A INPUT -s 74.220.49.0/24 -p tcp --dport 443 -j ACCEPT
+iptables -A INPUT -s 74.220.57.0/24 -p tcp --dport 443 -j ACCEPT
+        </div>
+      </div>
+      <div>
+        <div class="code" id="c3b" style="margin:0"><button onclick="cpb('c3b')">copy</button>
+<span class="cc"># AWS Security Group inbound rule</span>
+Type: Custom TCP
+Port: 443
+Source: 74.220.49.0/24
+Source: 74.220.57.0/24
+        </div>
+      </div>
+    </div>
+    <div class="tw" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Cloud</th><th>Where to add the rule</th></tr></thead>
+        <tbody>
+          <tr><td><strong>AWS</strong></td><td>EC2 → Security Groups → Inbound rules → Add rule: TCP 443 from 74.220.49.0/24 and 74.220.57.0/24</td></tr>
+          <tr><td><strong>Google Cloud</strong></td><td>VPC → Firewall rules → Allow ingress TCP 443 from source ranges 74.220.49.0/24, 74.220.57.0/24</td></tr>
+          <tr><td><strong>Azure</strong></td><td>Network Security Group → Inbound security rules → Allow TCP 443 from 74.220.49.0/24, 74.220.57.0/24</td></tr>
+          <tr><td><strong>Hetzner / bare metal</strong></td><td>ufw allow from 74.220.49.0/24 to any port 443 proto tcp</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box b-red">
+      <strong>If you skip this step:</strong> The platform TCP probe will fail (ECONNREFUSED) and PrimeStack will show your IP as unreachable. The transfer call in Step 6 will still be accepted as long as your IP is whitelisted — but without the probe your connection is unverified and PrimeStack will flag it.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STEP 4 ═══ -->
+<div class="sec"><span class="sd sdb"></span>Step 4 — Ping the Platform — Test Your Connection</div>
+<div class="step">
+  <div class="step-hdr">
+    <div class="step-n nb">4</div>
+    <div>
+      <div class="step-title">POST to /t2t/ping — platform checks your IP and responds immediately</div>
+      <div class="step-sub">No authentication needed for this endpoint — the platform identifies you purely by your IP address</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="box b-blue">
+      <strong>Run this from your server</strong> to confirm your IP is whitelisted and the connection is live:
+    </div>
+    <div class="code" id="c4"><button onclick="cpb('c4')">copy</button>
+<span class="cc">// No auth headers needed — platform reads your outbound IP</span>
+POST https://primestack-switch-kui0.onrender.com/t2t/ping
+Content-Type: application/json
+
+{
+  <span class="ck">"terminalId"</span>: <span class="cs">"YOUR_TERMINAL_ID"</span>   <span class="cc">// optional — for logging only</span>
+}
+
+<span class="cc">// GOOD — your IP is whitelisted:</span>
+{
+  <span class="ck">"data"</span>: {
+    <span class="ck">"reachable"</span>:   <span class="cv">true</span>,
+    <span class="ck">"whitelisted"</span>: <span class="cv">true</span>,
+    <span class="ck">"callerIp"</span>:   <span class="cs">"203.0.113.42"</span>,
+    <span class="ck">"serverTime"</span>: <span class="cs">"2026-12-29T10:00:00Z"</span>,
+    <span class="ck">"message"</span>:    <span class="cs">"Connection check successful. Your IP is whitelisted."</span>
+  }
+}
+
+<span class="cc">// BLOCKED — IP not registered yet:</span>
+{
+  <span class="ck">"data"</span>: {
+    <span class="ck">"reachable"</span>:   <span class="cv">false</span>,
+    <span class="ck">"whitelisted"</span>: <span class="cv">false</span>,
+    <span class="ck">"message"</span>:    <span class="cs">"Your IP is not whitelisted. Ask the receiver to add it."</span>
+  }
+}
+    </div>
+    <div class="g2" style="gap:12px">
+      <div class="wsee wg">
+        <div class="wsee-title">whitelisted: true — proceed to Step 5</div>
+        Your IP is registered. The platform will now TCP-probe your server on port 443 and fire a callback to your callbackUrl (if you set one). When you receive the callback, the full two-way connection is established.
+      </div>
+      <div class="wsee wr">
+        <div class="wsee-title">whitelisted: false — go back to Step 2</div>
+        Your IP is not in the whitelist yet. Email ops@primestack.io or call POST /t2t/whitelist again. Do NOT attempt a transfer — it will return HTTP 403.
+      </div>
+    </div>
+    <div class="wsee wgold">
+      <div class="wsee-title">What PrimeStack does after your ping</div>
+      PrimeStack's server opens a TCP connection from <code>74.220.49.x</code> or <code>74.220.57.x</code> to your IP on port 443, measures latency, and if you gave a callbackUrl in Step 2, POSTs a signed notification to it. That callback body is HMAC-signed — verify it using the same secret from the credentials box.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STEP 5 ═══ -->
+<div class="sec"><span class="sd sdb"></span>Step 5 — Build Your HMAC Signature</div>
+<div class="step">
+  <div class="step-hdr">
+    <div class="step-n nb">5</div>
+    <div>
+      <div class="step-title">Every transfer request must be signed with HMAC-SHA256</div>
+      <div class="step-sub">Three required headers on every request — unsigned requests are rejected with HTTP 401</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="box b-blue">
+      <strong>The signing string</strong> is 4 lines separated by newline (<code>\n</code>):
+      <div style="margin-top:8px;font-family:monospace;background:#e8ecf4;padding:10px 14px;border-radius:6px;font-size:.82rem;line-height:1.9">
+        METHOD<br>/path/to/endpoint<br>unix_timestamp_in_seconds<br>sha256_hex_of_request_body
+      </div>
+    </div>
+    <div class="code" id="c5a"><button onclick="cpb('c5a')">copy</button>
+<span class="cc">// Node.js — sign a request</span>
+<span class="ck">const</span> crypto = require(<span class="cs">'crypto'</span>);
+
+<span class="ck">const</span> SECRET    = <span class="cs">'b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1'</span>;
+<span class="ck">const</span> KEY_ID    = <span class="cs">'psk_ep022162_001'</span>;
+
+<span class="ck">const</span> method    = <span class="cs">'POST'</span>;
+<span class="ck">const</span> path      = <span class="cs">'/t2t/transfer'</span>;
+<span class="ck">const</span> timestamp = String(Math.floor(Date.now() / <span class="cv">1000</span>));  <span class="cc">// fresh each request</span>
+<span class="ck">const</span> body      = JSON.stringify(payload);
+<span class="ck">const</span> bodyHash  = crypto.createHash(<span class="cs">'sha256'</span>).update(body).digest(<span class="cs">'hex'</span>);
+<span class="ck">const</span> sigStr    = <span class="cs">`${method}\n${path}\n${timestamp}\n${bodyHash}`</span>;
+<span class="ck">const</span> signature = crypto.createHmac(<span class="cs">'sha256'</span>, SECRET).update(sigStr).digest(<span class="cs">'hex'</span>);
+
+<span class="cc">// Headers to add to every request:</span>
+<span class="cs">'x-primestack-key-id'</span>:    KEY_ID
+<span class="cs">'x-primestack-timestamp'</span>: timestamp
+<span class="cs">'x-primestack-signature'</span>: signature
+<span class="cs">'x-primestack-nonce'</span>:     uniqueNonce    <span class="cc">// new unique string each request, 16-128 chars</span>
+<span class="cs">'x-primestack-idempotency-key'</span>: yourRef  <span class="cc">// your unique reference, 16-128 chars</span>
+    </div>
+    <div class="code" id="c5b"><button onclick="cpb('c5b')">copy</button>
+<span class="cc"># Python — sign a request</span>
+<span class="ck">import</span> hashlib, hmac, time, json, secrets
+
+SECRET    = <span class="cs">'b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1'</span>
+KEY_ID    = <span class="cs">'psk_ep022162_001'</span>
+
+timestamp = str(int(time.time()))
+body      = json.dumps(payload, separators=(<span class="cs">','</span>,<span class="cs">':'</span>))
+body_hash = hashlib.sha256(body.encode()).hexdigest()
+sig_str   = <span class="cs">f"POST\n/t2t/transfer\n{timestamp}\n{body_hash}"</span>
+signature = hmac.new(SECRET.encode(), sig_str.encode(), hashlib.sha256).hexdigest()
+nonce     = secrets.token_hex(<span class="cv">16</span>)
+
+<span class="cc"># Headers:</span>
+{
+  <span class="cs">'x-primestack-key-id'</span>:          KEY_ID,
+  <span class="cs">'x-primestack-timestamp'</span>:       timestamp,
+  <span class="cs">'x-primestack-signature'</span>:       signature,
+  <span class="cs">'x-primestack-nonce'</span>:           nonce,
+  <span class="cs">'x-primestack-idempotency-key'</span>: your_unique_ref
+}
+    </div>
+    <div class="g2" style="gap:12px">
+      <div class="box b-red" style="margin:0">
+        <strong>Timestamp rule:</strong> Must be within ±300 seconds of server time. Always generate fresh per request. Never reuse.
+      </div>
+      <div class="box b-red" style="margin:0">
+        <strong>Nonce rule:</strong> Must be unique per request. Redis blocks re-used nonces for 10 minutes. Use UUID or random hex.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STEP 6 ═══ -->
+<div class="sec"><span class="sd sdg"></span>Step 6 — Send the Transfer</div>
+<div class="step">
+  <div class="step-hdr">
+    <div class="step-n ng">6</div>
+    <div>
+      <div class="step-title">POST /t2t/transfer — this is the actual call that moves the funds</div>
+      <div class="step-sub">Requires all 5 HMAC headers from Step 5. Your IP must be whitelisted from Step 2.</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="code" id="c6"><button onclick="cpb('c6')">copy</button>
+POST https://primestack-switch-kui0.onrender.com/t2t/transfer
+Content-Type: application/json
+x-primestack-key-id:          psk_ep022162_001
+x-primestack-timestamp:       <span class="cv">1735468800</span>              <span class="cc">// current Unix seconds</span>
+x-primestack-signature:       <span class="cv">a3f7b2c1d4e5f6...</span>         <span class="cc">// your computed HMAC hex</span>
+x-primestack-nonce:           <span class="cv">txn-20261229-001-7f3a</span>    <span class="cc">// unique per request</span>
+x-primestack-idempotency-key: <span class="cv">T2T-YOURCOMPANY-20261229-001</span>  <span class="cc">// your reference</span>
+
+{
+  <span class="ck">"sourceId"</span>:    <span class="cs">"YOUR_TERMINAL_ID"</span>,   <span class="cc">// your terminal ID registered with PrimeStack</span>
+  <span class="ck">"destId"</span>:      <span class="chi">"EP022162"</span>,           <span class="cc">// PrimeStack receiver — EXACT VALUE, do not change</span>
+  <span class="ck">"amount"</span>:      <span class="cs">"5000000.00"</span>,         <span class="cc">// exact — max 4 decimal places, max 10,000,000</span>
+  <span class="ck">"currency"</span>:    <span class="cs">"USD"</span>,                <span class="cc">// USD | EUR | GBP | AED | INR</span>
+  <span class="ck">"description"</span>: <span class="cs">"Institutional Transfer — [Purpose]"</span>,
+  <span class="ck">"externalRef"</span>: <span class="cs">"YOUR-INTERNAL-REF-OR-UETR"</span>,
+  <span class="ck">"feeAmount"</span>:   <span class="cs">"0.00"</span>,
+  <span class="ck">"metadata"</span>: {
+    <span class="ck">"senderName"</span>: <span class="cs">"Your Institution Name"</span>,
+    <span class="ck">"senderBic"</span>:  <span class="cs">"YOURBICXXXX"</span>,
+    <span class="ck">"purpose"</span>:    <span class="cs">"T2T Institutional Transfer"</span>
+  }
+}
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Currency</th><th>Use this exact destId</th><th>What gets credited</th></tr></thead>
+        <tbody>
+          <tr><td><strong>USD</strong></td><td><code>EP022162</code> <button class="cb" onclick="cp(this,'EP022162')">copy</button></td><td>TERMINAL-EP022162-USD → settles to ICICI</td></tr>
+          <tr><td><strong>EUR</strong></td><td><code>EP022162</code></td><td>TERMINAL-EP022162-EUR → settles to ICICI SWIFT</td></tr>
+          <tr><td><strong>GBP</strong></td><td><code>EP022162</code></td><td>TERMINAL-EP022162-GBP → settles to ICICI SWIFT</td></tr>
+          <tr><td><strong>AED</strong></td><td><code>EP022162</code></td><td>TERMINAL-EP022162-AED → settles to ICICI SWIFT</td></tr>
+          <tr><td><strong>INR</strong></td><td><code>EP022162</code></td><td>TERMINAL-EP022162-INR → settles via NEFT/RTGS to ICICI</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box b-red">
+      <strong>destId must be exactly <code>EP022162</code></strong> — no prefix, no suffix. One wrong character and the transfer cannot route.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STEP 7 ═══ -->
+<div class="sec"><span class="sd sdg"></span>Step 7 — Read the Response and Confirm</div>
+<div class="step">
+  <div class="step-hdr">
+    <div class="step-n ng">7</div>
+    <div>
+      <div class="step-title">HTTP 201 = transfer completed and recorded in ledger</div>
+      <div class="step-sub">Save the journalEntryRef — it is your legally binding proof of transfer</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="code" id="c7"><button onclick="cpb('c7')">copy</button>
+<span class="cc">// SUCCESS — HTTP 201 Created</span>
+{
+  <span class="ck">"success"</span>: <span class="cv">true</span>,
+  <span class="ck">"data"</span>: {
+    <span class="ck">"reference"</span>:       <span class="cs">"TRF-A3F7B2C1D4E5F..."</span>,
+    <span class="ck">"status"</span>:          <span class="chi">"COMPLETED"</span>,
+    <span class="ck">"amount"</span>:          <span class="cs">"5000000.0000"</span>,
+    <span class="ck">"currency"</span>:        <span class="cs">"USD"</span>,
+    <span class="ck">"feeAmount"</span>:       <span class="cs">"0.0000"</span>,
+    <span class="ck">"netAmount"</span>:       <span class="cs">"5000000.0000"</span>,
+    <span class="ck">"sourceId"</span>:        <span class="cs">"YOUR_TERMINAL_ID"</span>,
+    <span class="ck">"destId"</span>:          <span class="cs">"EP022162"</span>,
+    <span class="ck">"journalEntryRef"</span>: <span class="chi">"JE-xxxxxxxxxxxxxxxx"</span>,  <span class="cc">// ← SAVE THIS — ledger proof</span>
+    <span class="ck">"sourceBalance"</span>:   <span class="cs">"..."</span>,
+    <span class="ck">"destBalance"</span>:     <span class="cs">"..."</span>
+  }
+}
+
+<span class="cc">// DUPLICATE (safe) — HTTP 200 — your idempotency key was already processed</span>
+{ <span class="ck">"data"</span>: { <span class="ck">"status"</span>: <span class="cs">"COMPLETED"</span>, <span class="ck">"duplicate"</span>: <span class="cv">true</span> } }
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>HTTP Code</th><th>Meaning</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td><span style="color:var(--green);font-weight:700">201</span></td><td>Transfer completed</td><td>Save journalEntryRef, email PrimeStack confirmation</td></tr>
+          <tr><td><span style="color:var(--blue);font-weight:700">200</span> + duplicate:true</td><td>Already processed (safe retry)</td><td>Use the journalEntryRef from first attempt</td></tr>
+          <tr><td><span style="color:var(--red);font-weight:700">401</span></td><td>Invalid HMAC signature or stale timestamp</td><td>Regenerate timestamp and signature, retry</td></tr>
+          <tr><td><span style="color:var(--red);font-weight:700">403</span></td><td>IP not whitelisted</td><td>Go back to Step 2 — your IP is not registered</td></tr>
+          <tr><td><span style="color:var(--red);font-weight:700">409</span></td><td>Nonce already used</td><td>Generate a new nonce and retry</td></tr>
+          <tr><td><span style="color:var(--red);font-weight:700">422</span></td><td>Invalid fields</td><td>Check destId is exactly EP022162, amount format, currency code</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box b-green">
+      <strong>After HTTP 201:</strong> Email <strong>ops@primestack.io</strong> with subject <strong>T2T Transfer Sent — [journalEntryRef] — [Amount] [Currency]</strong>. Include the full journalEntryRef, your reference, amount, currency, and timestamp. PrimeStack will confirm receipt and settle to ICICI.
+    </div>
+    <div class="box b-blue">
+      <strong>Check transfer status anytime:</strong><br>
+      <code>GET https://primestack-switch-kui0.onrender.com/t2t/transfers/[your-reference]</code><br>
+      Requires the same HMAC-signed headers. Returns current status: PENDING | PROCESSING | COMPLETED | FAILED.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ QUICK REF ═══ -->
+<div class="sec"><span class="sd sdb"></span>Quick Reference — All Connection Parameters</div>
+<div class="tw">
+  <table>
+    <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td><strong>API Hostname</strong></td><td><code>primestack-switch-kui0.onrender.com</code> <button class="cb" onclick="cp(this,'primestack-switch-kui0.onrender.com')">copy</button></td></tr>
+      <tr><td><strong>Port</strong></td><td><code>443</code> — HTTPS / TLS 1.2+</td></tr>
+      <tr><td><strong>Ping endpoint</strong></td><td><code>POST /t2t/ping</code> — no auth, identified by IP</td></tr>
+      <tr><td><strong>Transfer endpoint</strong></td><td><code>POST /t2t/transfer</code> — HMAC-SHA256 auth required</td></tr>
+      <tr><td><strong>Status endpoint</strong></td><td><code>GET /t2t/transfers/{reference}</code> — HMAC auth required</td></tr>
+      <tr><td><strong>Receiver destId</strong></td><td><code>EP022162</code> <button class="cb" onclick="cp(this,'EP022162')">copy</button> — exact value, all currencies</td></tr>
+      <tr><td><strong>Receiver MSN</strong></td><td><code>PSN-EP022162-001</code></td></tr>
+      <tr><td><strong>HMAC Key ID</strong></td><td><code>psk_ep022162_001</code> <button class="cb" onclick="cp(this,'psk_ep022162_001')">copy</button></td></tr>
+      <tr><td><strong>HMAC Secret</strong></td><td><code>b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1</code> <button class="cb" onclick="cp(this,'b9b0e96a875a897d1034296bacce0d93ad6306a851000f0c97e8e9ba45bcfeb1')">copy</button></td></tr>
+      <tr><td><strong>Platform egress 1</strong></td><td><code>74.220.49.0/24</code> — allow inbound in your firewall</td></tr>
+      <tr><td><strong>Platform egress 2</strong></td><td><code>74.220.57.0/24</code> — allow inbound in your firewall</td></tr>
+      <tr><td><strong>Platform inbound IPs</strong></td><td><code>216.24.57.16</code> / <code>216.24.57.18</code> — DNS-resolved, always use hostname</td></tr>
+      <tr><td><strong>Operations email</strong></td><td><code>ops@primestack.io</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- NEVER DO -->
+<div class="sec"><span class="sd sdr"></span>What Must Never Happen</div>
+<div class="g2" style="gap:12px">
+  <div>
+    <div class="box b-red" style="margin-bottom:8px"><strong>Never reuse a nonce.</strong> Generate a new one for every request. Redis blocks replays for 10 minutes.</div>
+    <div class="box b-red" style="margin-bottom:8px"><strong>Never reuse an idempotency key with different parameters.</strong> Same key + different amount = HTTP 409 Conflict.</div>
+    <div class="box b-red"><strong>Never commit the HMAC secret to code or logs.</strong> Store as an encrypted environment variable. If exposed, email ops@primestack.io immediately to rotate.</div>
+  </div>
+  <div>
+    <div class="box b-red" style="margin-bottom:8px"><strong>Never attempt a transfer if /t2t/ping returns whitelisted: false.</strong> Fix the IP registration first.</div>
+    <div class="box b-red" style="margin-bottom:8px"><strong>Never use a stale timestamp.</strong> More than ±5 minutes from server time = HTTP 401. Always generate fresh.</div>
+    <div class="box b-red"><strong>Never send destId as anything other than exactly <code>EP022162</code>.</strong> Any deviation routes to no account.</div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>PrimeStack Global Server Network</strong> — Sender T2T Transfer Guide<br>
+  Receiver: EP022162 &nbsp;|&nbsp; API: primestack-switch-kui0.onrender.com:443<br>
+  ICICI Final Destination: 029905003783 &nbsp;|&nbsp; IFSC: ICIC0000299 &nbsp;|&nbsp; SWIFT: ICICINBBXXX<br><br>
+  Questions: <strong>ops@primestack.io</strong> — Version 1.0 — December 2026 — Confidential
+</div>
+</div><!-- /page -->
+<script>
+function cp(btn,txt){navigator.clipboard.writeText(txt).then(function(){var o=btn.textContent;btn.textContent='copied!';btn.style.background='#1a7a3c';btn.style.color='#fff';setTimeout(function(){btn.textContent=o;btn.style.background='';btn.style.color='';},1600);});}
+function cpb(id){var el=document.getElementById(id);var t=(el.innerText||el.textContent||'').replace(/^copy\s*/,'').trim();navigator.clipboard.writeText(t).then(function(){var b=el.querySelector('button');if(b){var o=b.textContent;b.textContent='copied!';b.style.background='#1a7a3c';setTimeout(function(){b.textContent=o;b.style.background='';},1600);}});}
+</script>
+</body>
+</html>
