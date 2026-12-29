@@ -36,8 +36,17 @@ process.env.PRIMESTACK_API_URL = `http://127.0.0.1:${API_PORT}`;
 // injects, e.g. 10000) it would collide with the dashboard below, which binds
 // SINGLE_PORT — the port Render routes external traffic to.
 process.env.PORT = API_PORT;
-await import('./dist/server.js');
-console.log(`[platform] Fastify API starting on internal port ${API_PORT}`);
+// Use tsx to run the TypeScript source directly — no compile step needed.
+// This is the same path as `npm run dev` (tsx watch src/server.ts).
+const { spawn: spawnApi } = await import('node:child_process');
+const tsxBin = new URL('./node_modules/.bin/tsx', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const apiProc = spawnApi(tsxBin, ['src/server.ts'], {
+  stdio: 'inherit',
+  env: { ...process.env, PORT: API_PORT, NODE_ENV: process.env.NODE_ENV || 'production' },
+});
+apiProc.on('exit', (code) => { if (!shuttingDown) { console.error(`[platform] API exited ${code}`); process.exit(code ?? 1); } });
+children.add(apiProc);
+console.log(`[platform] Fastify API (tsx) starting on internal port ${API_PORT}`);
 
 async function waitForApi(attempts = 40) {
   for (let i = 0; i < attempts; i++) {
