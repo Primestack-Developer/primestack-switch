@@ -1,4 +1,5 @@
 import type { PrismaClient, Prisma } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
 import { createHash } from "crypto";
 import { Decimal } from "../../core/decimal.js";
 import { ValidationError } from "../../core/errors.js";
@@ -86,7 +87,7 @@ function dedupeKeyOf(event: BulkEvent, settlementReference: string): string {
     .digest("hex");
 }
 
-function eventPayloadSnapshot(event: BulkEvent): Prisma.InputJsonValue {
+function eventPayloadSnapshot(event: BulkEvent): Record<string, unknown> {
   const r = event.data?.resource ?? {};
   return {
     schema_version: event.schema_version ?? null,
@@ -99,7 +100,7 @@ function eventPayloadSnapshot(event: BulkEvent): Prisma.InputJsonValue {
     target_amount: r.target_amount ?? null,
     amount_matched: typeof r.amount_matched === "boolean" ? r.amount_matched : null,
     occurred_at: event.data?.occurred_at ?? null,
-  } as Prisma.InputJsonValue;
+  };
 }
 
 export async function processWiseBulkSettlement(
@@ -335,7 +336,7 @@ export async function processWiseBulkSettlement(
             fundsStatus: batch.fundsStatus ?? "UNCONFIRMED",
             wiseEventId: eventRow.id,
             reconciliationId: record.id,
-          } as unknown as Prisma.AuditLogCreateInput["after"],
+          },
         },
       });
 

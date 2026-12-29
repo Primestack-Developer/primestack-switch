@@ -1,4 +1,5 @@
-import { Prisma, type PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { Decimal } from "../../core/decimal.js";
 import { LedgerService } from "../ledger/ledger.service.js";
 import { NotFoundError, ConflictError, ValidationError } from "../../core/errors.js";
@@ -618,7 +619,7 @@ export class SwitchCoreService {
             confirmedBy: operator,
             reconciliationStatus: batch.reconciliationStatus,
             previousStatus: batch.status,
-          } as unknown as Prisma.AuditLogCreateInput["after"],
+          },
         },
       });
       logger.info({ batchNumber, operator }, "Settlement funds confirmed by operator");
