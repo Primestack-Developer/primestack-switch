@@ -858,6 +858,22 @@ export function registerT2tRoutes(app: FastifyInstance): void {
             "Your IP is not whitelisted. Ask the receiver to add it before sending transfers.",
         });
       }
+      // Persist every successful sender ping so the operations console can
+      // surface an accept/reject notification banner for the operator.
+      await prisma.auditLog.create({
+        data: {
+          action: "T2T_SENDER_PING",
+          entity: "T2tIpWhitelist",
+          entityId: callerIp,
+          ipAddress: callerIp,
+          after: {
+            callerIp,
+            terminalId: parsed.data.terminalId ?? null,
+            whitelisted: true,
+            serverTime: new Date().toISOString(),
+          },
+        },
+      });
       return sendSuccess(reply, {
         reachable: true,
         whitelisted: true,
@@ -1882,15 +1898,12 @@ export function registerT2tRoutes(app: FastifyInstance): void {
   );
 
   // ── Wise webhook ─────────────────────────────────────────────────────────
-  // Handles BOTH legacy `balances#update` AND new `incoming-transfer#credited`
-  // (Wise 2026Q4 API). The dispatcher in wise-webhook.handler.ts routes by
-  // event_type automatically.
+  // The only inbound Wise route. wise-webhook.handler.ts verifies
+  // X-Signature-SHA256 and routes by event_type, including
+  // bulk-settlement#payment-received. There is no unsigned fallback.
   //
-  // Platform receiving account:
-  //   PRIMESTACK TECHNOLOGIES LLC
-  //   IBAN: BE19 9058 6159 3312  BIC: TRWIBEB1XXX (Wise, Brussels)
-  //
-  // Incoming SEPA / SWIFT credits to that IBAN are automatically routed to:
+  // The receiving IBAN/BIC come from WISE_PLATFORM_IBAN / WISE_PLATFORM_BIC.
+  // Incoming credits to that IBAN are routed to:
   //   EUR  → VAULT:LOUIS-CALTEN:EUR
   //   USD  → VAULT:LOUIS-CALTEN:USD
   //   GBP  → VAULT:LOUIS-CALTEN:GBP

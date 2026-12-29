@@ -7,7 +7,7 @@ const WEBSITE_PORT = Number(process.env.WEBSITE_PORT || process.env.PORT || 9004
 const WEBSITE_HOST = process.env.WEBSITE_HOST || '127.0.0.1';
 const DASHBOARD_PORT = Number(process.env.DASHBOARD_PORT || 9005);
 const DASHBOARD_ORIGIN = new URL(
-  process.env.DASHBOARD_ORIGIN || `http://localhost:${DASHBOARD_PORT}`
+  process.env.DASHBOARD_ORIGIN || (process.env.NODE_ENV === 'production' ? 'https://primestack-switch.onrender.com' : `http://localhost:${DASHBOARD_PORT}`)
 );
 const PUBLIC_SITE_HTML = readFileSync(new URL('./public-site.html', import.meta.url));
 const PUBLIC_BRAND_IMAGE = readFileSync(new URL('./Designer (1).jpg', import.meta.url));

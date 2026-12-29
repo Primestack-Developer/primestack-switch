@@ -66,7 +66,7 @@ const SVC = {
 // PRIMESTACK_API_URL is set by start-platform.mjs for the single-service setup.
 // For a standalone dashboard deploy, fall back to API_URL (the origin documented
 // above) before the localhost default.
-const API_ORIGIN = process.env.PRIMESTACK_API_URL || process.env.INTERNAL_API_URL || process.env.API_URL || 'http://127.0.0.1:9009';
+const API_ORIGIN = process.env.PRIMESTACK_API_URL || process.env.INTERNAL_API_URL || process.env.API_URL || `http://127.0.0.1:${process.env.API_PORT || 9006}`;
 
 // Payment rails service (rails-service.js) ... runs alongside the API in this service.
 const RAILS_ORIGIN = process.env.RAILS_SERVICE_URL || `http://127.0.0.1:${process.env.RAILS_PORT || 9007}`;
@@ -562,6 +562,7 @@ function sidebar(active) {
     ${link('/platform/monitoring','Monitoring','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M1 9l3-4 3 3 3-5 3 3 2-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
     ${link('/platform/security','Security','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M8 1L2 4v4c0 3.5 2.6 6.7 6 7.5C11.4 14.7 14 11.5 14 8V4L8 1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 8l1.8 1.8L10.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')}
     ${link('/platform/ping','Ping','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>')}
+    ${link('/platform/create-merchant','Create Merchant','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c.5-3 2.8-4.5 6-4.5s5.5 1.5 6 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>')}
     ${link('/platform/merchants','Merchants','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M2 5h12l-1.5 7H3.5L2 5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M1 5l1-3h12l1 3" stroke="currentColor" stroke-width="1.5"/></svg>')}
     ${link('/platform/merchant-access','Merchant Portal Access','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><circle cx="5.5" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 8H15M12 6v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>')}
     ${link('/platform/agents','Register Agent','<svg width="14" height="14" fill="none" viewBox="0 0 16 16"><circle cx="6" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M1 14c.4-2.5 2-4 5-4s4.6 1.5 5 4M13 5v6M10 8h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>')}
@@ -2039,6 +2040,19 @@ function platformPing() {
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Ping</div>
   <h1>Service Ping</h1>
+<div class="card" style="margin-bottom:16px">
+  <div class="card-title">Platform Connection Details — give these to every sender</div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Parameter</th><th>Value</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Host</strong></td><td><code>${PS_PUBLIC_HOST}</code></td><td><button class="btn btn-ghost btn-sm" onclick="copyText('${PS_PUBLIC_HOST}')">copy</button></td></tr>
+      <tr><td><strong>Port</strong></td><td><code>${PS_PUBLIC_PORT} (HTTPS / TLS 1.2+)</code></td><td><button class="btn btn-ghost btn-sm" onclick="copyText('${PS_PUBLIC_PORT}')">copy</button></td></tr>
+      <tr><td><strong>Inbound IPs</strong></td><td><code>${PS_INBOUND_IPS}</code></td><td><button class="btn btn-ghost btn-sm" onclick="copyText('${PS_INBOUND_IPS}')">copy</button></td></tr>
+      <tr><td><strong>Sender ping endpoint</strong></td><td><code>POST /t2t/ping</code></td><td><button class="btn btn-ghost btn-sm" onclick="copyText('https://${PS_PUBLIC_HOST}/t2t/ping')">copy</button></td></tr>
+    </tbody>
+  </table></div>
+  <div class="card-sub" style="margin-top:10px">When a sender POSTs /t2t/ping from a whitelisted IP, a notification banner appears on every console page with Accept / Reject.</div>
+</div>
   <p>Send a reachability probe to every service in this deployment and read back reachable/unreachable plus round-trip latency.</p>
   <p class="svc-overview-note" style="margin-top:6px">All modules run inside a single API process, so one upstream <code>/health</code> probe covers every row ... per-service results reflect that shared round-trip.</p>
 </div>
@@ -2526,7 +2540,7 @@ function merchantPaymentLink() {
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/merchant">Merchant</a><span>/</span>Payment Links</div>
   <h1>Payment Links</h1>
-  <p>Create shareable payment links for customers ... no integration required.</p>
+  <p>Generate a hosted payment URL for any amount and currency. Share it with a customer — no integration needed. When the customer pays through the link, the platform posts a double-entry ledger credit to your merchant wallet and lists the payment under History; optional payout approval then disburses to your settlement account. Amount, currency and reference are embedded in the link, and every payment carries the same immutable audit trail as API-initiated transactions.</p>
 </div>
 
 <div class="grid-2" style="gap:20px;align-items:start">
@@ -2859,7 +2873,7 @@ function merchantTerminalRegister() {
       <div class="form-row">
         <div class="form-group"><label>Location / Branch</label><input id="tr-location" placeholder="e.g. Juba Main Branch, Ground Floor"></div>
         <div class="form-group"><label>Country</label>
-          <select id="tr-country">
+          <select id="tr-country" data-full-countries>
             <option value="SS">South Sudan</option><option value="VN">Vietnam</option><option value="ID">Indonesia</option>
             <option value="SG">Singapore</option><option value="HK">Hong Kong</option><option value="US">United States</option>
             <option value="DE">Germany</option><option value="GB">United Kingdom</option><option value="AE">UAE</option>
@@ -5961,6 +5975,11 @@ Platform Terminal EP022162
 <div id="vsn-spec" class="tab-pane" data-g="vsn">
 <div class="card" style="margin-top:16px">
   <div class="card-title" style="margin-bottom:16px">Vault Server Integration Specification</div>
+  <div style="margin-bottom:14px;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:.82rem">
+    <strong>Wise Wallet / Profile ID:</strong>
+    <code class="input-mono" style="margin-left:8px">${process.env.WISE_PROFILE_ID || 'not configured — set WISE_PROFILE_ID in Render env'}</code>
+    <button class="btn btn-ghost btn-sm" style="margin-left:8px" onclick="copyText('${process.env.WISE_PROFILE_ID || ''}')">copy</button>
+  </div>
   <div class="card-sub" style="margin-bottom:20px">Share this with your bank or any external system that needs to send funds to your vault server.</div>
 
   <div style="margin-bottom:20px;padding:16px;background:#0a0f1e;border:1px solid var(--border);border-radius:9px">
@@ -7566,7 +7585,7 @@ function receiveFundsPage() {
       <div>7. Audit event logged for compliance</div>
     </div>
     <div style="margin-top:14px;padding:12px;background:var(--success-bg);border:1px solid var(--success-border);border-radius:8px;font-size:.78rem">
-      <strong style="color:var(--success)">Note:</strong> Funds are available immediately in the destination account after approval. Settlement runs at EOD.
+      <strong style="color:var(--success);white-space:normal">Note:</strong> Funds are available immediately in the destination account after approval. Settlement runs at EOD.
     </div>
   </div>
 </div>
@@ -8684,6 +8703,127 @@ function adminCrypto() {
 `);
 }
 
+
+// --- Console browser bootstrap --------------------------------------------
+// Pages embed their own function bodies, but the shared helpers they call
+// (api, initTabs, toast, showResult, copyText) live only in this module and
+// were never shipped to the browser — one ReferenceError froze every panel
+// on "Loading..." and killed tab switching. This script ships those helpers
+// to every page render, plus a full-country select populater and a sender
+// ping notifier so an external T2T ping surfaces as an accept/reject banner.
+const PS_PUBLIC_HOST = process.env.PS_PUBLIC_HOST || 'primestack-switch.onrender.com';
+const PS_PUBLIC_PORT = process.env.PS_PUBLIC_PORT || '443';
+const PS_INBOUND_IPS = (process.env.PS_INBOUND_IPS || '216.24.57.16, 216.24.57.18').split(',').map(x => x.trim()).filter(Boolean).join(', ');
+function consoleBootstrapScript() {
+  return '<scr' + 'ipt data-console-bootstrap="1">' + String.raw`
+(function () {
+  if (window.__psBootstrap) return; window.__psBootstrap = true;
+  window.PS_HOST = '__PS_HOST__';
+  window.PS_PORT = '__PS_PORT__';
+
+  // ── shared helpers previously module-only ──
+  window.toast = window.toast || function (msg, kind) {
+    try { console.log('[toast]', kind || 'info', msg); } catch (e) {}
+  };
+  window.showResult = window.showResult || function (id, data, ok) {
+    var el = document.getElementById(id); if (!el) return;
+    el.className = 'result show ' + (ok ? 'ok' : 'err');
+    el.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+  };
+  window.copyText = window.copyText || function (txt) {
+    try { navigator.clipboard.writeText(txt); window.toast('Copied to clipboard', 'ok'); }
+    catch (e) { window.toast('Copy failed', 'err'); }
+  };
+  window.initTabs = window.initTabs || function (groupId) {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-g="' + groupId + '"].tab'));
+    var panes = Array.prototype.slice.call(document.querySelectorAll('[data-g="' + groupId + '"].tab-pane'));
+    function activate(tab) {
+      tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+      var target = tab && tab.getAttribute('data-t');
+      panes.forEach(function (p) { p.classList.toggle('active', p.id === target); });
+    }
+    tabs.forEach(function (tab) {
+      if (tab.getAttribute('data-tab-bound')) return;
+      tab.setAttribute('data-tab-bound', '1');
+      tab.addEventListener('click', function () { activate(tab); });
+    });
+    if (tabs.length) activate(tabs[0]);
+  };
+  window.switchTab = window.switchTab || function (group, tabId) {
+    var tab = document.querySelector('[data-g="' + group + '"].tab[data-t="' + tabId + '"]');
+    if (tab) tab.click();
+    else window.initTabs(group);
+  };
+  window.api = window.api || function (method, path, body) {
+    var opts = { method: method, headers: { 'Content-Type': 'application/json' } };
+    if (method !== 'GET' && body !== undefined) opts.body = JSON.stringify(body);
+    return fetch('/api' + path.replace(/^\/api/, ''), opts)
+      .then(function (r) { return r.text().then(function (t) {
+        var d = null; try { d = JSON.parse(t); } catch (e) { d = { raw: t }; }
+        return { ok: r.ok, status: r.status, data: d };
+      }); })
+      .catch(function (e) { return { ok: false, status: 0, data: { error: { message: e.message } } }; });
+  };
+
+  // ── full-country selects (terminal registration, merchant creation) ──
+  var PS_COUNTRIES = __PS_COUNTRIES__;
+  document.querySelectorAll('select[data-full-countries]').forEach(function (sel) {
+    if (sel.getAttribute('data-countries-bound')) return;
+    sel.setAttribute('data-countries-bound', '1');
+    var keep = sel.value;
+    sel.innerHTML = PS_COUNTRIES.map(function (c) {
+      return '<option value="' + c[0] + '">' + c[0] + ' — ' + c[1] + '</option>';
+    }).join('');
+    if (keep) sel.value = keep;
+  });
+
+  // ── sender-ping notification banner ──
+  var lastTs = Number(localStorage.getItem('ps_ping_seen_ts') || 0);
+  function pingBanner(entry) {
+    var old = document.getElementById('ps-ping-banner'); if (old) old.remove();
+    var b = document.createElement('div');
+    b.id = 'ps-ping-banner';
+    b.style.cssText = 'position:fixed;top:70px;right:18px;z-index:10001;background:#0b1f3a;color:#fff;border:1px solid #2a5080;border-radius:10px;padding:14px 18px;max-width:380px;box-shadow:0 10px 30px rgba(11,31,58,.5);font:600 .82rem Inter,sans-serif;display:flex;flex-direction:column;gap:10px';
+    b.innerHTML = '<div style="color:#60a5fa;font-weight:800">SENDER PING RECEIVED</div>' +
+      '<div style="font-weight:400;line-height:1.6">A sender terminal just pinged this platform from <code style=\"background:#132a4a;padding:1px 5px;border-radius:4px\">' + String(entry.ipAddress || entry.entityId || 'unknown') + '</code>. Terminal: <code style=\"background:#132a4a;padding:1px 5px;border-radius:4px\">' + String((entry.after && entry.after.terminalId) || '—') + '</code></div>' +
+      '<div style="display:flex;gap:8px"><button id="ps-ping-accept" style="background:#1a7a3c;color:#fff;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;font:700 .75rem Inter">Accept</button>' +
+      '<button id="ps-ping-reject" style="background:#b50909;color:#fff;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;font:700 .75rem Inter">Reject</button></div>';
+    document.body.appendChild(b);
+    function close() { b.remove(); }
+    b.querySelector('#ps-ping-accept').addEventListener('click', function () {
+      close(); window.toast('Sender connection accepted — IP remains whitelisted', 'ok');
+    });
+    b.querySelector('#ps-ping-reject').addEventListener('click', function () {
+      close(); window.toast('Sender ping dismissed — remove the IP from the whitelist to block transfers', 'warning');
+    });
+    setTimeout(close, 60000);
+  }
+  function pollPings() {
+    window.api('GET', '/audit/events?pageSize=8').then(function (r) {
+      if (!r.ok) return;
+      var rows = (r.data && r.data.data) || (r.data && r.data.rows) || [];
+      if (!Array.isArray(rows)) return;
+      var latest = null;
+      rows.forEach(function (row) {
+        if (String(row.action || '') !== 'T2T_SENDER_PING') return;
+        var ts = Date.parse(row.createdAt || '') || 0;
+        if (ts > lastTs) { latest = latest && Date.parse(latest.createdAt || '') > ts ? latest : row; }
+      });
+      if (latest) {
+        lastTs = Date.parse(latest.createdAt) || Date.now();
+        localStorage.setItem('ps_ping_seen_ts', String(lastTs));
+        pingBanner(latest);
+      }
+    });
+  }
+  setInterval(pollPings, 15000);
+  setTimeout(pollPings, 3000);
+})();
+`.replace(/__PS_HOST__/g, PS_PUBLIC_HOST).replace(/__PS_PORT__/g, PS_PUBLIC_PORT)
+    .replace('__PS_COUNTRIES__', JSON.stringify(PS_COUNTRY_LIST)) + '</scr' + 'ipt>';
+}
+const PS_COUNTRY_LIST = [["AD","Andorra"],["AE","United Arab Emirates"],["AF","Afghanistan"],["AG","Antigua and Barbuda"],["AI","Anguilla"],["AL","Albania"],["AM","Armenia"],["AO","Angola"],["AQ","Antarctica"],["AR","Argentina"],["AS","American Samoa"],["AT","Austria"],["AU","Australia"],["AW","Aruba"],["AX","Aland Islands"],["AZ","Azerbaijan"],["BA","Bosnia and Herzegovina"],["BB","Barbados"],["BD","Bangladesh"],["BE","Belgium"],["BF","Burkina Faso"],["BG","Bulgaria"],["BH","Bahrain"],["BI","Burundi"],["BJ","Benin"],["BL","Saint Barthelemy"],["BM","Bermuda"],["BN","Brunei"],["BO","Bolivia"],["BQ","Bonaire"],["BR","Brazil"],["BS","Bahamas"],["BT","Bhutan"],["BV","Bouvet Island"],["BW","Botswana"],["BY","Belarus"],["BZ","Belize"],["CA","Canada"],["CC","Cocos Islands"],["CD","DR Congo"],["CF","Central African Republic"],["CG","Congo"],["CH","Switzerland"],["CI","Cote d Ivoire"],["CK","Cook Islands"],["CL","Chile"],["CM","Cameroon"],["CN","China"],["CO","Colombia"],["CR","Costa Rica"],["CU","Cuba"],["CV","Cape Verde"],["CW","Curacao"],["CX","Christmas Island"],["CY","Cyprus"],["CZ","Czechia"],["DE","Germany"],["DJ","Djibouti"],["DK","Denmark"],["DM","Dominica"],["DO","Dominican Republic"],["DZ","Algeria"],["EC","Ecuador"],["EE","Estonia"],["EG","Egypt"],["EH","Western Sahara"],["ER","Eritrea"],["ES","Spain"],["ET","Ethiopia"],["FI","Finland"],["FJ","Fiji"],["FK","Falkland Islands"],["FM","Micronesia"],["FO","Faroe Islands"],["FR","France"],["GA","Gabon"],["GB","United Kingdom"],["GD","Grenada"],["GE","Georgia"],["GF","French Guiana"],["GG","Guernsey"],["GH","Ghana"],["GI","Gibraltar"],["GL","Greenland"],["GM","Gambia"],["GN","Guinea"],["GP","Guadeloupe"],["GQ","Equatorial Guinea"],["GR","Greece"],["GS","South Georgia"],["GT","Guatemala"],["GU","Guam"],["GW","Guinea-Bissau"],["GY","Guyana"],["HK","Hong Kong"],["HM","Heard Island"],["HN","Honduras"],["HR","Croatia"],["HT","Haiti"],["HU","Hungary"],["ID","Indonesia"],["IE","Ireland"],["IL","Israel"],["IM","Isle of Man"],["IN","India"],["IO","British Indian Ocean"],["IQ","Iraq"],["IR","Iran"],["IS","Iceland"],["IT","Italy"],["JE","Jersey"],["JM","Jamaica"],["JO","Jordan"],["JP","Japan"],["KE","Kenya"],["KG","Kyrgyzstan"],["KH","Cambodia"],["KI","Kiribati"],["KM","Comoros"],["KN","Saint Kitts and Nevis"],["KP","North Korea"],["KR","South Korea"],["KW","Kuwait"],["KY","Cayman Islands"],["KZ","Kazakhstan"],["LA","Laos"],["LB","Lebanon"],["LC","Saint Lucia"],["LI","Liechtenstein"],["LK","Sri Lanka"],["LR","Liberia"],["LS","Lesotho"],["LT","Lithuania"],["LU","Luxembourg"],["LV","Latvia"],["LY","Libya"],["MA","Morocco"],["MC","Monaco"],["MD","Moldova"],["ME","Montenegro"],["MF","Saint Martin"],["MG","Madagascar"],["MH","Marshall Islands"],["MK","North Macedonia"],["ML","Mali"],["MM","Myanmar"],["MN","Mongolia"],["MO","Macao"],["MP","Northern Mariana"],["MQ","Martinique"],["MR","Mauritania"],["MS","Montserrat"],["MT","Malta"],["MU","Mauritius"],["MV","Maldives"],["MW","Malawi"],["MX","Mexico"],["MY","Malaysia"],["MZ","Mozambique"],["NA","Namibia"],["NC","New Caledonia"],["NE","Niger"],["NF","Norfolk Island"],["NG","Nigeria"],["NI","Nicaragua"],["NL","Netherlands"],["NO","Norway"],["NP","Nepal"],["NR","Nauru"],["NU","Niue"],["NZ","New Zealand"],["OM","Oman"],["PA","Panama"],["PE","Peru"],["PF","French Polynesia"],["PG","Papua New Guinea"],["PH","Philippines"],["PK","Pakistan"],["PL","Poland"],["PM","Saint Pierre and Miquelon"],["PN","Pitcairn"],["PR","Puerto Rico"],["PS","Palestine"],["PT","Portugal"],["PW","Palau"],["PY","Paraguay"],["QA","Qatar"],["RE","Reunion"],["RO","Romania"],["RS","Serbia"],["RU","Russia"],["RW","Rwanda"],["SA","Saudi Arabia"],["SB","Solomon Islands"],["SC","Seychelles"],["SD","Sudan"],["SE","Sweden"],["SG","Singapore"],["SH","Saint Helena"],["SI","Slovenia"],["SJ","Svalbard"],["SK","Slovakia"],["SL","Sierra Leone"],["SM","San Marino"],["SN","Senegal"],["SO","Somalia"],["SR","Suriname"],["SS","South Sudan"],["ST","Sao Tome and Principe"],["SV","El Salvador"],["SX","Sint Maarten"],["SY","Syria"],["SZ","Eswatini"],["TC","Turks and Caicos"],["TD","Chad"],["TF","French Southern Territories"],["TG","Togo"],["TH","Thailand"],["TJ","Tajikistan"],["TK","Tokelau"],["TL","Timor-Leste"],["TM","Turkmenistan"],["TN","Tunisia"],["TO","Tonga"],["TR","Turkiye"],["TT","Trinidad and Tobago"],["TV","Tuvalu"],["TW","Taiwan"],["TZ","Tanzania"],["UA","Ukraine"],["UG","Uganda"],["UM","US Minor Outlying"],["US","United States"],["UY","Uruguay"],["UZ","Uzbekistan"],["VA","Vatican City"],["VC","Saint Vincent"],["VE","Venezuela"],["VG","British Virgin"],["VI","US Virgin"],["VN","Vietnam"],["VU","Vanuatu"],["WF","Wallis and Futuna"],["WS","Samoa"],["YE","Yemen"],["YT","Mayotte"],["ZA","South Africa"],["ZM","Zambia"],["ZW","Zimbabwe"]];
+
 // --- Proxy Logic -------------------------------------------------------------
 // Console pages were written against the legacy microservice topology, whose
 // paths differ from the single Fastify API we now run. mapApiPath() translates
@@ -9257,6 +9397,122 @@ function handleBankApi(req, res) {
 }
 
 // --- Server Funds Page -------------------------------------------------------
+
+// --- Create Merchant (admin) -------------------------------------------------
+function createMerchantPage() {
+  return page('Create Merchant', '/platform/create-merchant', `
+<div class="page-header">
+  <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Create Merchant</div>
+  <h1>Create Merchant</h1>
+  <p>Register a new merchant with full onboarding details. The record is created through the authenticated admin API with an immutable audit row.</p>
+</div>
+<div class="tabs">
+  <div class="tab active" data-g="cmk" data-t="cmk-details">Business Details</div>
+  <div class="tab" data-g="cmk" data-t="cmk-settlement">Settlement Account</div>
+</div>
+<div id="cmk-details" class="tab-pane active" data-g="cmk">
+<div class="grid-2" style="gap:16px;margin-top:16px;align-items:start">
+  <div class="card">
+    <div class="card-title">Business Profile</div>
+    <div class="form-row">
+      <div class="form-group"><label>Business / DBA Name *</label><input id="cm-business-name" placeholder="Acme Retail Ltd"></div>
+      <div class="form-group"><label>Legal Registered Name *</label><input id="cm-legal-name" placeholder="Acme Retail Holdings Ltd"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Primary Contact Name *</label><input id="cm-contact-name" placeholder="Jane Treasury"></div>
+      <div class="form-group"><label>Contact Email *</label><input id="cm-email" type="email" placeholder="treasury@acme.com"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Contact Phone</label><input id="cm-phone" placeholder="+971 50 123 4567"></div>
+      <div class="form-group"><label>Website</label><input id="cm-website" placeholder="https://acme.com"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Country of Registration *</label><select id="cm-country" data-full-countries></select></div>
+      <div class="form-group"><label>Default Currency *</label><select id="cm-currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>INR</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>City</label><input id="cm-city" placeholder="Dubai"></div>
+      <div class="form-group"><label>Postal Code</label><input id="cm-postal" placeholder="00000"></div>
+    </div>
+    <div class="form-group"><label>Registered Address</label><input id="cm-address" placeholder="Building, street, district"></div>
+    <div class="form-row">
+      <div class="form-group"><label>MCC (Merchant Category)</label><select id="cm-mcc"><option value="5411">5411 — Grocery</option><option value="5912">5912 — Pharmacy</option><option value="5812">5812 — Restaurants</option><option value="4121">4121 — Travel</option><option value="5732">5732 — Electronics</option><option value="5999">5999 — Retail misc</option></select></div>
+      <div class="form-group"><label>Notes</label><input id="cm-notes" placeholder="Onboarding reference"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">What happens on submit</div>
+    <div style="font-size:.82rem;line-height:2.1">
+      <div>1. POST /admin/merchants creates the merchant record</div>
+      <div>2. HMAC credentials can then be issued from API Keys</div>
+      <div>3. Terminals can be registered against the new merchant</div>
+      <div>4. Every creation writes an audit row with your operator identity</div>
+    </div>
+    <div id="cm-result" class="result"></div>
+  </div>
+</div>
+</div>
+<div id="cmk-settlement" class="tab-pane" data-g="cmk">
+<div class="card" style="max-width:640px;margin-top:16px">
+  <div class="card-title">Settlement / Payout Account</div>
+  <div class="card-sub">Where this merchant's funds are disbursed. Stored encrypted; used by payout approvals.</div>
+  <div class="form-row">
+    <div class="form-group"><label>Account Holder Name</label><input id="cm-bank-holder" placeholder="ACME RETAIL LTD"></div>
+    <div class="form-group"><label>Account Number</label><input id="cm-bank-number" class="input-mono" placeholder="0123456789"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>IBAN</label><input id="cm-bank-iban" class="input-mono" placeholder="AE00 0000 0000 0000 0000 000"></div>
+    <div class="form-group"><label>SWIFT / BIC</label><input id="cm-bank-swift" class="input-mono" placeholder="ICICINBBXXX"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>Bank Name</label><input id="cm-bank-name" placeholder="ICICI Bank"></div>
+    <div class="form-group"><label>Branch / IFSC</label><input id="cm-bank-branch" class="input-mono" placeholder="Jayanagar 9th Block / ICIC0000299"></div>
+  </div>
+  <div class="form-group"><label>Payout Method</label><select id="cm-payout-method"><option value="SWIFT">SWIFT — international</option><option value="NEFT">NEFT — India</option><option value="RTGS">RTGS — India</option><option value="SEPA">SEPA — Europe</option><option value="ACH">ACH — US</option></select></div>
+</div>
+</div>
+<div style="padding:16px 28px">
+  <button class="btn btn-primary" onclick="cmCreate()">Create Merchant</button>
+</div>
+<script>
+function cmCreate() {
+  var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  var payload = {
+    businessName: v('cm-business-name'),
+    legalName: v('cm-legal-name'),
+    contactName: v('cm-contact-name'),
+    email: v('cm-email'),
+    phone: v('cm-phone'),
+    website: v('cm-website'),
+    country: v('cm-country'),
+    currency: v('cm-currency'),
+    city: v('cm-city'),
+    postalCode: v('cm-postal'),
+    address: v('cm-address'),
+    mcc: v('cm-mcc'),
+    notes: v('cm-notes'),
+    settlementAccount: {
+      holderName: v('cm-bank-holder'),
+      accountNumber: v('cm-bank-number'),
+      iban: v('cm-bank-iban'),
+      swiftBic: v('cm-bank-swift'),
+      bankName: v('cm-bank-name'),
+      branchOrIfsc: v('cm-bank-branch'),
+      payoutMethod: v('cm-payout-method'),
+    },
+  };
+  if (!payload.businessName || !payload.legalName || !payload.email || !payload.contactName) {
+    toast('Business name, legal name, contact name and email are required', 'err'); return;
+  }
+  api('POST', '/merchants', payload).then(function (r) {
+    showResult('cm-result', r.data, r.ok);
+    toast(r.ok ? 'Merchant created' : 'Creation failed — see result panel', r.ok ? 'ok' : 'err');
+  });
+}
+document.addEventListener('DOMContentLoaded', function () { initTabs('cmk'); });
+<\/script>
+`);
+}
 
 // --- API Connectivity Page ---------------------------------------------------
 function apiConnectivityPage() {
@@ -9881,6 +10137,12 @@ function wiseVirtualBankPage() {
 <div class="page-header">
   <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/platform">Platform</a><span>/</span>Wise Virtual Bank</div>
   <h1>Wise Virtual Bank</h1>
+<div style="margin-bottom:14px;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:.82rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+  <strong>Wise Wallet / Profile ID:</strong>
+  <code class="input-mono">${process.env.WISE_PROFILE_ID || 'not configured — set WISE_PROFILE_ID in Render env'}</code>
+  <button class="btn btn-ghost btn-sm" onclick="copyText('${process.env.WISE_PROFILE_ID || ''}')">copy</button>
+  <span style="color:var(--muted);font-size:.74rem">Used for Wise balance checks and payout calls.</span>
+</div>
   <p>Provision Wise receiving accounts (virtual accounts) and register the webhook subscription so inbound balance credits flow into the ledger automatically. Funds credited to a Wise virtual account are posted to the wallet that owns it.</p>
 </div>
 
@@ -10727,7 +10989,7 @@ function sfRefreshAll() {
       if (r.ok && r.data && r.data.availableBalance !== undefined) {
         el.textContent = '$'+parseFloat(r.data.availableBalance).toLocaleString('en-US',{minimumFractionDigits:2});
       } else {
-        el.textContent = '$0.00';
+        el.textContent = r.ok ? '$0.00' : 'API unreachable';
       }
     }).catch(function() {
       var el = document.getElementById(a.id);
@@ -13168,6 +13430,7 @@ switch (path) {
     case '/platform/receive-funds': html = receiveFundsPage();  break;
     case '/platform/server-funds':  html = serverFundsPage();   break;
     case '/platform/m1-booking':    html = m1BookingPage();     break;
+    case '/platform/create-merchant':  html = createMerchantPage();  break;
     case '/platform/api-connectivity': html = apiConnectivityPage(); break;
     case '/platform/disburse':      html = disbursePage();      break;
     case '/platform/vault-bank':    html = vaultBankPage();     break;
@@ -13229,8 +13492,8 @@ switch (path) {
   const safeRole = String(role || '').replace(/[^A-Z_]/g, '');
   // Merchants keep the Merchant workspace panel; staff see only the Ops panel.
   const roleHidden = role === 'MERCHANT'
-    ? ['#nav-tab-platform', '#nav-tab-ops', '#nav-platform', '#nav-ops']
-    : ['#nav-tab-platform', '#nav-tab-merchant', '#nav-platform', '#nav-merchant', '.sidebar-footer'];
+    ? ['#nav-tab-platform', '#nav-tab-ops', '#nav-platform', '#nav-ops', 'a[href^="/agent-portal"]', 'a[href^="/platform/agents"]', '[data-agent-only]']
+    : ['#nav-tab-platform', '#nav-tab-merchant', '#nav-platform', '#nav-merchant', '.sidebar-footer', 'a[href^="/agent-portal"]', 'a[href^="/platform/agents"]', '[data-agent-only]'];
   const roleNavigationStyles = isAdministratorRole(role) ? '' : `<style>
 ${roleHidden.map(selector => `body[data-dashboard-role="${safeRole}"] ${selector}`).join(',\n')},
 body[data-dashboard-role="${safeRole}"] a[href="/ops/network"],
@@ -13243,7 +13506,7 @@ body[data-dashboard-role="${safeRole}"] #iso-sim { display:none!important; }
   const roleHtml = html
     .replace('<body>', `<body data-dashboard-role="${safeRole}">`)
     .replace('</head>', `${roleNavigationStyles}</head>`);
-  const output = roleHtml.replace('</body>', `${dashboardLocalizationScript()}</body>`);
+  const output = roleHtml.replace('</body>', dashboardLocalizationScript() + consoleBootstrapScript() + '</body>');
   res.end(output);
 });
 
