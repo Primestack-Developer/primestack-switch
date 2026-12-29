@@ -712,37 +712,6 @@ ${JS}
   });
 })();
 <\/script>
-<div id="alarmBar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:100000;background:#b50909;color:#fff;padding:9px 14px;font:700 12px/1.4 Inter,Arial,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.35)"></div>
-<script>
-(function(){
-  function esc(s){return String(s==null?"":s).replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-  function render(d){
-    var bar=document.getElementById("alarmBar"); if(!bar) return;
-    var act=(d&&d.active)||[];
-    if(!act.length){bar.style.display="none";bar.innerHTML="";return;}
-    var top=act[0];
-    bar.style.display="block";
-    bar.innerHTML='<a href="/admin/alarms" style="color:#fff;text-decoration:none;display:block">\u26a0 '+act.length+' ACTIVE ALARM'+(act.length>1?'S':'')+' \u2014 '+esc(top.severity)+': '+esc(top.message)+' \u2014 open alarm console</a>';
-    if(top.severity==="CRITICAL"&&!window.__alarmBeeped){
-      try{
-        var c=new (window.AudioContext||window.webkitAudioContext)();
-        var o=c.createOscillator(),g=c.createGain();
-        o.connect(g);g.connect(c.destination);o.type="square";o.frequency.value=880;
-        g.gain.setValueAtTime(0.15,c.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.6);
-        o.start();o.stop(c.currentTime+0.7);window.__alarmBeeped=true;
-      }catch(e){}
-    }
-  }
-  function poll(){
-    fetch("/api/admin/alarms",{cache:"no-store"})
-      .then(function(r){return r.json()})
-      .then(function(p){ if(p&&p.success) render(p.data); })
-      .catch(function(){});
-  }
-  poll(); setInterval(poll,30000);
-})();
-<\/script>
 </body>
 </html>`;
 }
@@ -4871,7 +4840,7 @@ function loadPing(){
   });
 }
 function ackAlarm(id){
-  api('POST','/admin/alarms/'+encodeURIComponent(id)+'/ack',{}).then(function(r){if(r.ok){toast('Alarm acknowledged','ok');loadAlarms();}else{toast('Could not acknowledge','err');}});
+  api('POST','/admin/alarms/'+encodeURIComponent(id)+'/ack',{}).then(function(r){if(r.ok){if(window.psRingStop)window.psRingStop();toast('Alarm acknowledged','ok');loadAlarms();}else{toast('Could not acknowledge','err');}});
 }
 function testAlarm(){
   api('POST','/admin/alarms/test',{}).then(function(r){if(r.ok){toast('Test alarm raised','ok');loadAlarms();}else{toast('Could not raise test alarm','err');}});
@@ -8822,6 +8791,143 @@ function consoleBootstrapScript() {
 `.replace(/__PS_HOST__/g, PS_PUBLIC_HOST).replace(/__PS_PORT__/g, PS_PUBLIC_PORT)
     .replace('__PS_COUNTRIES__', JSON.stringify(PS_COUNTRY_LIST)) + '</scr' + 'ipt>';
 }
+
+// --- Alarm switch & notification-driven audible ring ------------------------
+// Operator-controlled: sound is ON only while the switch is ON, rings only
+// when a notification actually arrives (sender-ping banner or active platform
+// alarm), and stops on Accept / Reject / Acknowledge / Silencing / switch-OFF.
+const PS_ALARM_BOOT_JS = String.raw`
+(function () {
+  if (window.__psAlarmBoot) return; window.__psAlarmBoot = true;
+
+  function soundOn() { return localStorage.getItem('ps_alarm_sound') !== '0'; }
+  function setSound(on) {
+    localStorage.setItem('ps_alarm_sound', on ? '1' : '0');
+    if (!on) psRingStop();
+    renderSwitch();
+  }
+
+  var ringCtx = null, ringTimer = null, ringCap = null;
+  function psRingStart() {
+    if (!soundOn()) return;
+    psRingStop();
+    try { ringCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    function beep() {
+      if (!ringCtx) return;
+      var t = ringCtx.currentTime;
+      [0, 0.18, 0.36].forEach(function (off) {
+        var o = ringCtx.createOscillator(), g = ringCtx.createGain();
+        o.connect(g); g.connect(ringCtx.destination);
+        o.type = 'square'; o.frequency.value = 880;
+        g.gain.setValueAtTime(0.001, t + off);
+        g.gain.exponentialRampToValueAtTime(0.22, t + off + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + off + 0.16);
+        o.start(t + off); o.stop(t + off + 0.17);
+      });
+    }
+    beep();
+    ringTimer = setInterval(beep, 1800);
+    ringCap = setTimeout(psRingStop, 90000);
+  }
+  function psRingStop() {
+    if (ringTimer) { clearInterval(ringTimer); ringTimer = null; }
+    if (ringCap) { clearTimeout(ringCap); ringCap = null; }
+    if (ringCtx) { try { ringCtx.close(); } catch (e) {} ringCtx = null; }
+    var b = document.getElementById('ps-alarm-banner'); if (b && b.getAttribute('data-silenced') === '1') b.remove();
+  }
+  window.psRingStart = psRingStart;
+  window.psRingStop = psRingStop;
+
+  function renderSwitch() {
+    var btn = document.getElementById('ps-alarm-switch');
+    if (!btn) return;
+    var on = soundOn();
+    btn.textContent = (on ? '\uD83D\uDD14 ALARM: ON' : '\uD83D\uDD15 ALARM: OFF');
+    btn.style.background = on ? '#1a7a3c' : '#5a6478';
+    btn.title = on ? 'Alarm sound active — rings only when a notification arrives' : 'Alarm sound muted';
+  }
+  function mountSwitch() {
+    if (document.getElementById('ps-alarm-switch')) return;
+    var b = document.createElement('button');
+    b.id = 'ps-alarm-switch';
+    b.type = 'button';
+    b.style.cssText = 'position:fixed;top:70px;right:16px;z-index:10002;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:6px 14px;font:700 .72rem Inter,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(11,31,58,.35)';
+    b.addEventListener('click', function () { setSound(!soundOn()); });
+    document.body.appendChild(b);
+    renderSwitch();
+  }
+  mountSwitch();
+
+  // Ring when any notification banner appears; stop when it is removed.
+  new MutationObserver(function (muts) {
+    muts.forEach(function (m) {
+      Array.prototype.forEach.call(m.addedNodes || [], function (nd) {
+        if (nd && nd.id === 'ps-ping-banner') psRingStart();
+      });
+      Array.prototype.forEach.call(m.removedNodes || [], function (nd) {
+        if (nd && nd.id === 'ps-ping-banner') psRingStop();
+      });
+    });
+  }).observe(document.body, { childList: true });
+
+  // Platform alarm feed: banner + ring only for new active alarms.
+  function alarmBanner(top, count) {
+    var old = document.getElementById('ps-alarm-banner'); if (old) old.remove();
+    var b = document.createElement('div');
+    b.id = 'ps-alarm-banner';
+    b.style.cssText = 'position:fixed;top:112px;right:16px;z-index:10001;background:#b50909;color:#fff;border:1px solid #7a0505;border-radius:10px;padding:14px 16px;max-width:400px;box-shadow:0 10px 30px rgba(181,9,9,.45);font:600 .8rem Inter,sans-serif;display:flex;flex-direction:column;gap:10px';
+    b.innerHTML = '<div style="font-weight:800">\u26A0 ' + count + ' ACTIVE PLATFORM ALARM' + (count > 1 ? 'S' : '') + '</div>' +
+      '<div style="font-weight:400;line-height:1.55">' + String(top.severity || '') + ': ' + String(top.message || top.code || 'platform alarm') + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button id="ps-alarm-ack" style="background:#fff;color:#b50909;border:none;border-radius:6px;padding:6px 12px;cursor:pointer;font:700 .72rem Inter">Acknowledge</button>' +
+      '<button id="ps-alarm-silence" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;cursor:pointer;font:700 .72rem Inter">Silence sound</button>' +
+      '<a href="/admin/alarms" style="color:#fff;text-decoration:underline;font:700 .72rem Inter;align-self:center">Console</a></div>';
+    document.body.appendChild(b);
+    b.querySelector('#ps-alarm-silence').addEventListener('click', function () {
+      b.setAttribute('data-silenced', '1'); psRingStop();
+    });
+    b.querySelector('#ps-alarm-ack').addEventListener('click', function () {
+      window.api('POST', '/alarms/' + encodeURIComponent(top.id) + '/ack', {}).then(function () {
+        b.remove(); psRingStop(); window.toast('Alarm acknowledged', 'ok');
+      });
+    });
+  }
+  function pollAlarms() {
+    window.api('GET', '/alarms').then(function (r) {
+      if (!r.ok) return;
+      var d = r.data && r.data.data;
+      var act = (d && (d.active || d)) || [];
+      if (!Array.isArray(act)) return;
+      if (!act.length) {
+        localStorage.removeItem('ps_alarm_fp');
+        var b = document.getElementById('ps-alarm-banner'); if (b) b.remove();
+        return;
+      }
+      var fp = act.map(function (a) { return (a.id || a.code) + ':' + (a.count || 0); }).join('|');
+      var prev = localStorage.getItem('ps_alarm_fp');
+      if (fp !== prev) {
+        localStorage.setItem('ps_alarm_fp', fp);
+        var top = act.slice().sort(function (a, b2) {
+          var rank = { CRITICAL: 3, WARNING: 2, INFO: 1 };
+          return (rank[b2.severity] || 0) - (rank[a.severity] || 0);
+        })[0];
+        alarmBanner(top, act.length);
+        if ((top.severity === 'CRITICAL') || (top.severity === 'WARNING')) psRingStart();
+      }
+    });
+  }
+  setInterval(pollAlarms, 20000);
+  setTimeout(pollAlarms, 4000);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') psRingStop();
+  });
+})();
+`;
+function consoleAlarmScript() {
+  return '<scr' + 'ipt data-console-alarm="1">' + PS_ALARM_BOOT_JS + '</scr' + 'ipt>';
+}
+
 const PS_COUNTRY_LIST = [["AD","Andorra"],["AE","United Arab Emirates"],["AF","Afghanistan"],["AG","Antigua and Barbuda"],["AI","Anguilla"],["AL","Albania"],["AM","Armenia"],["AO","Angola"],["AQ","Antarctica"],["AR","Argentina"],["AS","American Samoa"],["AT","Austria"],["AU","Australia"],["AW","Aruba"],["AX","Aland Islands"],["AZ","Azerbaijan"],["BA","Bosnia and Herzegovina"],["BB","Barbados"],["BD","Bangladesh"],["BE","Belgium"],["BF","Burkina Faso"],["BG","Bulgaria"],["BH","Bahrain"],["BI","Burundi"],["BJ","Benin"],["BL","Saint Barthelemy"],["BM","Bermuda"],["BN","Brunei"],["BO","Bolivia"],["BQ","Bonaire"],["BR","Brazil"],["BS","Bahamas"],["BT","Bhutan"],["BV","Bouvet Island"],["BW","Botswana"],["BY","Belarus"],["BZ","Belize"],["CA","Canada"],["CC","Cocos Islands"],["CD","DR Congo"],["CF","Central African Republic"],["CG","Congo"],["CH","Switzerland"],["CI","Cote d Ivoire"],["CK","Cook Islands"],["CL","Chile"],["CM","Cameroon"],["CN","China"],["CO","Colombia"],["CR","Costa Rica"],["CU","Cuba"],["CV","Cape Verde"],["CW","Curacao"],["CX","Christmas Island"],["CY","Cyprus"],["CZ","Czechia"],["DE","Germany"],["DJ","Djibouti"],["DK","Denmark"],["DM","Dominica"],["DO","Dominican Republic"],["DZ","Algeria"],["EC","Ecuador"],["EE","Estonia"],["EG","Egypt"],["EH","Western Sahara"],["ER","Eritrea"],["ES","Spain"],["ET","Ethiopia"],["FI","Finland"],["FJ","Fiji"],["FK","Falkland Islands"],["FM","Micronesia"],["FO","Faroe Islands"],["FR","France"],["GA","Gabon"],["GB","United Kingdom"],["GD","Grenada"],["GE","Georgia"],["GF","French Guiana"],["GG","Guernsey"],["GH","Ghana"],["GI","Gibraltar"],["GL","Greenland"],["GM","Gambia"],["GN","Guinea"],["GP","Guadeloupe"],["GQ","Equatorial Guinea"],["GR","Greece"],["GS","South Georgia"],["GT","Guatemala"],["GU","Guam"],["GW","Guinea-Bissau"],["GY","Guyana"],["HK","Hong Kong"],["HM","Heard Island"],["HN","Honduras"],["HR","Croatia"],["HT","Haiti"],["HU","Hungary"],["ID","Indonesia"],["IE","Ireland"],["IL","Israel"],["IM","Isle of Man"],["IN","India"],["IO","British Indian Ocean"],["IQ","Iraq"],["IR","Iran"],["IS","Iceland"],["IT","Italy"],["JE","Jersey"],["JM","Jamaica"],["JO","Jordan"],["JP","Japan"],["KE","Kenya"],["KG","Kyrgyzstan"],["KH","Cambodia"],["KI","Kiribati"],["KM","Comoros"],["KN","Saint Kitts and Nevis"],["KP","North Korea"],["KR","South Korea"],["KW","Kuwait"],["KY","Cayman Islands"],["KZ","Kazakhstan"],["LA","Laos"],["LB","Lebanon"],["LC","Saint Lucia"],["LI","Liechtenstein"],["LK","Sri Lanka"],["LR","Liberia"],["LS","Lesotho"],["LT","Lithuania"],["LU","Luxembourg"],["LV","Latvia"],["LY","Libya"],["MA","Morocco"],["MC","Monaco"],["MD","Moldova"],["ME","Montenegro"],["MF","Saint Martin"],["MG","Madagascar"],["MH","Marshall Islands"],["MK","North Macedonia"],["ML","Mali"],["MM","Myanmar"],["MN","Mongolia"],["MO","Macao"],["MP","Northern Mariana"],["MQ","Martinique"],["MR","Mauritania"],["MS","Montserrat"],["MT","Malta"],["MU","Mauritius"],["MV","Maldives"],["MW","Malawi"],["MX","Mexico"],["MY","Malaysia"],["MZ","Mozambique"],["NA","Namibia"],["NC","New Caledonia"],["NE","Niger"],["NF","Norfolk Island"],["NG","Nigeria"],["NI","Nicaragua"],["NL","Netherlands"],["NO","Norway"],["NP","Nepal"],["NR","Nauru"],["NU","Niue"],["NZ","New Zealand"],["OM","Oman"],["PA","Panama"],["PE","Peru"],["PF","French Polynesia"],["PG","Papua New Guinea"],["PH","Philippines"],["PK","Pakistan"],["PL","Poland"],["PM","Saint Pierre and Miquelon"],["PN","Pitcairn"],["PR","Puerto Rico"],["PS","Palestine"],["PT","Portugal"],["PW","Palau"],["PY","Paraguay"],["QA","Qatar"],["RE","Reunion"],["RO","Romania"],["RS","Serbia"],["RU","Russia"],["RW","Rwanda"],["SA","Saudi Arabia"],["SB","Solomon Islands"],["SC","Seychelles"],["SD","Sudan"],["SE","Sweden"],["SG","Singapore"],["SH","Saint Helena"],["SI","Slovenia"],["SJ","Svalbard"],["SK","Slovakia"],["SL","Sierra Leone"],["SM","San Marino"],["SN","Senegal"],["SO","Somalia"],["SR","Suriname"],["SS","South Sudan"],["ST","Sao Tome and Principe"],["SV","El Salvador"],["SX","Sint Maarten"],["SY","Syria"],["SZ","Eswatini"],["TC","Turks and Caicos"],["TD","Chad"],["TF","French Southern Territories"],["TG","Togo"],["TH","Thailand"],["TJ","Tajikistan"],["TK","Tokelau"],["TL","Timor-Leste"],["TM","Turkmenistan"],["TN","Tunisia"],["TO","Tonga"],["TR","Turkiye"],["TT","Trinidad and Tobago"],["TV","Tuvalu"],["TW","Taiwan"],["TZ","Tanzania"],["UA","Ukraine"],["UG","Uganda"],["UM","US Minor Outlying"],["US","United States"],["UY","Uruguay"],["UZ","Uzbekistan"],["VA","Vatican City"],["VC","Saint Vincent"],["VE","Venezuela"],["VG","British Virgin"],["VI","US Virgin"],["VN","Vietnam"],["VU","Vanuatu"],["WF","Wallis and Futuna"],["WS","Samoa"],["YE","Yemen"],["YT","Mayotte"],["ZA","South Africa"],["ZM","Zambia"],["ZW","Zimbabwe"]];
 
 // --- Proxy Logic -------------------------------------------------------------
@@ -8859,6 +8965,8 @@ const API_ALIASES = {
   '/risk/dashboard':      '/fraud/risk-scores',
   '/risk/review':         '/fraud/risk-scores',
   '/risk/countries':      '/fraud/rules',
+  '/alarms/active':       '/admin/alarms',
+  '/alarms':              '/admin/alarms',
   '/banks/receivers':     '/ledger/accounts',
 };
 
@@ -8868,6 +8976,8 @@ function mapApiPath(reqPath) {
   const rest = p.startsWith('/api') ? (p.slice(4) || '/') : p;
 
   if (API_ALIASES[rest]) return API_ALIASES[rest] + qs;
+  const ack = rest.match(/^\/alarms\/([^/]+)\/ack$/);
+  if (ack) return '/admin/alarms/' + ack[1] + '/ack' + qs;
 
   if (rest.startsWith('/wallets/holds/')) {
     return '/admin/wallet-holds/' + rest.slice('/wallets/holds/'.length) + qs;
@@ -13506,7 +13616,7 @@ body[data-dashboard-role="${safeRole}"] #iso-sim { display:none!important; }
   const roleHtml = html
     .replace('<body>', `<body data-dashboard-role="${safeRole}">`)
     .replace('</head>', `${roleNavigationStyles}</head>`);
-  const output = roleHtml.replace('</body>', dashboardLocalizationScript() + consoleBootstrapScript() + '</body>');
+  const output = roleHtml.replace('</body>', dashboardLocalizationScript() + consoleBootstrapScript() + consoleAlarmScript() + '</body>');
   res.end(output);
 });
 
