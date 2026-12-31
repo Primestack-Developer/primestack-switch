@@ -8,7 +8,7 @@
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const RENDER_PORT = process.env.PORT || '10000';        // Render's external port
+const RENDER_PORT = process.env.PORT || '9009';        // Render's external port
 const API_PORT    = process.env.API_PORT || '9006';      // internal API port
 const NODE_ENV    = process.env.NODE_ENV || 'production';
 
