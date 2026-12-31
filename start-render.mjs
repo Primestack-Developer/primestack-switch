@@ -1,24 +1,20 @@
 /**
  * start-render.mjs — minimal Render launcher.
  *
- * Starts the Fastify API on API_PORT (internal), then the dashboard console
- * on PORT (the port Render routes external HTTPS traffic to). The dashboard
- * proxies /api/* to the API and serves the operator console on the same port.
+ * Runs the dashboard on the external PORT which proxies /api/* to the internal API.
+ * The API runs on API_PORT (internal only).
  */
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const RENDER_PORT = process.env.PORT || '9009';        // Render's external port
-const API_PORT    = process.env.API_PORT || '9006';      // internal API port
+const API_PORT    = process.env.API_PORT || '9006';    // internal API port
 const NODE_ENV    = process.env.NODE_ENV || 'production';
 
-// Tell the dashboard where to proxy API calls
-process.env.PRIMESTACK_API_URL = `http://127.0.0.1:${API_PORT}`;
-process.env.INTERNAL_API_URL   = `http://127.0.0.1:${API_PORT}`;
-process.env.API_PORT            = API_PORT;
+console.log(`[render] Starting platform - API on :${API_PORT}, Dashboard on :${RENDER_PORT}`);
 
 const children = new Set();
-let   shuttingDown = false;
+let shuttingDown = false;
 
 function die(label, code) {
   if (!shuttingDown) {
@@ -28,10 +24,13 @@ function die(label, code) {
 }
 
 function run(label, cmd, args, env = {}) {
+  console.log(`[render] Spawning: ${cmd} ${args.join(' ')}`);
   const p = spawn(cmd, args, {
     stdio: 'inherit',
     env: { ...process.env, ...env },
+    shell: process.platform === 'win32',
   });
+  p.on('error', (err) => console.error(`[render] ${label} error:`, err));
   p.on('exit', (code) => die(label, code));
   children.add(p);
   console.log(`[render] ${label} started (pid ${p.pid})`);
@@ -46,10 +45,8 @@ for (const sig of ['SIGINT', 'SIGTERM']) {
 }
 
 // 1 — Start Fastify API on the internal port
-// Use tsx directly via node_modules binary path
-import { resolve } from 'node:path';
-const tsxBin = resolve('./node_modules/.bin/tsx');
-run('API (tsx)', tsxBin, ['src/server.ts'], { PORT: API_PORT, NODE_ENV });
+const tsxBin = './node_modules/.bin/tsx';
+run('API', 'node', [tsxBin, 'src/server.ts'], { PORT: API_PORT, NODE_ENV });
 
 // 2 — Wait for API health, then start dashboard on Render's external port
 let apiReady = false;
@@ -57,18 +54,19 @@ for (let i = 0; i < 60; i++) {
   await delay(1000);
   try {
     const r = await fetch(`http://127.0.0.1:${API_PORT}/health`);
-    if (r.ok) { apiReady = true; break; }
-  } catch { /* still starting */ }
+    if (r.ok) { apiReady = true; console.log(`[render] API health OK`); break; }
+  } catch (e) { /* still starting */ }
 }
 if (!apiReady) {
   console.warn('[render] API did not respond after 60s — starting dashboard anyway');
 }
 
+// 3 — Start dashboard on external port
 run('Dashboard', 'node', ['start-dashboard.js'], {
   PORT: RENDER_PORT,
   API_URL: `http://127.0.0.1:${API_PORT}`,
   PRIMESTACK_API_URL: `http://127.0.0.1:${API_PORT}`,
-  INTERNAL_API_URL:   `http://127.0.0.1:${API_PORT}`,
+  INTERNAL_API_URL: `http://127.0.0.1:${API_PORT}`,
   NODE_ENV,
 });
 
