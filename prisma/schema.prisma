@@ -2689,13 +2689,19 @@ model VaultConnector {
   /// Bank API endpoint for balance polling or fund movement
   bankApiEndpoint        String?
   /// HTTP method for bank API calls
-  bankApiMethod          String   @default("GET")
+  bankApiMethod          String   @default("POST")
   /// JSON body template for fund movement requests
   bankApiBody            String?
-  /// AES-256-GCM encrypted bank API key
+  /// AES-256-GCM encrypted bank API key (Bearer token or API key)
   apiKey                 String?
   /// Safe-to-expose key identifier
   apiKeyId               String?
+  /// AES-256-GCM encrypted secret key (for HMAC signing or client secret)
+  secretKey              String?
+  /// Request timeout in milliseconds
+  apiTimeout             Int?
+  /// Number of retries for failed requests
+  apiRetries             Int?
   pollingIntervalSeconds Int?
   autoCreditEnabled      Boolean  @default(false)
   /// Auto-pull funds from bank into vault when enabled

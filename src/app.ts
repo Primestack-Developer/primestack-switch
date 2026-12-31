@@ -55,6 +55,7 @@ import { registerStripeModule } from "./modules/stripe/stripe.module.js";
 import { registerTransakModule } from "./modules/transak/transak.module.js";
 import { registerBhbModule } from "./modules/bhb/bhb.module.js";
 import { registerNowPaymentsModule } from "./modules/nowpayments/nowpayments.module.js";
+import { registerVaultBankModule } from "./modules/vault/vault.module.js";
 
 /**
  * Probe Redis once at boot. Redis only backs optional caching and distributed
@@ -232,6 +233,7 @@ export async function createApp(): Promise<FastifyInstance> {
   registerTransakModule(app);
   registerBhbModule(app);
   registerNowPaymentsModule(app);
+  registerVaultBankModule(app);
 
   // ── Health Check ────────────────────────────────
   app.get("/health", async () => ({
