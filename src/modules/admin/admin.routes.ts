@@ -33,7 +33,7 @@ export function registerAdminRoutes(
     "/admin/bootstrap",
     async (request: FastifyRequest, reply: FastifyReply) => {
       // Only allow if no admins exist
-      const existingAdmins = await adminService.listUsers({ role: "SUPER_ADMIN", pageSize: 1 });
+      const existingAdmins = await adminService.listUsers({ role: "SUPER_ADMIN", page: 1, pageSize: 1 });
       if (existingAdmins.data.length > 0) {
         return sendSuccess(reply, { message: "Admin already exists", bootstrapped: false });
       }
