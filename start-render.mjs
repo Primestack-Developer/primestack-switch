@@ -64,7 +64,13 @@ for (const sig of ['SIGINT', 'SIGTERM']) {
   });
 }
 
-// 0 — Run database seed (creates admin user if not exists)
+// 0 — Run database migrations and seed (creates admin user if not exists)
+try {
+  await runAsync('Migrations', 'node', ['./node_modules/.bin/prisma', 'db', 'push', '--skip-generate'], { NODE_ENV });
+} catch (e) {
+  console.warn('[render] Migrations failed:', e.message);
+}
+
 try {
   await runAsync('Seed', 'node', ['./node_modules/.bin/tsx', 'prisma/seed.ts'], { NODE_ENV });
 } catch (e) {
