@@ -28,6 +28,35 @@ export function registerAdminRoutes(
       throw new ForbiddenError("Your admin role cannot manage KYC");
     }
   };
+  // ── Bootstrap endpoint (creates initial admin if none exists) ────
+  app.post(
+    "/admin/bootstrap",
+    async (request: FastifyRequest, reply: FastifyReply) => {
+      // Only allow if no admins exist
+      const existingAdmins = await adminService.listUsers({ role: "SUPER_ADMIN", pageSize: 1 });
+      if (existingAdmins.data.length > 0) {
+        return sendSuccess(reply, { message: "Admin already exists", bootstrapped: false });
+      }
+      
+      // Create default admin from env vars
+      const password = process.env.SEED_ADMIN_PASSWORD;
+      if (!password) {
+        throw new ValidationError("SEED_ADMIN_PASSWORD not set");
+      }
+      
+      const admin = await adminService.createUser({
+        email: "admin@primestack.io",
+        username: "admin",
+        password,
+        fullName: "System Administrator",
+        role: "SUPER_ADMIN",
+        preferredLang: "en",
+      });
+      
+      return sendCreated(reply, { message: "Admin created", bootstrapped: true, admin: { id: admin.id, email: admin.email } });
+    },
+  );
+
   // ── Login (public, no auth required) ────────────
   app.post(
     "/admin/login",
