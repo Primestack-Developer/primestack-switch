@@ -37,11 +37,38 @@ function run(label, cmd, args, env = {}) {
   return p;
 }
 
+function runAsync(label, cmd, args, env = {}) {
+  return new Promise((resolve, reject) => {
+    console.log(`[render] Running: ${cmd} ${args.join(' ')}`);
+    const p = spawn(cmd, args, {
+      stdio: 'inherit',
+      env: { ...process.env, ...env },
+      shell: process.platform === 'win32',
+    });
+    p.on('error', reject);
+    p.on('exit', (code) => {
+      if (code === 0) {
+        console.log(`[render] ${label} completed`);
+        resolve(void 0);
+      } else {
+        reject(new Error(`${label} exited with code ${code}`));
+      }
+    });
+  });
+}
+
 for (const sig of ['SIGINT', 'SIGTERM']) {
   process.on(sig, () => {
     shuttingDown = true;
     for (const p of children) { try { p.kill(); } catch {} }
   });
+}
+
+// 0 — Run database seed (creates admin user if not exists)
+try {
+  await runAsync('Seed', 'node', ['./node_modules/.bin/tsx', 'prisma/seed.ts'], { NODE_ENV });
+} catch (e) {
+  console.warn('[render] Seed failed (may already exist):', e.message);
 }
 
 // 1 — Start Fastify API on the internal port
