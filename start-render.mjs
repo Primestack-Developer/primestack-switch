@@ -46,9 +46,10 @@ for (const sig of ['SIGINT', 'SIGTERM']) {
 }
 
 // 1 — Start Fastify API on the internal port
-// Use tsx via node --require (CommonJS loader) or --import (ESM)
-// Node 24 supports --import for ESM modules
-run('API (tsx)', process.execPath, ['--import', 'tsx/esm', 'src/server.ts'], { PORT: API_PORT, NODE_ENV });
+// Use tsx directly via node_modules binary path
+import { resolve } from 'node:path';
+const tsxBin = resolve('./node_modules/.bin/tsx');
+run('API (tsx)', tsxBin, ['src/server.ts'], { PORT: API_PORT, NODE_ENV });
 
 // 2 — Wait for API health, then start dashboard on Render's external port
 let apiReady = false;
