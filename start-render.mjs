@@ -46,8 +46,8 @@ for (const sig of ['SIGINT', 'SIGTERM']) {
 }
 
 // 1 — Start Fastify API on the internal port
-const tsx = new URL('./node_modules/.bin/tsx', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-run('API (tsx)', tsx, ['src/server.ts'], { PORT: API_PORT, NODE_ENV });
+// Use node --import tsx for ESM TypeScript execution
+run('API (tsx)', process.execPath, ['--import', 'tsx', 'src/server.ts'], { PORT: API_PORT, NODE_ENV });
 
 // 2 — Wait for API health, then start dashboard on Render's external port
 let apiReady = false;
