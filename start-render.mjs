@@ -65,16 +65,22 @@ for (const sig of ['SIGINT', 'SIGTERM']) {
 }
 
 // 0 — Run database migrations and seed (creates admin user if not exists)
+console.log('[render] Running database migrations...');
 try {
   await runAsync('Migrations', 'node', ['./node_modules/.bin/prisma', 'db', 'push', '--skip-generate'], { NODE_ENV });
+  console.log('[render] Migrations completed successfully');
 } catch (e) {
-  console.warn('[render] Migrations failed:', e.message);
+  console.error('[render] Migrations failed:', e.message);
+  // Continue anyway - tables might already exist
 }
 
+console.log('[render] Running database seed...');
 try {
   await runAsync('Seed', 'node', ['./node_modules/.bin/tsx', 'prisma/seed.ts'], { NODE_ENV });
+  console.log('[render] Seed completed successfully');
 } catch (e) {
-  console.warn('[render] Seed failed (may already exist):', e.message);
+  console.error('[render] Seed failed:', e.message);
+  // Continue anyway - user might already exist
 }
 
 // 1 — Start Fastify API on the internal port
