@@ -10,6 +10,8 @@ import {
   fetchWiseIncomingTransfer,
 } from "./wise-virtual-account.js";
 import { processWiseBulkSettlement } from "./wise-bulk-settlement.js";
+import { creditVaultFromWiseWebhook } from "../vault-server/vault-wise-bridge.js";
+import { vaultServerService } from "../vault-server/vault-server.module.js";
 
 /**
  * Platform receiving account from config (WISE_PLATFORM_IBAN / WISE_PLATFORM_BIC).
@@ -569,6 +571,17 @@ export async function handleWiseIncomingTransferWebhook(
       creditedAt:      new Date(),
     },
   });
+
+  // ── 8. Also credit vault fund store for tracking ─
+  try {
+    await creditVaultFromWiseWebhook(prisma, vaultServerService, transfer);
+  } catch (error) {
+    // Log but don't fail - the ledger entry is already posted
+    logger.warn(
+      { error, incomingTransferId, amount: normalizedAmount, currency },
+      "Vault fund store creation failed (ledger already credited)",
+    );
+  }
 
   logger.info(
     {
